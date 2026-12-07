@@ -13,6 +13,17 @@ export interface ThemePalette {
     "brand-accent-on-dark": string;
     "bg-tint": string;
     "surface-subtle": string;
+    "hero-from"?: string;
+    "hero-via"?: string;
+    "hero-to"?: string;
+    "hero-text"?: string;
+    "hero-text-muted"?: string;
+    "hero-accent"?: string;
+    "hero-grad-start"?: string;
+    "hero-grad-mid"?: string;
+    "hero-grad-end"?: string;
+    "hero-fx"?: string;
+    "hero-ghost-bg"?: string;
   };
 }
 
@@ -221,11 +232,124 @@ export const PALETTES: Record<string, ThemePalette> = {
       "surface-subtle": "#F8FDFE",
     },
   },
+  xwhite: {
+    id: "xwhite",
+    name: "Pure White",
+    tokens: {
+      "brand-primary": "#0F172A",
+      "brand-primary-hover": "#020617",
+      "brand-primary-light": "#1E293B",
+      "brand-primary-muted": "#475569",
+      "brand-accent": "#0E9AA7",
+      "brand-accent-hover": "#0B7F8A",
+      "brand-accent-light": "#F0F9FA",
+      "brand-accent-bright": "#22C3D3",
+      "brand-accent-on-dark": "#6FE0EA",
+      "bg-tint": "#FFFFFF",
+      "surface-subtle": "#FFFFFF",
+      "hero-from": "#FFFFFF",
+      "hero-via": "#FFFFFF",
+      "hero-to": "#FFFFFF",
+      "hero-text": "#0F172A",
+      "hero-text-muted": "#475569",
+      "hero-accent": "#0E8C9A",
+      "hero-grad-start": "#0F172A",
+      "hero-grad-mid": "#0F172A",
+      "hero-grad-end": "#0F172A",
+      "hero-fx": "0",
+      "hero-ghost-bg": "#FFFFFF",
+    },
+  },
+  "xwhite-blue": {
+    id: "xwhite-blue",
+    name: "Pure White Blue",
+    tokens: {
+      "brand-primary": "#0F172A",
+      "brand-primary-hover": "#020617",
+      "brand-primary-light": "#1E293B",
+      "brand-primary-muted": "#475569",
+      "brand-accent": "#2563EB",
+      "brand-accent-hover": "#1D4ED8",
+      "brand-accent-light": "#EFF6FF",
+      "brand-accent-bright": "#3B82F6",
+      "brand-accent-on-dark": "#93C5FD",
+      "bg-tint": "#FFFFFF",
+      "surface-subtle": "#FFFFFF",
+      "hero-from": "#FFFFFF",
+      "hero-via": "#FFFFFF",
+      "hero-to": "#FFFFFF",
+      "hero-text": "#0F172A",
+      "hero-text-muted": "#475569",
+      "hero-accent": "#2563EB",
+      "hero-grad-start": "#0F172A",
+      "hero-grad-mid": "#0F172A",
+      "hero-grad-end": "#0F172A",
+      "hero-fx": "0",
+      "hero-ghost-bg": "#FFFFFF",
+    },
+  },
+  "xwhite-emerald": {
+    id: "xwhite-emerald",
+    name: "Pure White Emerald",
+    tokens: {
+      "brand-primary": "#0F172A",
+      "brand-primary-hover": "#020617",
+      "brand-primary-light": "#1E293B",
+      "brand-primary-muted": "#475569",
+      "brand-accent": "#059669",
+      "brand-accent-hover": "#047857",
+      "brand-accent-light": "#ECFDF5",
+      "brand-accent-bright": "#10B981",
+      "brand-accent-on-dark": "#34D399",
+      "bg-tint": "#FFFFFF",
+      "surface-subtle": "#FFFFFF",
+      "hero-from": "#FFFFFF",
+      "hero-via": "#FFFFFF",
+      "hero-to": "#FFFFFF",
+      "hero-text": "#0F172A",
+      "hero-text-muted": "#475569",
+      "hero-accent": "#059669",
+      "hero-grad-start": "#0F172A",
+      "hero-grad-mid": "#0F172A",
+      "hero-grad-end": "#0F172A",
+      "hero-fx": "0",
+      "hero-ghost-bg": "#FFFFFF",
+    },
+  },
+  "xwhite-orange": {
+    id: "xwhite-orange",
+    name: "Pure White Orange",
+    tokens: {
+      "brand-primary": "#0F172A",
+      "brand-primary-hover": "#020617",
+      "brand-primary-light": "#1E293B",
+      "brand-primary-muted": "#475569",
+      "brand-accent": "#EA580C",
+      "brand-accent-hover": "#C2410C",
+      "brand-accent-light": "#FFF7ED",
+      "brand-accent-bright": "#F97316",
+      "brand-accent-on-dark": "#FDBA74",
+      "bg-tint": "#FFFFFF",
+      "surface-subtle": "#FFFFFF",
+      "hero-from": "#FFFFFF",
+      "hero-via": "#FFFFFF",
+      "hero-to": "#FFFFFF",
+      "hero-text": "#0F172A",
+      "hero-text-muted": "#475569",
+      "hero-accent": "#EA580C",
+      "hero-grad-start": "#0F172A",
+      "hero-grad-mid": "#0F172A",
+      "hero-grad-end": "#0F172A",
+      "hero-fx": "0",
+      "hero-ghost-bg": "#FFFFFF",
+    },
+  },
 };
 
-export function getPaletteCss(palette: ThemePalette): string {
-  if (palette.id === "default") return "";
+export function getPaletteCss(palette?: ThemePalette): string {
+  if (!palette || palette.id === "default") return "";
   const vars = Object.entries(palette.tokens)
+    .filter(([, val]) => val !== undefined)
     .map(([key, val]) => `  --${key}: ${val};`)
     .join("\n");
   return `:root {\n${vars}\n}`;

@@ -46,6 +46,19 @@
   /* Typography */
   --font-heading: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;
+
+  /* Hero & Dark Section Defaults */
+  --hero-from: var(--brand-primary);
+  --hero-via: var(--brand-primary-light);
+  --hero-to: var(--brand-primary-hover);
+  --hero-text: #FFFFFF;
+  --hero-text-muted: #CBD5E1;
+  --hero-accent: var(--brand-accent-on-dark);
+  --hero-grad-start: var(--brand-accent-on-dark);
+  --hero-grad-mid: #FBBF24;
+  --hero-grad-end: #FFFFFF;
+  --hero-fx: 1;
+  --hero-ghost-bg: color-mix(in srgb, var(--hero-text) 5%, transparent);
 }
 
 @theme {
@@ -71,6 +84,15 @@
   --color-surface-subtle: var(--surface-subtle);
   --color-surface: var(--surface);
   --color-border: var(--border);
+  --color-hero-from: var(--hero-from);
+  --color-hero-via: var(--hero-via);
+  --color-hero-to: var(--hero-to);
+  --color-hero-text: var(--hero-text);
+  --color-hero-text-muted: var(--hero-text-muted);
+  --color-hero-accent: var(--hero-accent);
+  --color-hero-grad-start: var(--hero-grad-start);
+  --color-hero-grad-mid: var(--hero-grad-mid);
+  --color-hero-grad-end: var(--hero-grad-end);
 
   /* Legacy Color mappings */
   --color-navy: var(--brand-primary);
@@ -472,7 +494,7 @@ body {
 [data-highlighted-step="2"] .step-card-2,
 [data-highlighted-step="3"] .step-card-3,
 [data-highlighted-step="4"] .step-card-4 {
-  border-color: var(--brand-accent-on-dark) !important;
+  border-color: var(--hero-accent) !important;
   background-color: rgba(255, 255, 255, 0.14) !important;
   box-shadow: 0 0 25px color-mix(in srgb, var(--brand-accent) 45%, transparent) !important;
   transform: translateY(-4px) scale(1.02);

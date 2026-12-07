@@ -32,13 +32,22 @@ export default function HeroClient({
     ? (heroMetrics.items || []).filter((item) => item.visible !== false && item.stat?.trim())
     : [];
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-brand-primary via-brand-primary-light to-brand-primary-hover text-white pt-10 pb-20 sm:pt-14 sm:pb-28">
+    <section className="relative overflow-hidden bg-gradient-to-b from-hero-from via-hero-via to-hero-to text-hero-text pt-10 pb-20 sm:pt-14 sm:pb-28">
       {/* Glowing Background Radial Effects */}
-      <div className="pointer-events-none absolute -top-40 -left-40 h-[38rem] w-[38rem] rounded-full bg-brand-accent/20 blur-[130px] animate-orb" />
-      <div className="pointer-events-none absolute top-1/3 -right-40 h-[35rem] w-[35rem] rounded-full bg-[#F59E0B]/15 blur-[140px] animate-orb-delayed" />
+      <div
+        className="pointer-events-none absolute -top-40 -left-40 h-[38rem] w-[38rem] rounded-full bg-brand-accent/20 blur-[130px] animate-orb"
+        style={{ opacity: "var(--hero-fx)" }}
+      />
+      <div
+        className="pointer-events-none absolute top-1/3 -right-40 h-[35rem] w-[35rem] rounded-full bg-[#F59E0B]/15 blur-[140px] animate-orb-delayed"
+        style={{ opacity: "var(--hero-fx)" }}
+      />
 
       {/* Subtle grid pattern overlay */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:24px_24px] opacity-40" />
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:24px_24px]"
+        style={{ opacity: "calc(0.4 * var(--hero-fx))" }}
+      />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
@@ -49,13 +58,13 @@ export default function HeroClient({
             <div className="space-y-4">
               <h1 className="motion-pop text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] font-heading">
                 High-Performance <br />
-                <span className="bg-gradient-to-r from-brand-accent-on-dark via-[#FBBF24] to-white bg-clip-text text-transparent animate-gradient-text">
+                <span className="bg-gradient-to-r from-hero-grad-start via-hero-grad-mid to-hero-grad-end bg-clip-text text-transparent animate-gradient-text">
                   Industrial &amp; Biomedical
                 </span>{" "}
                 Engineering
               </h1>
 
-              <p className="motion-pop motion-pop-delay-1 text-base sm:text-lg text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
+              <p className="motion-pop motion-pop-delay-1 text-base sm:text-lg text-hero-text-muted max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
                 Keeping diagnostic imaging, medical equipment, and critical healthcare systems operating with zero compromise.
               </p>
             </div>
@@ -73,17 +82,17 @@ export default function HeroClient({
 
               <Link
                 href="/services"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 hover:bg-white/10 px-6 py-4 text-base font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:border-white/40 hover:-translate-y-0.5 group"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-hero-text/20 bg-[var(--hero-ghost-bg)] hover:bg-hero-text/10 px-6 py-4 text-base font-semibold text-hero-text backdrop-blur-sm transition-all duration-300 hover:border-hero-text/40 hover:-translate-y-0.5 group"
               >
                 <span>Explore Modalities</span>
-                <ArrowRight className="h-4 w-4 text-brand-accent-on-dark group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="h-4 w-4 text-hero-accent group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
 
             {/* Trust Badges */}
-            <div className="motion-pop motion-pop-delay-3 flex flex-wrap items-center justify-center lg:justify-start gap-6 pt-4 text-xs font-medium text-slate-300">
+            <div className="motion-pop motion-pop-delay-3 flex flex-wrap items-center justify-center lg:justify-start gap-6 pt-4 text-xs font-medium text-hero-text-muted">
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-brand-accent-on-dark" />
+                <CheckCircle2 className="h-4 w-4 text-hero-accent" />
                 <span>OEM-Trained Engineers</span>
               </div>
               <div className="flex items-center gap-1.5">
@@ -103,7 +112,7 @@ export default function HeroClient({
         {/* Bottom High-Impact Metrics Ribbon (Optional & Editable in Admin) */}
         {visibleMetrics.length > 0 && (
           <div
-            className={`mt-16 sm:mt-20 pt-8 border-t border-white/10 grid gap-6 text-center ${visibleMetrics.length === 1
+            className={`mt-16 sm:mt-20 pt-8 border-t border-hero-text/10 grid gap-6 text-center ${visibleMetrics.length === 1
               ? "grid-cols-1 max-w-sm mx-auto"
               : visibleMetrics.length === 2
                 ? "grid-cols-2 max-w-2xl mx-auto"
@@ -115,7 +124,7 @@ export default function HeroClient({
             {visibleMetrics.map((metric) => (
               <div
                 key={metric.id || metric.label}
-                className="group p-4 rounded-2xl hover:bg-white/5 transition-all duration-300 border border-transparent hover:border-white/10"
+                className="group p-4 rounded-2xl hover:bg-hero-text/5 transition-all duration-300 border border-transparent hover:border-hero-text/10"
               >
                 <div
                   className={`text-3xl sm:text-4xl font-extrabold font-heading tracking-tight group-hover:scale-105 transition-transform ${metricColorMap[metric.color] || "text-brand-accent-bright"
@@ -123,10 +132,10 @@ export default function HeroClient({
                 >
                   <CountUp value={metric.stat} />
                 </div>
-                <div className="text-sm font-semibold text-white mt-1">
+                <div className="text-sm font-semibold text-hero-text mt-1">
                   {metric.label}
                 </div>
-                <div className="text-xs text-slate-400 mt-0.5">
+                <div className="text-xs text-hero-text-muted mt-0.5">
                   {metric.desc}
                 </div>
               </div>
