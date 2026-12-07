@@ -465,6 +465,86 @@ export default function AdminDashboardPage() {
     showFeedback("success", "New service added. Complete its details and save to publish it.");
   };
 
+  const compressImageIfNeeded = async (file: File): Promise<File> => {
+    const VERCEL_SAFE_BYTES = 3.5 * 1024 * 1024;
+    if (file.type === "image/svg+xml" || file.size <= VERCEL_SAFE_BYTES) {
+      return file;
+    }
+
+    return new Promise((resolve) => {
+      const img = document.createElement("img");
+      const objectUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(objectUrl);
+        const maxDim = 1600;
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          const scale = Math.min(maxDim / width, maxDim / height);
+          width = Math.round(width * scale);
+          height = Math.round(height * scale);
+        }
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(file);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob(
+          (blob) => {
+            if (!blob || blob.size >= file.size) {
+              resolve(file);
+              return;
+            }
+            const baseName = file.name.replace(/\.[^.]+$/, "") || "upload";
+            resolve(new File([blob], `${baseName}.webp`, { type: "image/webp" }));
+          },
+          "image/webp",
+          0.85
+        );
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        resolve(file);
+      };
+      img.src = objectUrl;
+    });
+  };
+
+  const uploadAdminImage = async (
+    file: File,
+    field: { name: "slug" | "slot"; value: string }
+  ): Promise<{ imageUrl?: string; error?: string }> => {
+    const preparedFile = await compressImageIfNeeded(file);
+    const formData = new FormData();
+    formData.append("file", preparedFile);
+    formData.append(field.name, field.value);
+
+    const response = await fetch("/api/admin/service-image", {
+      method: "POST",
+      body: formData,
+    });
+
+    const rawText = await response.text();
+    let parsed: { imageUrl?: string; error?: string } = {};
+    try {
+      parsed = rawText ? JSON.parse(rawText) : {};
+    } catch {
+      if (response.status === 413) {
+        return { error: "Image is too large for the server (max 4.5 MB). Please use a smaller file." };
+      }
+      return { error: `Upload failed (HTTP ${response.status}).` };
+    }
+
+    if (!response.ok || !parsed.imageUrl) {
+      return { error: parsed.error || `Image upload failed (HTTP ${response.status}).` };
+    }
+    return { imageUrl: parsed.imageUrl };
+  };
+
   const handleServiceImageUpload = async (
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
@@ -473,18 +553,11 @@ export default function AdminDashboardPage() {
     const service = servicesData[selectedServiceIndex];
     if (!file || !service) return;
 
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("slug", service.slug);
     setUploadingServiceImage(true);
 
     try {
-      const response = await fetch("/api/admin/service-image", {
-        method: "POST",
-        body: formData,
-      });
-      const result = await response.json();
-      if (!response.ok || !result.imageUrl) {
+      const result = await uploadAdminImage(file, { name: "slug", value: service.slug });
+      if (!result.imageUrl) {
         showFeedback("error", result.error || "Image upload failed.");
         return;
       }
@@ -492,7 +565,7 @@ export default function AdminDashboardPage() {
       setServicesData((current) =>
         current.map((item, index) =>
           index === selectedServiceIndex
-            ? { ...item, image: result.imageUrl }
+            ? { ...item, image: result.imageUrl! }
             : item
         )
       );
@@ -544,26 +617,19 @@ export default function AdminDashboardPage() {
     event.target.value = "";
     if (!file) return;
 
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("slot", slot);
     setUploadingImageSlot(slot);
 
     try {
-      const response = await fetch("/api/admin/service-image", {
-        method: "POST",
-        body: formData,
-      });
-      const result = await response.json();
-      if (!response.ok || !result.imageUrl) {
+      const result = await uploadAdminImage(file, { name: "slot", value: slot });
+      if (!result.imageUrl) {
         showFeedback("error", result.error || "Image upload failed.");
         return;
       }
 
       setSiteImagesData((prev) => {
-        const next = { ...prev, [slot]: result.imageUrl };
-        if (slot === "heroImage") next.heroSlide1 = result.imageUrl;
-        if (slot === "heroSlide1") next.heroImage = result.imageUrl;
+        const next = { ...prev, [slot]: result.imageUrl! };
+        if (slot === "heroImage") next.heroSlide1 = result.imageUrl!;
+        if (slot === "heroSlide1") next.heroImage = result.imageUrl!;
         return next;
       });
       showFeedback("success", "Image uploaded. Click 'Save changes' to publish.");
