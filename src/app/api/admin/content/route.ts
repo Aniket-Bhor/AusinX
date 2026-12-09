@@ -8,7 +8,7 @@ import {
   initialServicesData,
   initialSiteSettings,
 } from "@/lib/initial-content";
-import { defaultHeroMetrics, defaultSiteImages } from "@/lib/site-images";
+import { defaultHeroMetrics, defaultHomeContent, defaultSiteImages, homeContentSchema, mergeHomeContent } from "@/lib/site-images";
 import {
   getLocalContentSection,
   saveLocalContentSection,
@@ -21,6 +21,7 @@ const editableSections = new Set([
   "lifecycle",
   "siteImages",
   "heroMetrics",
+  "homeContent",
   "theme",
   "font",
 ]);
@@ -32,6 +33,7 @@ const initialDefaults: Record<string, unknown> = {
   lifecycle: initialLifecycleSteps,
   siteImages: defaultSiteImages,
   heroMetrics: defaultHeroMetrics,
+  homeContent: defaultHomeContent,
   theme: { themeId: "default" },
   font: { fontId: "default" },
 };
@@ -148,29 +150,39 @@ export async function PUT(request: Request) {
       const safeServices = data.map((service: Record<string, unknown>) => ({
         ...service,
         contactValue:
-          typeof service.contactValue === "string" && service.contactValue.trim()
-            ? service.contactValue.trim()
+          typeof service.contactValue === "string"
+            ? service.contactValue
             : String(service.navTitle).trim(),
         image:
           typeof service.image === "string" && service.image.trim()
             ? service.image.trim()
             : "/images/client/imaging-suite.webp",
+        pageImage: typeof service.pageImage === "string" ? service.pageImage.trim() : "",
         imageAlt:
-          typeof service.imageAlt === "string" && service.imageAlt.trim()
-            ? service.imageAlt.trim()
+          typeof service.imageAlt === "string"
+            ? service.imageAlt
             : String(service.navTitle).trim(),
         keyHighlights: Array.isArray(service.keyHighlights) ? service.keyHighlights : [],
         subServices: Array.isArray(service.subServices) ? service.subServices : [],
         metaTitle:
-          typeof service.metaTitle === "string" && service.metaTitle.trim()
-            ? service.metaTitle.trim()
+          typeof service.metaTitle === "string"
+            ? service.metaTitle
             : String(service.title).trim(),
         metaDescription:
-          typeof service.metaDescription === "string" && service.metaDescription.trim()
-            ? service.metaDescription.trim()
+          typeof service.metaDescription === "string"
+            ? service.metaDescription
             : String(service.shortSummary || "").trim(),
       }));
       data.splice(0, data.length, ...safeServices);
+    } else if (section === "homeContent") {
+      const parsed = homeContentSchema.safeParse(data);
+      if (!parsed.success) {
+        return NextResponse.json(
+          { error: "Invalid home content format." },
+          { status: 400 }
+        );
+      }
+      Object.assign(data as Record<string, unknown>, mergeHomeContent(parsed.data));
     }
 
     // Save locally for dev/offline resilience
@@ -189,33 +201,48 @@ export async function PUT(request: Request) {
 
     if (section === "services") {
       revalidateTag("services", { expire: 0 });
+      revalidatePath("/", "layout");
+      revalidatePath("/");
+      revalidatePath("/services");
+      revalidatePath("/services/[slug]", "page");
+      revalidatePath("/contact");
     } else if (section === "siteSettings") {
       revalidateTag("site-settings", { expire: 0 });
+      revalidatePath("/", "layout");
+      revalidatePath("/");
+      revalidatePath("/about");
+      revalidatePath("/services");
+      revalidatePath("/services/[slug]", "page");
+      revalidatePath("/contact");
     } else if (section === "about") {
       revalidateTag("about-copy", { expire: 0 });
+      revalidatePath("/");
+      revalidatePath("/about");
     } else if (section === "lifecycle") {
       revalidateTag("lifecycle-steps", { expire: 0 });
+      revalidatePath("/");
     } else if (section === "siteImages") {
       revalidateTag("site-images", { expire: 0 });
       revalidatePath("/", "layout");
+      revalidatePath("/");
+      revalidatePath("/about");
+      revalidatePath("/services");
+      revalidatePath("/services/[slug]", "page");
+      revalidatePath("/contact");
     } else if (section === "heroMetrics") {
       revalidateTag("hero-metrics", { expire: 0 });
+      revalidatePath("/");
+    } else if (section === "homeContent") {
+      revalidateTag("home-content", { expire: 0 });
+      revalidatePath("/");
     } else if (section === "theme") {
       revalidateTag("site-theme", { expire: 0 });
-      revalidateTag("services", { expire: 0 });
-      revalidateTag("site-settings", { expire: 0 });
-      revalidateTag("about-copy", { expire: 0 });
-      revalidateTag("lifecycle-steps", { expire: 0 });
-      revalidateTag("site-images", { expire: 0 });
-      revalidateTag("hero-metrics", { expire: 0 });
+      revalidatePath("/", "layout");
+      revalidatePath("/");
     } else if (section === "font") {
       revalidateTag("site-font", { expire: 0 });
-      revalidateTag("services", { expire: 0 });
-      revalidateTag("site-settings", { expire: 0 });
-      revalidateTag("about-copy", { expire: 0 });
-      revalidateTag("lifecycle-steps", { expire: 0 });
-      revalidateTag("site-images", { expire: 0 });
-      revalidateTag("hero-metrics", { expire: 0 });
+      revalidatePath("/", "layout");
+      revalidatePath("/");
     }
 
     // Record audit trail if db connected

@@ -122,9 +122,6 @@ export default function WhyChooseUsSlider({
         );
       })}
 
-      {/* Cinematic Depth Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-brand-primary/95 via-brand-primary/40 to-black/30 z-20 pointer-events-none" />
-
       {/* Top Floating Badge */}
       <div className="absolute top-4 left-4 sm:top-5 sm:left-5 z-30 pointer-events-none">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md border border-white/20 text-brand-accent-on-dark text-[11px] font-mono font-bold shadow-md">

@@ -10,8 +10,9 @@ import {
   ArrowRight,
   CheckCircle2,
   ShieldCheck,
+  ImageIcon,
 } from "lucide-react";
-import { getServices } from "@/lib/content";
+import { getServices, getSiteImages } from "@/lib/content";
 
 export const metadata: Metadata = {
 
@@ -34,26 +35,53 @@ const iconMap = {
 };
 
 export default async function ServicesPage() {
-  const servicesData = await getServices();
+  const [servicesData, siteImages] = await Promise.all([
+    getServices(),
+    getSiteImages(),
+  ]);
+  const heroService = servicesData.find((s) => s.image?.trim()) || servicesData[0];
+  const heroPageImage = siteImages.servicesPageImage?.trim() || heroService?.image?.trim() || "";
 
   return (
     <div className="bg-white min-h-screen">
       {/* Services Header Banner */}
       <section className="bg-surface-subtle text-brand-primary py-16 sm:py-24 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-brand-accent-hover text-xs font-semibold border border-brand-accent/20">
-              <ShieldCheck className="w-4 h-4 text-brand-accent" />
-              <span>Australian Healthcare & Industrial Engineering</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-brand-accent-hover text-xs font-semibold border border-brand-accent/20">
+                <ShieldCheck className="w-4 h-4 text-brand-accent" />
+                <span>Australian Healthcare & Industrial Engineering</span>
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-brand-primary tracking-tight leading-tight font-heading">
+                Services for the full equipment lifecycle
+              </h1>
+
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                AusinX provides a full range of services for medical equipment, healthcare products and industrial products across the entire equipment lifecycle: planning, decommissioning, disposal, installation and commissioning, plus parts supply, service and calibration.
+              </p>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-brand-primary tracking-tight leading-tight font-heading">
-              Services for the full equipment lifecycle
-            </h1>
-
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-              AusinX provides a full range of services for medical equipment, healthcare products and industrial products across the entire equipment lifecycle: planning, decommissioning, disposal, installation and commissioning, plus parts supply, service and calibration.
-            </p>
+            <div className="lg:col-span-5">
+              <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-[2.5rem] border border-slate-200/80 bg-slate-100 shadow-[0_20px_50px_rgba(15,41,57,0.12)]">
+                {heroPageImage ? (
+                  <Image
+                    src={heroPageImage}
+                    alt={heroService?.imageAlt || heroService?.title || "AusinX engineering services"}
+                    fill
+                    unoptimized
+                    priority
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 45vw"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-slate-400">
+                    <ImageIcon className="h-10 w-10" />
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -85,7 +113,6 @@ export default async function ServicesPage() {
                       className="object-cover"
                       sizes="(max-width: 1024px) 100vw, 42vw"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-brand-primary/20 via-transparent to-transparent lg:hidden" />
                     <div className="absolute top-4 left-4">
                       <div className="w-12 h-12 rounded-xl bg-white/95 text-brand-accent-hover flex items-center justify-center shadow-lg">
                         <Icon className="w-6 h-6" />

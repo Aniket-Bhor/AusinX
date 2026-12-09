@@ -1,17 +1,21 @@
 import { cacheTag } from "next/cache";
+import { getAdminDb } from "@/lib/firebase-admin";
 import { getLocalContentSection } from "@/lib/local-content-storage";
 import { PALETTES, type ThemePalette } from "@/lib/themes";
 import { FONT_PRESETS, type FontPreset } from "@/lib/fonts";
 import {
   defaultHeroMetrics,
+  defaultHomeContent,
   defaultSiteImages,
+  mergeHomeContent,
   type HeroMetricItem,
   type HeroMetricsConfig,
+  type HomeContentConfig,
   type SiteImages,
 } from "@/lib/site-images";
 
-export type { HeroMetricItem, HeroMetricsConfig, SiteImages };
-export { defaultHeroMetrics, defaultSiteImages };
+export type { HeroMetricItem, HeroMetricsConfig, HomeContentConfig, SiteImages };
+export { defaultHeroMetrics, defaultHomeContent, defaultSiteImages };
 
 export interface SiteThemeConfig {
   themeId: string;
@@ -36,6 +40,7 @@ export interface ServiceDetail {
   keyHighlights: string[];
   subServices: SubService[];
   image: string;
+  pageImage?: string;
   imageAlt: string;
   metaTitle: string;
   metaDescription: string;
@@ -72,6 +77,7 @@ export interface SiteSettings {
   publicEmail: string;
   businessHours: string;
   abnPlaceholder: string;
+  mainButtonLabel?: string;
 }
 
 export const siteSettings: SiteSettings = {
@@ -88,14 +94,11 @@ export const siteSettings: SiteSettings = {
     country: "Australia",
     formatted: "470 St Kilda Rd, Melbourne VIC 3004, Australia",
   },
-  phones: [
-    { display: "0421 081 256", raw: "0421081256" },
-    { display: "0494 730 478", raw: "0494730478" },
-    { display: "0470 525 997", raw: "0470525997" },
-  ],
+  phones: [],
   publicEmail: "support@ausinx.com.au",
   businessHours: "09:00 AM – 5:00 PM (Monday – Friday)",
   abnPlaceholder: "TODO(client-review): ABN pending client submission",
+  mainButtonLabel: "Talk to our team",
 };
 
 export const aboutCopy = {
@@ -263,25 +266,53 @@ const RTDB_BASE =
   process.env.FIREBASE_DATABASE_URL ||
   "https://ausinx-default-rtdb.firebaseio.com";
 
-export async function getSiteSettings(): Promise<SiteSettings> {
-  "use cache";
-  cacheTag("site-settings");
+async function readSectionFromActiveStore(section: string): Promise<unknown | null> {
+  const db = getAdminDb();
+  if (db) {
+    try {
+      const snapshot = await db.ref(`content/${section}`).once("value");
+      const val = snapshot.val();
+      if (val !== null && val !== undefined) return val;
+    } catch {
+      // Fallback to local storage if RTDB read fails
+    }
+    return getLocalContentSection(section);
+  }
 
-  const local = getLocalContentSection("siteSettings") as SiteSettings | null;
-  if (local && typeof local === "object" && local.companyName) {
+  const local = getLocalContentSection(section);
+  if (local !== null && local !== undefined) {
     return local;
   }
 
   try {
-    const res = await fetch(`${RTDB_BASE}/content/siteSettings.json`, {
+    const res = await fetch(`${RTDB_BASE}/content/${section}.json`, {
       signal: AbortSignal.timeout(2500),
     });
     if (res.ok) {
       const data = await res.json();
-      if (data && data.companyName) return data as SiteSettings;
+      if (data !== null && data !== undefined) return data;
     }
   } catch {
-    // Graceful fallback to static JSON
+    // Fallback to static default
+  }
+  return null;
+}
+
+export async function getSiteSettings(): Promise<SiteSettings> {
+  "use cache";
+  cacheTag("site-settings");
+
+  const saved = await readSectionFromActiveStore("siteSettings");
+  if (saved && typeof saved === "object" && "companyName" in saved) {
+    const s = saved as SiteSettings;
+    return {
+      ...s,
+      phones: Array.isArray(s.phones) ? s.phones.filter((p) => p?.display?.trim()) : [],
+      mainButtonLabel:
+        typeof s.mainButtonLabel === "string"
+          ? s.mainButtonLabel
+          : siteSettings.mainButtonLabel,
+    };
   }
   return siteSettings;
 }
@@ -290,21 +321,9 @@ export async function getAboutCopy(): Promise<typeof aboutCopy> {
   "use cache";
   cacheTag("about-copy");
 
-  const local = getLocalContentSection("about") as typeof aboutCopy | null;
-  if (local && typeof local === "object" && local.intro && local.whyChooseUs) {
-    return local;
-  }
-
-  try {
-    const res = await fetch(`${RTDB_BASE}/content/about.json`, {
-      signal: AbortSignal.timeout(2500),
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (data && data.intro && data.whyChooseUs) return data as typeof aboutCopy;
-    }
-  } catch {
-    // Fallback
+  const saved = await readSectionFromActiveStore("about");
+  if (saved && typeof saved === "object" && "intro" in saved && "whyChooseUs" in saved) {
+    return saved as typeof aboutCopy;
   }
   return aboutCopy;
 }
@@ -328,16 +347,17 @@ function normalizeServiceImages(services: ServiceDetail[]): ServiceDetail[] {
       image: needsDefault
         ? defaultImage?.image || "/images/client/imaging-suite.webp"
         : service.image,
-      navTitle: service.navTitle || service.title || "Service",
-      contactValue: service.contactValue || service.navTitle || service.title || "Service",
+      pageImage: typeof service.pageImage === "string" ? service.pageImage : "",
+      navTitle: service.navTitle ?? service.title ?? "Service",
+      contactValue: service.contactValue ?? service.navTitle ?? service.title ?? "Service",
       imageAlt:
-        service.imageAlt ||
-        defaultImage?.imageAlt ||
-        service.navTitle ||
-        service.title ||
+        service.imageAlt ??
+        defaultImage?.imageAlt ??
+        service.navTitle ??
+        service.title ??
         "Service image",
-      metaTitle: service.metaTitle || service.title || service.navTitle || "AusinX service",
-      metaDescription: service.metaDescription || service.shortSummary || "Engineering service from AusinX Solutions.",
+      metaTitle: service.metaTitle ?? service.title ?? service.navTitle ?? "AusinX service",
+      metaDescription: service.metaDescription ?? service.shortSummary ?? "Engineering service from AusinX Solutions.",
       keyHighlights: Array.isArray(service.keyHighlights)
         ? service.keyHighlights
         : [],
@@ -350,26 +370,13 @@ export async function getServices(): Promise<ServiceDetail[]> {
   "use cache";
   cacheTag("services");
 
-  const local = getLocalContentSection("services") as ServiceDetail[] | null;
-  if (local && Array.isArray(local) && local.length > 0) {
-    return normalizeServiceImages(local);
+  const saved = await readSectionFromActiveStore("services");
+  if (Array.isArray(saved) && saved.length > 0) {
+    return normalizeServiceImages(saved as ServiceDetail[]);
   }
-
-  try {
-    const res = await fetch(`${RTDB_BASE}/content/services.json`, {
-      signal: AbortSignal.timeout(2500),
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (Array.isArray(data) && data.length > 0) {
-        return normalizeServiceImages(data as ServiceDetail[]);
-      }
-      if (data && typeof data === "object") {
-        return normalizeServiceImages(Object.values(data) as ServiceDetail[]);
-      }
-    }
-  } catch {
-    // Fallback
+  if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+    const vals = Object.values(saved) as ServiceDetail[];
+    if (vals.length > 0) return normalizeServiceImages(vals);
   }
   return normalizeServiceImages(servicesData);
 }
@@ -385,26 +392,13 @@ export async function getLifecycleSteps(): Promise<LifecycleStep[]> {
   "use cache";
   cacheTag("lifecycle-steps");
 
-  const local = getLocalContentSection("lifecycle") as LifecycleStep[] | null;
-  if (local && Array.isArray(local) && local.length > 0) {
-    return local;
+  const saved = await readSectionFromActiveStore("lifecycle");
+  if (Array.isArray(saved) && saved.length > 0) {
+    return saved as LifecycleStep[];
   }
-
-  try {
-    const res = await fetch(`${RTDB_BASE}/content/lifecycle.json`, {
-      signal: AbortSignal.timeout(2500),
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (Array.isArray(data) && data.length > 0) {
-        return data as LifecycleStep[];
-      }
-      if (data && typeof data === "object") {
-        return Object.values(data) as LifecycleStep[];
-      }
-    }
-  } catch {
-    // Fallback
+  if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+    const vals = Object.values(saved) as LifecycleStep[];
+    if (vals.length > 0) return vals;
   }
   return lifecycleSteps;
 }
@@ -413,37 +407,17 @@ export async function getSiteImages(): Promise<SiteImages> {
   "use cache";
   cacheTag("site-images");
 
-  const local = getLocalContentSection("siteImages") as Partial<SiteImages> | null;
-  if (local && typeof local === "object") {
+  const saved = await readSectionFromActiveStore("siteImages");
+  if (saved && typeof saved === "object") {
+    const data = saved as Partial<SiteImages>;
     const merged: SiteImages = { ...defaultSiteImages };
     (Object.keys(defaultSiteImages) as (keyof SiteImages)[]).forEach((key) => {
-      const val = local[key];
+      const val = data[key];
       if (typeof val === "string") {
         merged[key] = val.trim();
       }
     });
     return merged;
-  }
-
-  try {
-    const res = await fetch(`${RTDB_BASE}/content/siteImages.json`, {
-      signal: AbortSignal.timeout(2500),
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (data && typeof data === "object") {
-        const merged: SiteImages = { ...defaultSiteImages };
-        (Object.keys(defaultSiteImages) as (keyof SiteImages)[]).forEach((key) => {
-          const val = data[key];
-          if (typeof val === "string") {
-            merged[key] = val.trim();
-          }
-        });
-        return merged;
-      }
-    }
-  } catch {
-    // Fallback to default local images
   }
   return defaultSiteImages;
 }
@@ -452,30 +426,12 @@ export async function getHeroMetrics(): Promise<HeroMetricsConfig> {
   "use cache";
   cacheTag("hero-metrics");
 
-  // In local dev/fallback, read directly from local content storage if available
-  const local = getLocalContentSection("heroMetrics") as HeroMetricsConfig | null;
-  if (local && typeof local === "object" && Array.isArray(local.items)) {
+  const saved = (await readSectionFromActiveStore("heroMetrics")) as HeroMetricsConfig | null;
+  if (saved && typeof saved === "object" && Array.isArray(saved.items)) {
     return {
-      enabled: typeof local.enabled === "boolean" ? local.enabled : true,
-      items: local.items,
+      enabled: typeof saved.enabled === "boolean" ? saved.enabled : true,
+      items: saved.items,
     };
-  }
-
-  try {
-    const res = await fetch(`${RTDB_BASE}/content/heroMetrics.json`, {
-      signal: AbortSignal.timeout(2500),
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (data && typeof data === "object" && Array.isArray(data.items)) {
-        return {
-          enabled: typeof data.enabled === "boolean" ? data.enabled : true,
-          items: data.items,
-        };
-      }
-    }
-  } catch {
-    // Fallback to default hero metrics
   }
   return defaultHeroMetrics;
 }
@@ -484,27 +440,10 @@ export async function getTheme(): Promise<ThemePalette> {
   "use cache";
   cacheTag("site-theme");
 
-  const local = getLocalContentSection("theme") as { themeId?: string } | null;
-  if (local && typeof local === "object" && typeof local.themeId === "string") {
-    if (PALETTES[local.themeId]) {
-      return PALETTES[local.themeId];
-    }
+  const saved = (await readSectionFromActiveStore("theme")) as { themeId?: string } | null;
+  if (saved && typeof saved === "object" && typeof saved.themeId === "string" && PALETTES[saved.themeId]) {
+    return PALETTES[saved.themeId];
   }
-
-  try {
-    const res = await fetch(`${RTDB_BASE}/content/theme.json`, {
-      signal: AbortSignal.timeout(2500),
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (data && typeof data.themeId === "string" && PALETTES[data.themeId]) {
-        return PALETTES[data.themeId];
-      }
-    }
-  } catch {
-    // Fallback to default
-  }
-
   return PALETTES.default;
 }
 
@@ -512,28 +451,22 @@ export async function getFont(): Promise<FontPreset> {
   "use cache";
   cacheTag("site-font");
 
-  const local = getLocalContentSection("font") as { fontId?: string } | null;
-  if (local && typeof local === "object" && typeof local.fontId === "string") {
-    if (FONT_PRESETS[local.fontId]) {
-      return FONT_PRESETS[local.fontId];
-    }
+  const saved = (await readSectionFromActiveStore("font")) as { fontId?: string } | null;
+  if (saved && typeof saved === "object" && typeof saved.fontId === "string" && FONT_PRESETS[saved.fontId]) {
+    return FONT_PRESETS[saved.fontId];
   }
-
-  try {
-    const res = await fetch(`${RTDB_BASE}/content/font.json`, {
-      signal: AbortSignal.timeout(2500),
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (data && typeof data.fontId === "string" && FONT_PRESETS[data.fontId]) {
-        return FONT_PRESETS[data.fontId];
-      }
-    }
-  } catch {
-    // Fallback to default
-  }
-
   return FONT_PRESETS.default;
+}
+
+export async function getHomeContent(): Promise<HomeContentConfig> {
+  "use cache";
+  cacheTag("home-content");
+
+  const saved = await readSectionFromActiveStore("homeContent");
+  if (saved && typeof saved === "object") {
+    return mergeHomeContent(saved);
+  }
+  return defaultHomeContent;
 }
 
 

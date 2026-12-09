@@ -37,8 +37,11 @@ import { PALETTES, type ThemePalette } from "@/lib/themes";
 import { FONT_PRESETS, type FontPreset } from "@/lib/fonts";
 import {
   defaultHeroMetrics,
+  defaultHomeContent,
   defaultSiteImages,
+  mergeHomeContent,
   type HeroMetricsConfig,
+  type HomeContentConfig,
   type SiteImages,
 } from "@/lib/site-images";
 
@@ -145,6 +148,8 @@ export default function AdminDashboardPage() {
   const [lifecycleData, setLifecycleData] = useState<any[]>([]);
   const [heroMetricsData, setHeroMetricsData] =
     useState<HeroMetricsConfig>(defaultHeroMetrics);
+  const [homeContentData, setHomeContentData] =
+    useState<HomeContentConfig>(defaultHomeContent);
   const [savingHome, setSavingHome] = useState(false);
 
   // Website Images state
@@ -189,7 +194,7 @@ export default function AdminDashboardPage() {
   // Load Content from RTDB
   const loadContent = async () => {
     try {
-      const [resSettings, resServices, resAbout, resLifecycle, resImages, resMetrics, resTheme, resFont] =
+      const [resSettings, resServices, resAbout, resLifecycle, resImages, resMetrics, resHomeContent, resTheme, resFont] =
         await Promise.all([
           fetch("/api/admin/content?section=siteSettings"),
           fetch("/api/admin/content?section=services"),
@@ -197,6 +202,7 @@ export default function AdminDashboardPage() {
           fetch("/api/admin/content?section=lifecycle"),
           fetch("/api/admin/content?section=siteImages"),
           fetch("/api/admin/content?section=heroMetrics"),
+          fetch("/api/admin/content?section=homeContent"),
           fetch("/api/admin/content?section=theme"),
           fetch("/api/admin/content?section=font"),
         ]);
@@ -207,6 +213,7 @@ export default function AdminDashboardPage() {
       const lData = await resLifecycle.json();
       const iData = await resImages.json();
       const mData = await resMetrics.json();
+      const hcData = await resHomeContent.json();
       const tData = await resTheme.json();
       const fData = await resFont.json();
 
@@ -232,6 +239,9 @@ export default function AdminDashboardPage() {
           enabled: typeof mData.data.enabled === "boolean" ? mData.data.enabled : true,
           items: mData.data.items,
         });
+      }
+      if (hcData.data && typeof hcData.data === "object") {
+        setHomeContentData(mergeHomeContent(hcData.data));
       }
       if (tData.data && typeof tData.data === "object" && typeof tData.data.themeId === "string") {
         setSelectedThemeId(tData.data.themeId);
@@ -577,12 +587,47 @@ export default function AdminDashboardPage() {
     }
   };
 
+  const handleServicePageImageUpload = async (
+    serviceIndex: number,
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    const service = servicesData[serviceIndex];
+    if (!file || !service) return;
+
+    const slotKey = `service-page-${service.slug}`;
+    setUploadingImageSlot(slotKey);
+
+    try {
+      const result = await uploadAdminImage(file, { name: "slug", value: service.slug });
+      if (!result.imageUrl) {
+        showFeedback("error", result.error || "Image upload failed.");
+        return;
+      }
+
+      setServicesData((current) =>
+        current.map((item, index) =>
+          index === serviceIndex
+            ? { ...item, pageImage: result.imageUrl! }
+            : item
+        )
+      );
+      setHasUnsavedChanges(true);
+      showFeedback("success", "Page image uploaded. Click 'Save changes' to publish.");
+    } catch {
+      showFeedback("error", "Network error while uploading the image.");
+    } finally {
+      setUploadingImageSlot(null);
+    }
+  };
+
   // Save Home / About
   const handleSaveHome = async (e: React.FormEvent) => {
     e.preventDefault();
     setSavingHome(true);
     try {
-      await Promise.all([
+      const responses = await Promise.all([
         fetch("/api/admin/content", {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
@@ -598,7 +643,18 @@ export default function AdminDashboardPage() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ section: "heroMetrics", data: heroMetricsData }),
         }),
+        fetch("/api/admin/content", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ section: "homeContent", data: homeContentData }),
+        }),
       ]);
+      const failed = responses.find((r) => !r.ok);
+      if (failed) {
+        const errBody = await failed.json().catch(() => ({}));
+        showFeedback("error", errBody.error || "Error saving home sections.");
+        return;
+      }
       showFeedback("success", "Home page settings, stats, and workflow steps saved successfully.");
       setHasUnsavedChanges(false);
     } catch {
@@ -645,19 +701,35 @@ export default function AdminDashboardPage() {
     e.preventDefault();
     setSavingImages(true);
     try {
-      const res = await fetch("/api/admin/content", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          section: "siteImages",
-          data: siteImagesData,
+      const requests: Promise<Response>[] = [
+        fetch("/api/admin/content", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            section: "siteImages",
+            data: siteImagesData,
+          }),
         }),
-      });
-      if (res.ok) {
+      ];
+      if (servicesData.length > 0) {
+        requests.push(
+          fetch("/api/admin/content", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              section: "services",
+              data: servicesData,
+            }),
+          })
+        );
+      }
+      const responses = await Promise.all(requests);
+      const failed = responses.find((r) => !r.ok);
+      if (!failed) {
         setHasUnsavedChanges(false);
         showFeedback("success", "All website images saved successfully.");
       } else {
-        const result = await res.json().catch(() => null);
+        const result = await failed.json().catch(() => null);
         showFeedback("error", result?.error || "Failed to save website images.");
       }
     } catch {
@@ -1294,6 +1366,50 @@ export default function AdminDashboardPage() {
                             className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-brand-accent"
                           />
                         </div>
+                        <div className="pt-2 border-t border-slate-200">
+                          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                            Page image (/services/[slug] Hero)
+                          </label>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-brand-accent hover:text-brand-accent-hover">
+                              {uploadingImageSlot === `service-page-${servicesData[selectedServiceIndex]?.slug}` ? (
+                                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                              ) : (
+                                <UploadCloud className="h-3.5 w-3.5" />
+                              )}
+                              <span>
+                                {uploadingImageSlot === `service-page-${servicesData[selectedServiceIndex]?.slug}`
+                                  ? "Uploading..."
+                                  : "Choose page image"}
+                              </span>
+                              <input
+                                type="file"
+                                accept="image/jpeg,image/png,image/webp"
+                                onChange={(e) => handleServicePageImageUpload(selectedServiceIndex, e)}
+                                disabled={uploadingImageSlot === `service-page-${servicesData[selectedServiceIndex]?.slug}`}
+                                className="sr-only"
+                              />
+                            </label>
+                            {servicesData[selectedServiceIndex]?.pageImage && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const updated = [...servicesData];
+                                  updated[selectedServiceIndex].pageImage = "";
+                                  setServicesData(updated);
+                                }}
+                                className="inline-flex items-center gap-1 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition-colors"
+                              >
+                                Remove
+                              </button>
+                            )}
+                          </div>
+                          <p className="mt-1 text-[11px] text-slate-500">
+                            {servicesData[selectedServiceIndex]?.pageImage
+                              ? "Custom hero image set for this service page."
+                              : "Leave empty to use the Service Image above."}
+                          </p>
+                        </div>
                       </div>
                       <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-white">
                         {servicesData[selectedServiceIndex]?.image ? (
@@ -1716,22 +1832,61 @@ export default function AdminDashboardPage() {
                   />
                 </div>
 
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                    Business Hours
-                  </label>
-                  <input
-                    type="text"
-                    value={settingsData.businessHours || ""}
-                    onChange={(e) =>
-                      setSettingsData({
-                        ...settingsData,
-                        businessHours: e.target.value,
-                      })
-                    }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent"
-                  />
-                </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      Business Hours
+                    </label>
+                    <input
+                      type="text"
+                      value={settingsData.businessHours || ""}
+                      onChange={(e) =>
+                        setSettingsData({
+                          ...settingsData,
+                          businessHours: e.target.value,
+                        })
+                      }
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      Phone Number (Optional — leave blank to hide)
+                    </label>
+                    <input
+                      type="tel"
+                      value={settingsData.phones?.[0]?.display ?? ""}
+                      placeholder="e.g. 0421 081 256"
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        const trimmed = val.trim();
+                        setSettingsData({
+                          ...settingsData,
+                          phones: trimmed
+                            ? [{ display: val, raw: trimmed.replace(/[^\d+]/g, "") || trimmed }]
+                            : [],
+                        });
+                      }}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      Main button label (leave blank to hide)
+                    </label>
+                    <input
+                      type="text"
+                      value={settingsData.mainButtonLabel ?? "Talk to our team"}
+                      onChange={(e) =>
+                        setSettingsData({
+                          ...settingsData,
+                          mainButtonLabel: e.target.value,
+                        })
+                      }
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent"
+                    />
+                  </div>
 
                 <div className="pt-2 border-t border-slate-100">
                   <h3 className="text-sm font-bold text-brand-primary mb-3">
@@ -1837,6 +1992,150 @@ export default function AdminDashboardPage() {
                 onSubmit={handleSaveHome}
                 className="space-y-6"
               >
+                {/* HERO TEXT & CAPABILITIES SECTION TEXT */}
+                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6">
+                  <div className="border-b border-slate-100 pb-4">
+                    <h2 className="text-lg font-extrabold text-brand-primary font-heading">
+                      Hero &amp; Homepage Section Copy
+                    </h2>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Edit the main hero headline, subheading, and capabilities section heading shown on the homepage.
+                    </p>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                      Hero Heading &amp; Subheading
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                          Hero Heading — Line 1
+                        </label>
+                        <input
+                          type="text"
+                          value={homeContentData.heroLine1}
+                          onChange={(e) => {
+                            setHomeContentData({ ...homeContentData, heroLine1: e.target.value });
+                            setHasUnsavedChanges(true);
+                          }}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                          Hero Heading — Line 2 (Highlighted Gradient)
+                        </label>
+                        <input
+                          type="text"
+                          value={homeContentData.heroLine2}
+                          onChange={(e) => {
+                            setHomeContentData({ ...homeContentData, heroLine2: e.target.value });
+                            setHasUnsavedChanges(true);
+                          }}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                          Hero Heading — Line 3
+                        </label>
+                        <input
+                          type="text"
+                          value={homeContentData.heroLine3}
+                          onChange={(e) => {
+                            setHomeContentData({ ...homeContentData, heroLine3: e.target.value });
+                            setHasUnsavedChanges(true);
+                          }}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                        Hero Subheading
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={homeContentData.heroSubheading}
+                        onChange={(e) => {
+                          setHomeContentData({ ...homeContentData, heroSubheading: e.target.value });
+                          setHasUnsavedChanges(true);
+                        }}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-4 border-t border-slate-100 pt-5">
+                    <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                      Capabilities Section Heading &amp; Subtext
+                    </h3>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                        Section Heading
+                      </label>
+                      <input
+                        type="text"
+                        value={homeContentData.capabilitiesHeading}
+                        onChange={(e) => {
+                          setHomeContentData({ ...homeContentData, capabilitiesHeading: e.target.value });
+                          setHasUnsavedChanges(true);
+                        }}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                        Section Subtext
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={homeContentData.capabilitiesSubtext}
+                        onChange={(e) => {
+                          setHomeContentData({ ...homeContentData, capabilitiesSubtext: e.target.value });
+                          setHasUnsavedChanges(true);
+                        }}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-4 border-t border-slate-100 pt-5">
+                    <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                      Lifecycle Section
+                    </h3>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                        Heading
+                      </label>
+                      <input
+                        type="text"
+                        value={homeContentData.lifecycleHeading}
+                        onChange={(e) => {
+                          setHomeContentData({ ...homeContentData, lifecycleHeading: e.target.value });
+                          setHasUnsavedChanges(true);
+                        }}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                        Subtext
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={homeContentData.lifecycleSubtext}
+                        onChange={(e) => {
+                          setHomeContentData({ ...homeContentData, lifecycleSubtext: e.target.value });
+                          setHasUnsavedChanges(true);
+                        }}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                      />
+                    </div>
+                  </div>
+                </div>
+
                 {/* HOME HERO SHOWCASE - SLIDING IMAGES */}
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-5">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
@@ -2812,6 +3111,12 @@ export default function AdminDashboardPage() {
                         label: "Contact Page Support Desk",
                         location: "Contact Page Information Card",
                       },
+                      {
+                        key: "servicesPageImage",
+                        label: "Services page image",
+                        location: "/services Hero Right Image",
+                        helper: "Leave empty to fall back to the first service image.",
+                      },
                     ] as { key: keyof SiteImages; label: string; location: string; helper?: string }[]
                   ).map((slot) => {
                     const currentUrl = siteImagesData[slot.key] ?? defaultSiteImages[slot.key] ?? "";
@@ -2942,32 +3247,134 @@ export default function AdminDashboardPage() {
                             className="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px] font-mono text-slate-700"
                           />
 
-                          <label className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-brand-primary text-white text-xs font-bold hover:bg-brand-primary-hover transition-colors cursor-pointer">
-                            {isUploading ? (
-                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                            ) : (
-                              <UploadCloud className="w-3.5 h-3.5 text-brand-accent-on-dark" />
+                          <div className="flex items-center gap-2">
+                            <label className="flex-1 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-brand-primary text-white text-xs font-bold hover:bg-brand-primary-hover transition-colors cursor-pointer">
+                              {isUploading ? (
+                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                              ) : (
+                                <UploadCloud className="w-3.5 h-3.5 text-brand-accent-on-dark" />
+                              )}
+                              <span>
+                                {isUploading ? "Uploading..." : "Replace image"}
+                              </span>
+                              <input
+                                type="file"
+                                accept={
+                                  slot.key === "headerLogo" || isTabIcon
+                                    ? ".svg,.png,.jpg,.jpeg,.webp,image/*"
+                                    : "image/jpeg,image/png,image/webp"
+                                }
+                                className="hidden"
+                                disabled={isUploading}
+                                onChange={(e) => handleSiteImageUpload(slot.key, e)}
+                              />
+                            </label>
+                            {currentUrl && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setSiteImagesData((prev) => {
+                                    const next = { ...prev, [slot.key]: "" };
+                                    if (slot.key === "heroImage") next.heroSlide1 = "";
+                                    if (slot.key === "heroSlide1") next.heroImage = "";
+                                    return next;
+                                  });
+                                }}
+                                className="px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-bold hover:bg-rose-100 transition-colors"
+                              >
+                                Remove
+                              </button>
                             )}
-                            <span>
-                              {isUploading ? "Uploading..." : "Replace image"}
-                            </span>
-                            <input
-                              type="file"
-                              accept={
-                                slot.key === "headerLogo" || isTabIcon
-                                  ? ".svg,.png,.jpg,.jpeg,.webp,image/*"
-                                  : "image/jpeg,image/png,image/webp"
-                              }
-                              className="hidden"
-                              disabled={isUploading}
-                              onChange={(e) => handleSiteImageUpload(slot.key, e)}
-                            />
-                          </label>
+                          </div>
                         </div>
                       </div>
                     );
                   })}
                 </div>
+
+                {servicesData.length > 0 && (
+                  <div className="border-t border-slate-100 pt-6 space-y-4">
+                    <div>
+                      <h3 className="text-base font-extrabold text-brand-primary font-heading">
+                        Service Page Images (/services/[slug])
+                      </h3>
+                      <p className="text-xs text-slate-500 mt-0.5">
+                        Optional hero right-side image for each service detail page. Falls back to the service&apos;s card image if removed.
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                      {servicesData.map((srv, idx) => {
+                        const pageImg = srv.pageImage || "";
+                        const previewSrc = pageImg || srv.image || "";
+                        const slotKey = `service-page-${srv.slug}`;
+                        const isUploading = uploadingImageSlot === slotKey;
+                        return (
+                          <div
+                            key={srv.slug}
+                            className="rounded-2xl border border-slate-200 bg-surface-subtle p-4 flex flex-col justify-between space-y-3"
+                          >
+                            <div className="space-y-2">
+                              <div>
+                                <h4 className="text-sm font-bold text-brand-primary">
+                                  {srv.navTitle || srv.title}
+                                </h4>
+                                <p className="text-[11px] text-slate-500">
+                                  Page image ({pageImg ? "Custom" : "Using card image"})
+                                </p>
+                              </div>
+                              <div className="relative h-32 w-full rounded-xl overflow-hidden border border-slate-200 bg-white flex items-center justify-center">
+                                {previewSrc ? (
+                                  <Image
+                                    src={previewSrc}
+                                    alt={srv.navTitle || srv.title}
+                                    fill
+                                    unoptimized
+                                    className="object-cover"
+                                    sizes="(max-width: 768px) 100vw, 25vw"
+                                  />
+                                ) : (
+                                  <span className="text-xs text-slate-400">No image set</span>
+                                )}
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-brand-primary text-white text-xs font-bold hover:bg-brand-primary-hover transition-colors cursor-pointer">
+                                {isUploading ? (
+                                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                ) : (
+                                  <UploadCloud className="w-3.5 h-3.5 text-brand-accent-on-dark" />
+                                )}
+                                <span>{isUploading ? "Uploading..." : "Replace"}</span>
+                                <input
+                                  type="file"
+                                  accept="image/jpeg,image/png,image/webp"
+                                  className="hidden"
+                                  disabled={isUploading}
+                                  onChange={(e) => handleServicePageImageUpload(idx, e)}
+                                />
+                              </label>
+                              {pageImg && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setServicesData((current) =>
+                                      current.map((item, i) =>
+                                        i === idx ? { ...item, pageImage: "" } : item
+                                      )
+                                    );
+                                  }}
+                                  className="px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-bold hover:bg-rose-100 transition-colors"
+                                >
+                                  Remove
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
               </div>
             </form>
           )}

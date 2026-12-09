@@ -11,6 +11,7 @@ import {
   Cpu,
   Package,
   Gauge,
+  ImageIcon,
 } from "lucide-react";
 import { getServiceBySlug, getServices } from "@/lib/content";
 
@@ -94,7 +95,7 @@ export default async function ServiceDetailPage({
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 lg:space-y-10">
         
         {/* Top Hero Section: Header Info + Featured Image side-by-side on Desktop */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           {/* Header Box */}
           <div className="lg:col-span-7 bg-surface rounded-3xl p-7 sm:p-10 border border-slate-200/90 shadow-sm flex flex-col justify-between space-y-6">
             <div className="space-y-4">
@@ -129,15 +130,24 @@ export default async function ServiceDetailPage({
           </div>
 
           {/* Featured Visual Image */}
-          <div className="lg:col-span-5 bg-surface rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm min-h-[280px] sm:min-h-[360px] relative">
-            <Image
-              src={service.image}
-              alt={service.imageAlt}
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 42vw"
-              priority
-            />
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-[2.5rem] border border-slate-200/80 bg-slate-100 shadow-[0_20px_50px_rgba(15,41,57,0.12)]">
+              {(service.pageImage?.trim() || service.image?.trim()) ? (
+                <Image
+                  src={service.pageImage?.trim() || service.image}
+                  alt={service.imageAlt || service.title}
+                  fill
+                  unoptimized
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  priority
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center text-slate-400">
+                  <ImageIcon className="h-10 w-10" />
+                </div>
+              )}
+            </div>
           </div>
         </div>
 

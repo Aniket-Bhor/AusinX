@@ -3,9 +3,14 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, ArrowRight } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
-import { defaultSiteImages, type SiteImages } from "@/lib/site-images";
+import {
+  defaultHomeContent,
+  defaultSiteImages,
+  type HomeContentConfig,
+  type SiteImages,
+} from "@/lib/site-images";
 
 const getModalities = (siteImages: SiteImages) => [
   {
@@ -68,8 +73,10 @@ const getModalities = (siteImages: SiteImages) => [
 
 export default function InteractiveBento({
   siteImages = defaultSiteImages,
+  homeContent = defaultHomeContent,
 }: {
   siteImages?: SiteImages;
+  homeContent?: HomeContentConfig;
 }) {
   const modalities = getModalities(siteImages);
   return (
@@ -82,12 +89,16 @@ export default function InteractiveBento({
             <Sparkles className="w-3.5 h-3.5" />
             <span>Multi-Modality Engineering Excellence</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-primary tracking-tight font-heading">
-            Built for High-Consequence Healthcare
-          </h2>
-          <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
-            Specialist engineering capabilities across Australia&apos;s most demanding diagnostic, medical, and industrial environments.
-          </p>
+          {homeContent.capabilitiesHeading.trim() && (
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-primary tracking-tight font-heading">
+              {homeContent.capabilitiesHeading}
+            </h2>
+          )}
+          {homeContent.capabilitiesSubtext.trim() && (
+            <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
+              {homeContent.capabilitiesSubtext}
+            </p>
+          )}
         </div>
 
         {/* Equalized 2x2 Grid (2 per row on desktop) */}
@@ -118,36 +129,12 @@ export default function InteractiveBento({
                     </span>
                   </div>
 
-                  {/* Bottom Overlay Title & Description */}
+                  {/* Bottom Overlay Title */}
                   <div className="absolute bottom-4 left-5 right-5 text-white">
                     <h3 className="text-xl sm:text-2xl font-bold font-heading">
                       {item.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2">
-                      {item.description}
-                    </p>
                   </div>
-                </div>
-
-                {/* Bottom Capability Tags & Learn More Cue */}
-                <div className="p-5 sm:p-6 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-100">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {item.pills.map((pill) => (
-                      <span
-                        key={pill.label}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-transform duration-200 group-hover:translate-y-[-1px] ${pill.type === "accent"
-                            ? "bg-brand-accent-light text-brand-accent border border-brand-accent/20"
-                            : "bg-slate-100 text-slate-700"
-                          }`}
-                      >
-                        {pill.label}
-                      </span>
-                    ))}
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-accent group-hover:text-brand-accent-hover transition-colors shrink-0">
-                    <span>Learn more</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                  </span>
                 </div>
               </Link>
             </Reveal>

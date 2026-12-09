@@ -76,8 +76,6 @@ export default function HeroWindowSlider({
     };
   }, [currentIndex, isPaused, slides.length]);
 
-  const activeSlide = slides[currentIndex] || slides[0];
-
   return (
     <div
       className="relative aspect-[4/3] sm:aspect-[16/11] overflow-hidden rounded-[2.5rem] border border-white/20 bg-slate-950 shadow-[0_25px_60px_rgba(0,0,0,0.55)] group select-none"
@@ -115,21 +113,6 @@ export default function HeroWindowSlider({
           </div>
         );
       })}
-
-      {/* Ambient Depth Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-brand-primary/95 via-brand-primary/25 to-black/20 z-20 pointer-events-none" />
-
-      {/* Bottom Overlay Info Banner: Synced with Active Slide */}
-      <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 rounded-2xl glass-card-dark p-4 sm:p-5 shadow-2xl border border-white/15 z-30 pointer-events-none">
-        <div key={activeSlide.number} className="animate-fade-in">
-          <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-widest text-brand-accent-on-dark block font-mono mb-1">
-            {activeSlide.category}
-          </span>
-          <p className="text-sm sm:text-base font-semibold text-white leading-snug">
-            {activeSlide.title}
-          </p>
-        </div>
-      </div>
     </div>
   );
 }

@@ -8,6 +8,9 @@ interface LogoProps {
   alt?: string;
 }
 
+export const BRAND_LOGO_SIZE_CLASS =
+  "h-14 md:h-20 w-[250px] sm:w-[320px] lg:w-[380px]";
+
 export default function Logo({
   className = "",
   light = false,

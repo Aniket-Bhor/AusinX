@@ -184,7 +184,7 @@ export default function ContactForm({ services }: { services: ContactServiceOpti
       }
     } catch {
       setErrorMessage(
-        "Network connection error. Please call us on 0421 081 256 for immediate assistance."
+        "Network connection error. Please try again or email us for immediate assistance."
       );
     } finally {
       setSubmitting(false);

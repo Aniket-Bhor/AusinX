@@ -1,6 +1,7 @@
 "use client";
 
 import React, { type ReactNode } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Phone } from "lucide-react";
 import Header from "@/components/layout/Header";
@@ -28,8 +29,8 @@ export default function LayoutClientWrapper({
     return <main className="flex-1 min-h-screen">{children}</main>;
   }
 
-  const primaryPhone = siteSettings.phones?.[0]?.raw || "0421081256";
-  const primaryDisplay = siteSettings.phones?.[0]?.display || "0421 081 256";
+  const primaryPhone = siteSettings.phones?.[0]?.raw?.trim() || "";
+  const primaryDisplay = siteSettings.phones?.[0]?.display?.trim() || "";
 
   return (
     <>
@@ -46,16 +47,27 @@ export default function LayoutClientWrapper({
         logoUrl={headerLogo}
       />
 
-      {/* Mobile floating "Call us" button */}
+      {/* Mobile floating quick-contact button */}
       <aside aria-label="Quick contact" className="fixed bottom-5 right-5 z-40 md:hidden">
-        <a
-          href={`tel:${primaryPhone}`}
-          aria-label={`Call AusinX at ${primaryDisplay}`}
-          className="flex items-center gap-2 px-4 py-3 rounded-full bg-brand-accent text-white font-bold text-sm shadow-[0_10px_25px_rgba(0,0,0,0.25)] hover:bg-brand-accent-hover active:scale-95 transition-all"
-        >
-          <Phone className="w-4 h-4 fill-current" />
-          <span>Call us</span>
-        </a>
+        {primaryPhone ? (
+          <a
+            href={`tel:${primaryPhone}`}
+            aria-label={`Call AusinX at ${primaryDisplay}`}
+            className="flex items-center gap-2 px-4 py-3 rounded-full bg-brand-accent text-white font-bold text-sm shadow-[0_10px_25px_rgba(0,0,0,0.25)] hover:bg-brand-accent-hover active:scale-95 transition-all"
+          >
+            <Phone className="w-4 h-4 fill-current" />
+            <span>Call us</span>
+          </a>
+        ) : (
+          <Link
+            href="/contact"
+            aria-label="Contact AusinX"
+            className="flex items-center gap-2 px-4 py-3 rounded-full bg-brand-accent text-white font-bold text-sm shadow-[0_10px_25px_rgba(0,0,0,0.25)] hover:bg-brand-accent-hover active:scale-95 transition-all"
+          >
+            <Phone className="w-4 h-4" />
+            <span>Contact us</span>
+          </Link>
+        )}
       </aside>
     </>
   );

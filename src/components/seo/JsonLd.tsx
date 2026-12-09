@@ -6,6 +6,7 @@ export default async function JsonLd() {
     getSiteSettings(),
     getServices(),
   ]);
+  const primaryPhone = siteSettings.phones?.[0]?.display?.trim();
   const schema = {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "MedicalBusiness"],
@@ -19,7 +20,7 @@ export default async function JsonLd() {
 
     description:
       "Proudly Australian-owned and operated engineering company providing full lifecycle services for medical equipment, healthcare products and industrial electronics: service, maintenance, installation, commissioning, parts supply, and calibration.",
-    telephone: siteSettings.phones[0]?.display || "0421 081 256",
+    ...(primaryPhone ? { telephone: primaryPhone } : {}),
     email: siteSettings.publicEmail,
     address: {
       "@type": "PostalAddress",

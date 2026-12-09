@@ -1,6 +1,6 @@
 export const initialSiteSettings = {
   companyName: "AusinX Solutions Pty Ltd",
-  tagline: "Industrial & Biomedical Engineering Solutions",
+  tagline: "Biomedical & Industrial Engineering Solutions",
   taglineReviewNote: "Australian-owned and operated partner across the full equipment lifecycle.",
   heroSupportingText: "Australian-owned and operated. We support medical equipment, healthcare products and industrial products through their full lifecycle: planning, decommissioning, disposal, installation and commissioning.",
   address: {
@@ -11,13 +11,11 @@ export const initialSiteSettings = {
     country: "Australia",
     formatted: "Level 1, 45 William Street, Melbourne VIC 3000",
   },
-  phones: [
-    { display: "0421 081 256", raw: "+61421081256", note: "Primary Engineering Mobile" },
-    { display: "0430 435 628", raw: "+61430435628", note: "Secondary Support" },
-  ],
+  phones: [],
   publicEmail: "support@ausinx.com.au",
   businessHours: "09:00 AM – 5:00 PM (Monday – Friday)",
   abnPlaceholder: "TODO(client-review): ABN pending client submission",
+  mainButtonLabel: "Talk to our team",
 };
 
 export const initialAboutCopy = {

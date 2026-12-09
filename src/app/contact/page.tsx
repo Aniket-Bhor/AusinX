@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Contact Us | AusinX Solutions Pty Ltd",
     description:
-      "Get in touch with our Australian biomedical engineering team. Call 0421 081 256 or submit an enquiry online.",
+      "Get in touch with our Australian biomedical engineering team or submit an enquiry online.",
     url: "https://www.ausinx.com.au/contact",
   },
 };
@@ -100,23 +100,27 @@ export default async function ContactPage() {
                     </div>
                   </li>
 
-                  <li className="flex items-start gap-3">
-                    <Phone className="w-5 h-5 text-brand-accent-bright shrink-0 mt-0.5" />
-                    <div>
-                      <strong className="block text-brand-primary">Direct Phone Lines</strong>
-                      <div className="space-y-1.5 mt-1 font-medium">
-                        {siteSettings.phones.map((p) => (
-                          <a
-                            key={p.raw}
-                            href={`tel:${p.raw}`}
-                            className="block text-slate-600 hover:text-brand-accent-hover transition-colors"
-                          >
-                            {p.display}
-                          </a>
-                        ))}
+                  {(siteSettings.phones || []).some((p) => p.display?.trim()) && (
+                    <li className="flex items-start gap-3">
+                      <Phone className="w-5 h-5 text-brand-accent-bright shrink-0 mt-0.5" />
+                      <div>
+                        <strong className="block text-brand-primary">Direct Phone Lines</strong>
+                        <div className="space-y-1.5 mt-1 font-medium">
+                          {(siteSettings.phones || [])
+                            .filter((p) => p.display?.trim())
+                            .map((p) => (
+                              <a
+                                key={p.raw || p.display}
+                                href={`tel:${p.raw || p.display}`}
+                                className="block text-slate-600 hover:text-brand-accent-hover transition-colors"
+                              >
+                                {p.display}
+                              </a>
+                            ))}
+                        </div>
                       </div>
-                    </div>
-                  </li>
+                    </li>
+                  )}
 
                   <li className="flex items-start gap-3">
                     <Clock className="w-5 h-5 text-brand-accent-bright shrink-0 mt-0.5" />

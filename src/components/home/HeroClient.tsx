@@ -11,7 +11,12 @@ import {
 import CountUp from "@/components/ui/CountUp";
 import HeroWindowSlider from "./HeroWindowSlider";
 import type { SiteImages } from "@/lib/content";
-import { defaultHeroMetrics, type HeroMetricsConfig } from "@/lib/site-images";
+import {
+  defaultHeroMetrics,
+  defaultHomeContent,
+  type HeroMetricsConfig,
+  type HomeContentConfig,
+} from "@/lib/site-images";
 
 const metricColorMap = {
   red: "text-[#EF4444]",
@@ -20,14 +25,21 @@ const metricColorMap = {
 };
 
 export default function HeroClient({
+  siteSettings,
   siteImages,
   heroMetrics = defaultHeroMetrics,
+  homeContent = defaultHomeContent,
 }: {
-  siteSettings?: unknown;
+  siteSettings?: { mainButtonLabel?: string };
   heroImage?: string;
   siteImages?: SiteImages;
   heroMetrics?: HeroMetricsConfig;
+  homeContent?: HomeContentConfig;
 }) {
+  const ctaLabel =
+    typeof siteSettings?.mainButtonLabel === "string"
+      ? siteSettings.mainButtonLabel
+      : "Talk to our team";
   const visibleMetrics = heroMetrics.enabled
     ? (heroMetrics.items || []).filter((item) => item.visible !== false && item.stat?.trim())
     : [];
@@ -55,36 +67,59 @@ export default function HeroClient({
           {/* Left Column: Bold Copy & Direct 'Talk to our team' Action */}
           <div className="lg:col-span-6 space-y-7 text-center lg:text-left">
             {/* Punchy Visual Heading */}
-            <div className="space-y-4">
-              <h1 className="motion-pop text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] font-heading">
-                High-Performance <br />
-                <span className="bg-gradient-to-r from-hero-grad-start via-hero-grad-mid to-hero-grad-end bg-clip-text text-transparent animate-gradient-text">
-                  Industrial &amp; Biomedical
-                </span>{" "}
-                Engineering
-              </h1>
+            {(homeContent.heroLine1.trim() ||
+              homeContent.heroLine2.trim() ||
+              homeContent.heroLine3.trim() ||
+              homeContent.heroSubheading.trim()) && (
+              <div className="space-y-4">
+                {(homeContent.heroLine1.trim() ||
+                  homeContent.heroLine2.trim() ||
+                  homeContent.heroLine3.trim()) && (
+                  <h1 className="motion-pop text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] font-heading">
+                    {homeContent.heroLine1.trim() && (
+                      <>
+                        {homeContent.heroLine1}
+                        {(homeContent.heroLine2.trim() || homeContent.heroLine3.trim()) && <br />}
+                      </>
+                    )}
+                    {homeContent.heroLine2.trim() && (
+                      <>
+                        <span className="bg-gradient-to-r from-hero-grad-start via-hero-grad-mid to-hero-grad-end bg-clip-text text-transparent animate-gradient-text">
+                          {homeContent.heroLine2}
+                        </span>
+                        {homeContent.heroLine3.trim() && " "}
+                      </>
+                    )}
+                    {homeContent.heroLine3.trim() && homeContent.heroLine3}
+                  </h1>
+                )}
 
-              <p className="motion-pop motion-pop-delay-1 text-base sm:text-lg text-hero-text-muted max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
-                Keeping diagnostic imaging, medical equipment, and critical healthcare systems operating with zero compromise.
-              </p>
-            </div>
+                {homeContent.heroSubheading.trim() && (
+                  <p className="motion-pop motion-pop-delay-1 text-base sm:text-lg text-hero-text-muted max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                    {homeContent.heroSubheading}
+                  </p>
+                )}
+              </div>
+            )}
 
             {/* Action Buttons: 'Talk to our team' redirects to /contact */}
             <div className="motion-pop motion-pop-delay-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-              <Link
-                href="/contact"
-                className="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-brand-accent to-brand-accent-hover hover:from-brand-accent-hover hover:to-brand-primary-muted px-7 py-4 text-base font-bold text-white glow-cta hover:glow-cta transition-all duration-300 hover:scale-105 active:scale-95 group"
-              >
-                <MessageSquare className="h-5 w-5 text-brand-accent-light" />
-                <span>Talk to our team</span>
-                <ArrowRight className="h-4 w-4 text-brand-accent-light group-hover:translate-x-1 transition-transform" />
-              </Link>
+              {ctaLabel.trim() && (
+                <Link
+                  href="/contact"
+                  className="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-brand-accent to-brand-accent-hover hover:from-brand-accent-hover hover:to-brand-primary-muted px-7 py-4 text-base font-bold text-white glow-cta hover:glow-cta transition-all duration-300 hover:scale-105 active:scale-95 group"
+                >
+                  <MessageSquare className="h-5 w-5 text-brand-accent-light" />
+                  <span>{ctaLabel}</span>
+                  <ArrowRight className="h-4 w-4 text-brand-accent-light group-hover:translate-x-1 transition-transform" />
+                </Link>
+              )}
 
               <Link
                 href="/services"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-hero-text/20 bg-[var(--hero-ghost-bg)] hover:bg-hero-text/10 px-6 py-4 text-base font-semibold text-hero-text backdrop-blur-sm transition-all duration-300 hover:border-hero-text/40 hover:-translate-y-0.5 group"
               >
-                <span>Explore Modalities</span>
+                <span>Explore Services</span>
                 <ArrowRight className="h-4 w-4 text-hero-accent group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>

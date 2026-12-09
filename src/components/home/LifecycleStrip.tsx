@@ -5,16 +5,18 @@ import {
   PackageCheck,
   Trash2,
   ArrowRight,
-  Sparkles,
 } from "lucide-react";
-import { getLifecycleSteps } from "@/lib/content";
+import { getHomeContent, getLifecycleSteps } from "@/lib/content";
 import Reveal from "@/components/ui/Reveal";
 import LifecycleGrid from "./LifecycleGrid";
 
 const icons = [ClipboardList, Cpu, Wrench, PackageCheck, Trash2];
 
 export default async function LifecycleStrip() {
-  const steps = await getLifecycleSteps();
+  const [steps, homeContent] = await Promise.all([
+    getLifecycleSteps(),
+    getHomeContent(),
+  ]);
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-hero-from to-hero-to text-hero-text py-24">
       {/* Background radial glow */}
@@ -23,18 +25,20 @@ export default async function LifecycleStrip() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Header */}
-        <div className="mx-auto mb-16 max-w-3xl space-y-4 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-hero-accent/30 bg-hero-from/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-hero-accent">
-            <Sparkles className="w-3.5 h-3.5 text-hero-accent" />
-            <span>Complete Lifecycle Governance</span>
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight font-heading">
-            One Single Partner Through Every Phase
-          </h2>
-          <p className="text-sm sm:text-base leading-relaxed text-hero-text-muted max-w-2xl mx-auto">
-            From initial equipment planning to certified retirement, AusinX delivers end-to-end technical continuity.
-          </p>
-        </div>
+        {(homeContent.lifecycleHeading.trim() || homeContent.lifecycleSubtext.trim()) && (
+          <div className="mx-auto mb-16 max-w-3xl space-y-4 text-center">
+            {homeContent.lifecycleHeading.trim() && (
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight font-heading">
+                {homeContent.lifecycleHeading}
+              </h2>
+            )}
+            {homeContent.lifecycleSubtext.trim() && (
+              <p className="text-sm sm:text-base leading-relaxed text-hero-text-muted max-w-2xl mx-auto">
+                {homeContent.lifecycleSubtext}
+              </p>
+            )}
+          </div>
+        )}
 
         {/* 5-Step Connected Workflow */}
         <LifecycleGrid>
