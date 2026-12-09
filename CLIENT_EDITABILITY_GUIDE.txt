@@ -1,0 +1,435 @@
+================================================================================
+AUSINX WEBSITE - CLIENT EDITABILITY GUIDE
+================================================================================
+
+Review each item below and tick your choice:
+- Already editable: You can change this yourself in the admin panel right now.
+- Can be made editable: Fixed on the website now, but can be added to admin.
+
+SUMMARY: Total: 94 | Already editable: 52 | Can be made editable: 41 | Removed: 1
+
+================================================================================
+A. WEBSITE HEADER (TOP BAR ON EVERY PAGE)
+================================================================================
+
+1. Website element: Header company logo
+   Current status: Already editable (Admin: Images > Header & Footer Brand Logo)
+
+2. Website element: Top menu link labels ("Home", "Services", "About Us")
+   Current content: Home / Services / About Us
+   Current status: Can be made editable
+   Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+3. Website element: Service names in the Services dropdown (and mobile menu)
+   Current status: Already editable (Admin: Services > Navigation Label)
+
+4. Website element: Dropdown bottom link & mobile overview link
+   Current content: "View all services ->" (desktop) / "Services overview" (mobile)
+   Current status: Can be made editable
+   Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+5. Website element: Main button label (Header, mobile menu, and Home banner)
+   Current status: Already editable (Admin: Business Info > Main button label)
+
+================================================================================
+B. HOME PAGE
+================================================================================
+
+--- Top Banner ---
+
+6. Website element: Main banner heading - Line 1
+   Current status: Already editable (Admin: Home Page > Hero Heading - Line 1)
+
+7. Website element: Main banner heading - Line 2 (highlighted)
+   Current status: Already editable (Admin: Home Page > Hero Heading - Line 2)
+
+8. Website element: Main banner heading - Line 3
+   Current status: Already editable (Admin: Home Page > Hero Heading - Line 3)
+
+9. Website element: Main banner subtitle
+   Current status: Already editable (Admin: Home Page > Hero Subheading)
+
+10. Website element: Secondary banner button
+    Current content: Explore Services
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+11. Website element: Trust badge 1 (under banner buttons)
+    Current content: OEM-Trained Engineers
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+12. Website element: Trust badge 2 (under banner buttons)
+    Current content: Under 2-Hour Response
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+13. Website element: Top banner slider - Slide 1 image
+    Current status: Already editable (Admin: Home Page / Images > Slide 1)
+
+14. Website element: Top banner slider - Slide 2 image
+    Current status: Already editable (Admin: Home Page / Images > Slide 2)
+
+15. Website element: Top banner slider - Slide 3 image
+    Current status: Already editable (Admin: Home Page / Images > Slide 3)
+
+16. Website element: Top banner slider - Slide 4 image
+    Current status: Already editable (Admin: Home Page / Images > Slide 4)
+
+--- Statistics Strip ---
+
+17. Website element: Statistics strip visibility (show/hide)
+    Current status: Already editable (Admin: Home Page > Hero Stats Bar toggle)
+
+18. Website element: Statistic 1 (number, title, subtitle, colour)
+    Current status: Already editable (Admin: Home Page > Hero Stats Bar > Item 1)
+
+19. Website element: Statistic 2 (number, title, subtitle, colour)
+    Current status: Already editable (Admin: Home Page > Hero Stats Bar > Item 2)
+
+20. Website element: Statistic 3 (number, title, subtitle, colour)
+    Current status: Already editable (Admin: Home Page > Hero Stats Bar > Item 3)
+
+21. Website element: Statistic 4 (number, title, subtitle, colour)
+    Current status: Already editable (Admin: Home Page > Hero Stats Bar > Item 4)
+
+--- Capabilities Section (4 Image Cards) ---
+
+22. Website element: Small badge above capabilities heading
+    Current content: Multi-Modality Engineering Excellence
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+23. Website element: Capabilities section heading
+    Current status: Already editable (Admin: Home Page > Capabilities Section Heading)
+
+24. Website element: Capabilities section description
+    Current status: Already editable (Admin: Home Page > Capabilities Section Subtext)
+
+25. Website element: Capability Card 1 - Image
+    Current status: Already editable (Admin: Images > Capabilities Card 1: CT Systems)
+
+26. Website element: Capability Card 1 - Category label & title
+    Current content: Diagnostic Imaging | Computed Tomography (CT) Systems
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+27. Website element: Capability Card 2 - Image
+    Current status: Already editable (Admin: Images > Capabilities Card 2: C-Arm & Mobile X-Ray)
+
+28. Website element: Capability Card 2 - Category label & title
+    Current content: Surgical & Fluoroscopy | C-Arm & Mobile X-Ray
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+29. Website element: Capability Card 3 - Image
+    Current status: Already editable (Admin: Images > Capabilities Card 3: Patient Monitors)
+
+30. Website element: Capability Card 3 - Category label & title
+    Current content: Telemetry & ICU | Patient Monitors & Ventilators
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+31. Website element: Capability Card 4 - Image
+    Current status: Already editable (Admin: Images > Capabilities Card 4: Ultrasound Care)
+
+32. Website element: Capability Card 4 - Category label & title
+    Current content: Point of Care | Ultrasound Transducers & Consoles
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+--- Lifecycle Section (5 Steps) ---
+
+33. Website element: Lifecycle section heading
+    Current status: Already editable (Admin: Home Page > Lifecycle Section > Heading)
+
+34. Website element: Lifecycle section description
+    Current status: Already editable (Admin: Home Page > Lifecycle Section > Subtext)
+
+35. Website element: Lifecycle Step 1 (title & description)
+    Current status: Already editable (Admin: Home Page > 5-Step Lifecycle Workflow > Step 01)
+
+36. Website element: Lifecycle Step 2 (title & description)
+    Current status: Already editable (Admin: Home Page > 5-Step Lifecycle Workflow > Step 02)
+
+37. Website element: Lifecycle Step 3 (title & description)
+    Current status: Already editable (Admin: Home Page > 5-Step Lifecycle Workflow > Step 03)
+
+38. Website element: Lifecycle Step 4 (title & description)
+    Current status: Already editable (Admin: Home Page > 5-Step Lifecycle Workflow > Step 04)
+
+39. Website element: Lifecycle Step 5 (title & description)
+    Current status: Already editable (Admin: Home Page > 5-Step Lifecycle Workflow > Step 05)
+
+================================================================================
+C. SERVICES OVERVIEW PAGE
+================================================================================
+
+40. Website element: Services page top badge, heading & intro paragraph
+    Current content: Australian Healthcare & Industrial Engineering | Services for the full equipment lifecycle | AusinX provides a full range of services...
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+41. Website element: Services page top banner right-side image
+    Current status: Already editable (Admin: Images > Services page image)
+
+42. Website element: Service card fixed labels & button ("Pillar 01..04", "Sub-Service Scope & Details:", "Detailed Specifications")
+    Current content: Pillar 01..04 / Sub-Service Scope & Details: / Detailed Specifications
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+43. Website element: Service 1 Card (image, title, description, sub-services)
+    Current status: Already editable (Admin: Services > Service & Maintenance)
+
+44. Website element: Service 2 Card (image, title, description, sub-services)
+    Current status: Already editable (Admin: Services > Installation & Commissioning)
+
+45. Website element: Service 3 Card (image, title, description, sub-services)
+    Current status: Already editable (Admin: Services > Parts & Logistics)
+
+46. Website element: Service 4 Card (image, title, description, sub-services)
+    Current status: Already editable (Admin: Services > Calibration)
+
+================================================================================
+D. INDIVIDUAL SERVICE PAGES (4 PAGES)
+================================================================================
+(Service titles, descriptions, and sub-service cards are shared with Section C.)
+
+47. Website element: Top badge & enquiry button on all 4 service pages
+    Current content: Engineering Service / Enquire for This Service
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+48. Website element: Hero right-side image on each individual service page (4 pages)
+    Current status: Already editable (Admin: Images > Service Page Images, or Services > Page image)
+
+49. Website element: Capabilities & Commitments section headings and note
+    Current content: Service Capabilities & Scope / Client copy from brief Section 7.3 used verbatim. / Operational Commitments
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+50. Website element: Operational commitments bullet list (4 bullets per service page)
+    Current status: Already editable (Admin: Services > Key Highlights)
+
+51. Website element: Bottom "Previous" and "Next" navigation bar prefixes
+    Current content: Previous: [Service Name] / Next: [Service Name]
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+================================================================================
+E. ABOUT US PAGE
+================================================================================
+
+52. Website element: About Us top badge, main heading & intro paragraph
+    Current content: About AusinX Solutions | Specialist Industrial & Biomedical Engineering Solutions | Supporting organisations across the entire equipment lifecycle...
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+53. Website element: About Us banner workshop image
+    Current status: Already editable (Admin: Images > About Us Workshop)
+
+54. Website element: Floating white caption box on the workshop image
+    Current status: Removed from the website (no longer shown)
+
+55. Website element: Three animated pillar badges (National coverage, Equipment lifecycle, Safety and compliance)
+    Current content: Titles and 1-line subtitles for the 3 icon cards below the banner
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+56. Website element: Flipping Card 1 - Image ("National coverage")
+    Current status: Already editable (Admin: Images > About Us: "National coverage")
+
+57. Website element: Flipping Card 2 - Image ("Equipment lifecycle")
+    Current status: Already editable (Admin: Images > About Us: "Equipment lifecycle")
+
+58. Website element: Flipping Card 3 - Image ("Safety and compliance")
+    Current status: Already editable (Admin: Images > About Us: "Safety and compliance")
+
+59. Website element: Flipping Cards 1-3 - Back-of-card titles & paragraphs
+    Current content: Front shows photo only; back shows 01 National coverage / 02 Equipment lifecycle / 03 Safety and compliance (full paragraphs on flip)
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+60. Website element: "Technical Standards & Modality Capabilities" section (heading, subtitle & 4 cards)
+    Current content: Diagnostic Imaging, Predictive Preventive Maintenance, AS/NZS 3551 Electrical Safety & QA, Industrial & Power Electronics
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+61. Website element: "How AusinX Delivers Engineering Certainty" section (heading, subtitle & 4 cards)
+    Current content: AS/NZS 3551 Compliance & Safety, Direct Senior Engineering Access, Multi-Modality Technical Depth, Strategic Spares & Supply Assurance
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+62. Website element: "Why Businesses & Clinics Trust AusinX" badge, heading & intro
+    Current content: Trust & Engineering Accountability | Why Businesses & Clinics Trust AusinX | Downtime in biomedical and industrial environments...
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+63. Website element: Trust section slider - 4 photos (Slides 1 to 4)
+    Current status: Already editable (Admin: Images > Why Choose Us - Slide 1 to Slide 4)
+
+64. Website element: Trust section slider - Captions on the 4 slides
+    Current content: Direct Senior Engineer Accountability, AS/NZS 3551 Compliance & Safety, Component-Level PCB Repair, Zero Compromise Uptime
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+65. Website element: Trust section - 4 Feature Cards (titles & descriptions)
+    Current status: Already editable (Admin: Home Page > "Why Choose Us" 4 Key Pillars)
+
+================================================================================
+F. CONTACT PAGE
+================================================================================
+
+66. Website element: Contact page top badge, heading & subtitle
+    Current content: Contact & Support | Get in Touch with Our Engineering Team | Enquire about medical equipment servicing...
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+67. Website element: Enquiry form heading, field labels, placeholders & buttons
+    Current content: Healthcare & Industrial Service Enquiry (Full Name, Organisation, Email, Phone, Service, Message, Consent, Submit / Clear buttons)
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+68. Website element: Enquiry form success & error messages
+    Current content: "Enquiry Received Successfully..." / "Send Another Enquiry" / validation & connection messages
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+69. Website element: Contact card top image
+    Current status: Already editable (Admin: Images > Contact Page Support Desk)
+
+70. Website element: Contact card image caption, heading & bottom note
+    Current content: "Engineering support, made accessible" / "Direct Engineering Desk - Company Contact Information" / "Australian-owned and operated engineering support"
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+71. Website element: Office address (also shown in Footer)
+    Current status: Already editable (Admin: Business Info > Address fields)
+
+72. Website element: Public email address (also shown in Footer)
+    Current status: Already editable (Admin: Business Info > Public Email Address)
+
+73. Website element: Phone number (Contact page, Footer, mobile button)
+    Current status: Already editable (Admin: Business Info > Phone Number)
+
+74. Website element: Business hours
+    Current status: Already editable (Admin: Business Info > Business Hours)
+
+================================================================================
+G. FOOTER (BOTTOM OF EVERY PAGE)
+================================================================================
+
+75. Website element: Footer company logo
+    Current status: Already editable (Admin: Images > Header & Footer Brand Logo)
+
+76. Website element: Footer company description
+    Current content: Specialist engineering partner delivering complete lifecycle solutions, precision calibration, and responsive maintenance for medical and industrial equipment.
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+77. Website element: Footer column headings & static links
+    Current content: "Services" / "All services" / "Contact Us" / "Privacy Policy"
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+78. Website element: Copyright line & designer credit
+    Current content: (c) 2026 AusinX - All rights reserved | Designed By thefifthelements.com
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+================================================================================
+H. OTHER WEBSITE PAGES
+================================================================================
+
+79. Website element: Privacy Policy draft badge ("TODO(client-review): Draft Privacy Policy")
+    Current content: TODO(client-review): Draft Privacy Policy
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+80. Website element: Privacy Policy heading, date & 6 legal text sections
+    Current content: Privacy Policy - Last updated: October 2026 - AusinX Solutions Pty Ltd (plus 6 sections)
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+81. Website element: "Page Not Found" (404) heading, message & buttons
+    Current content: 404 - Page Not Found / Core Engineering Services / Return Home / Contact Engineering Support
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+================================================================================
+I. GENERAL WEBSITE APPEARANCE
+================================================================================
+
+82. Website element: Website colour theme (13 palettes)
+    Current status: Already editable (Admin: Colors & Theme > Choose Website Color Palette)
+
+83. Website element: Website font styles (12 font pairings)
+    Current status: Already editable (Admin: Colors & Theme > Choose Website Font Pairing)
+
+84. Website element: Browser tab icon (favicon)
+    Current status: Already editable (Admin: Images > Browser Tab Icon)
+
+85. Website element: Browser tab titles & Google search descriptions
+    Current content: AusinX Solutions | Biomedical & Industrial Equipment Solutions (plus page-specific titles)
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+86. Website element: Company legal name & tagline (in Business Info)
+    Current status: Already editable (Admin: Business Info > Company Legal Name & Tagline)
+
+87. Website element: Mobile floating bottom-right button label
+    Current content: Contact us (switches to "Call us" when a phone number is entered)
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+================================================================================
+J. ADDITIONAL ADMIN CAPABILITIES (OPTIONAL)
+================================================================================
+
+88. Website element: Add or remove whole services
+    Current content: Not available (currently edits the 4 existing services)
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+89. Website element: Change the order of services in menus & lists
+    Current content: Fixed order
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+90. Website element: Add new custom website pages
+    Current content: Not available
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+91. Website element: Change the order of top menu items
+    Current content: Fixed order (Home, Services, About Us)
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+92. Website element: Add social media links (LinkedIn, etc.)
+    Current content: None shown on the website
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+93. Website element: Show or hide entire sections on Home / About pages
+    Current content: Only the Home Statistics Strip has a visibility switch
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+94. Website element: Display registered ABN in the footer
+    Current content: Hidden until an ABN is provided
+    Current status: Can be made editable
+    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+================================================================================
+CLIENT COMMENTS & SIGN-OFF
+================================================================================
+
+Overall comments / additional requirements:
+________________________________________________________________________________
+________________________________________________________________________________
+
+Items requiring clarification:
+________________________________________________________________________________
+
+Client sign-off:  Name: _______________________  Date: _____________

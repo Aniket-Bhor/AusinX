@@ -79,10 +79,6 @@ export default async function AboutPage() {
           <div className="relative">
             <div className="relative aspect-[1.25/1] overflow-hidden rounded-[2rem] border border-white shadow-[0_24px_75px_rgba(11,41,66,.14)]">
               <Image src={siteImages.aboutImage} alt="Biomedical and industrial engineering workshop" fill unoptimized className="object-cover transition-transform duration-700 hover:scale-[1.03] motion-image-enter" sizes="(max-width: 1024px) 100vw, 45vw" />
-              <div className="absolute bottom-4 left-4 right-4 rounded-2xl border border-white/70 bg-white/95 p-4 shadow-lg sm:bottom-6 sm:left-6 sm:right-6 sm:p-5">
-                <p className="text-xs font-bold uppercase tracking-wider text-brand-accent-hover">Across the equipment lifecycle</p>
-                <p className="mt-1 text-sm font-semibold text-brand-primary">Practical engineering support for healthcare and industry.</p>
-              </div>
             </div>
           </div>
         </div>

@@ -66,9 +66,9 @@ export default function AboutValueCards({
               className={`relative h-full w-full rounded-2xl transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] [transform-style:preserve-3d] shadow-sm hover:shadow-2xl group-hover:[transform:rotateY(180deg)] ${isFlipped ? "[transform:rotateY(180deg)]" : ""
                 }`}
             >
-              {/* FRONT FACE (DEFAULT): High-Resolution Image */}
+              {/* FRONT FACE (DEFAULT): Clean High-Resolution Image */}
               <div
-                className="absolute inset-0 h-full w-full rounded-2xl overflow-hidden [backface-visibility:hidden] border border-slate-200/90 bg-slate-900 shadow-md flex flex-col justify-between"
+                className="absolute inset-0 h-full w-full rounded-2xl overflow-hidden [backface-visibility:hidden] border border-slate-200/90 bg-slate-100 shadow-md"
               >
                 {/* Background Image */}
                 <Image
@@ -80,29 +80,6 @@ export default function AboutValueCards({
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   priority={index === 0}
                 />
-
-                {/* Subtle Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-black/20 to-black/30 pointer-events-none" />
-
-                {/* Top Badge: Step Number & Pillar Name */}
-                <div className="relative p-5 flex items-center justify-between z-10">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-900/80 text-emerald-400 text-xs font-mono font-bold backdrop-blur-md border border-emerald-500/30 shadow-sm">
-                    <span>{card.step}</span>
-                  </span>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-white/90 bg-black/50 px-2.5 py-1 rounded-full backdrop-blur-sm border border-white/10">
-                    AusinX
-                  </span>
-                </div>
-
-                {/* Bottom Overlay Title & Subtitle */}
-                <div className="relative p-5 z-10 bg-gradient-to-t from-slate-950/95 to-transparent">
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-emerald-400 block font-mono mb-1">
-                    About AusinX
-                  </span>
-                  <p className="text-base font-bold text-white leading-tight">
-                    {card.title}
-                  </p>
-                </div>
               </div>
 
               {/* BACK FACE (ON HOVER): Text Box with Emerald Badge & Description */}

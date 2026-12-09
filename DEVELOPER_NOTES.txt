@@ -1,0 +1,122 @@
+================================================================================
+AUSINX WEBSITE — DEVELOPER NOTES (INTERNAL ONLY)
+================================================================================
+
+Reference mapping for every item marked "Can be made editable" in
+CLIENT_EDITABILITY_GUIDE.txt (144 total items: 71 Already editable, 73 Can be
+made editable, 0 Needs verification).
+
+ITEMS MARKED "NEEDS VERIFICATION": None (0 items).
+
+--------------------------------------------------------------------------------
+A. WEBSITE HEADER
+--------------------------------------------------------------------------------
+Item 2   | src/components/layout/Header.tsx ("Home" nav link) | Effort: Quick
+Item 3   | src/components/layout/Header.tsx ("Services" nav button) | Effort: Quick
+Item 5   | src/components/layout/Header.tsx ("View all services ->" dropdown link) | Effort: Quick
+Item 6   | src/components/layout/Header.tsx ("Services overview" mobile link) | Effort: Quick
+Item 7   | src/components/layout/Header.tsx ("About Us" nav link) | Effort: Quick
+
+--------------------------------------------------------------------------------
+B. HOME PAGE
+--------------------------------------------------------------------------------
+Item 13  | src/components/home/HeroClient.tsx ("Explore Services" secondary CTA) | Effort: Quick
+Item 14  | src/components/home/HeroClient.tsx ("OEM-Trained Engineers" trust badge) | Effort: Quick
+Item 15  | src/components/home/HeroClient.tsx ("Under 2-Hour Response" trust badge) | Effort: Quick
+Item 25  | src/components/home/InteractiveBento.tsx ("Multi-Modality Engineering Excellence" pill) | Effort: Quick
+Item 29  | src/components/home/InteractiveBento.tsx (Card 1 category: "Diagnostic Imaging") | Effort: Quick
+Item 30  | src/components/home/InteractiveBento.tsx (Card 1 title: "Computed Tomography (CT) Systems") | Effort: Quick
+Item 32  | src/components/home/InteractiveBento.tsx (Card 2 category: "Surgical & Fluoroscopy") | Effort: Quick
+Item 33  | src/components/home/InteractiveBento.tsx (Card 2 title: "C-Arm & Mobile X-Ray") | Effort: Quick
+Item 35  | src/components/home/InteractiveBento.tsx (Card 3 category: "Telemetry & ICU") | Effort: Quick
+Item 36  | src/components/home/InteractiveBento.tsx (Card 3 title: "Patient Monitors & Ventilators") | Effort: Quick
+Item 38  | src/components/home/InteractiveBento.tsx (Card 4 category: "Point of Care") | Effort: Quick
+Item 39  | src/components/home/InteractiveBento.tsx (Card 4 title: "Ultrasound Transducers & Consoles") | Effort: Quick
+Note     | Items 29-39 can be stored as a 4-item array in homeContent (Zod + admin Home tab).
+
+--------------------------------------------------------------------------------
+C. SERVICES OVERVIEW PAGE
+--------------------------------------------------------------------------------
+Item 52  | src/app/services/page.tsx ("Australian Healthcare & Industrial Engineering" pill) | Effort: Quick
+Item 53  | src/app/services/page.tsx (H1: "Services for the full equipment lifecycle") | Effort: Quick
+Item 54  | src/app/services/page.tsx (Hero intro paragraph) | Effort: Quick
+Item 56  | src/app/services/page.tsx ("Pillar 01..04", "Sub-Service Scope & Details:", "Detailed Specifications") | Effort: Quick
+
+--------------------------------------------------------------------------------
+D. INDIVIDUAL SERVICE PAGES
+--------------------------------------------------------------------------------
+Item 69  | src/app/services/[slug]/page.tsx ("Engineering Service" badge) | Effort: Quick
+Item 70  | src/app/services/[slug]/page.tsx ("Enquire for This Service" CTA button) | Effort: Quick
+Item 72  | src/app/services/[slug]/page.tsx ("Service Capabilities & Scope" heading) | Effort: Quick
+Item 73  | src/app/services/[slug]/page.tsx ("Client copy from brief Section 7.3 used verbatim." subtitle) | Effort: Quick
+Item 74  | src/app/services/[slug]/page.tsx ("Operational Commitments" heading) | Effort: Quick
+Item 76  | src/app/services/[slug]/page.tsx ("Previous:" / "Next:" prefixes) | Effort: Quick
+
+--------------------------------------------------------------------------------
+E. ABOUT US PAGE
+--------------------------------------------------------------------------------
+Item 77  | src/app/about/page.tsx ("About AusinX Solutions" pill) | Effort: Quick
+Item 78  | src/app/about/page.tsx (H1: "Specialist Industrial & Biomedical Engineering Solutions") | Effort: Quick
+Item 79  | src/app/about/page.tsx (Hero intro paragraph) | Effort: Quick
+Item 82  | src/components/about/AboutPillarBadges.tsx (Badge 1: "National coverage") | Effort: Medium
+Item 83  | src/components/about/AboutPillarBadges.tsx (Badge 2: "Equipment lifecycle") | Effort: Medium
+Item 84  | src/components/about/AboutPillarBadges.tsx (Badge 3: "Safety and compliance") | Effort: Medium
+Item 86  | src/components/about/AboutValueCards.tsx (Flip Card 1 back-of-card title & paragraph; front is image-only) | Effort: Medium
+Item 88  | src/components/about/AboutValueCards.tsx (Flip Card 2 back-of-card title & paragraph; front is image-only) | Effort: Medium
+Item 90  | src/components/about/AboutValueCards.tsx (Flip Card 3 back-of-card title & paragraph; front is image-only) | Effort: Medium
+Item 91  | src/app/about/page.tsx ("Technical Standards & Modality Capabilities" header) | Effort: Quick
+Item 92  | src/app/about/page.tsx (Technical Standards Card 1) | Effort: Medium
+Item 93  | src/app/about/page.tsx (Technical Standards Card 2) | Effort: Medium
+Item 94  | src/app/about/page.tsx (Technical Standards Card 3) | Effort: Medium
+Item 95  | src/app/about/page.tsx (Technical Standards Card 4) | Effort: Medium
+Item 96  | src/app/about/page.tsx ("How AusinX Delivers Engineering Certainty" header) | Effort: Quick
+Item 97  | src/app/about/page.tsx (Operational Standard Card 1) | Effort: Medium
+Item 98  | src/app/about/page.tsx (Operational Standard Card 2) | Effort: Medium
+Item 99  | src/app/about/page.tsx (Operational Standard Card 3) | Effort: Medium
+Item 100 | src/app/about/page.tsx (Operational Standard Card 4) | Effort: Medium
+Item 101 | src/components/home/WhyChooseUs.tsx (Badge, heading & intro paragraph) | Effort: Quick
+Item 106 | src/components/home/WhyChooseUsSlider.tsx (4 slide badges, titles & descriptions) | Effort: Medium
+
+--------------------------------------------------------------------------------
+F. CONTACT PAGE
+--------------------------------------------------------------------------------
+Item 111 | src/app/contact/page.tsx (Top badge, H1 heading & subtitle) | Effort: Quick
+Item 112 | src/components/contact/ContactForm.tsx (Form heading) | Effort: Quick
+Item 113 | src/components/contact/ContactForm.tsx (Field labels & placeholders) | Effort: Medium
+Item 114 | src/components/contact/ContactForm.tsx (Security strip, consent text & Submit/Clear buttons) | Effort: Quick
+Item 115 | src/components/contact/ContactForm.tsx (Success & error messages) | Effort: Quick
+Item 117 | src/app/contact/page.tsx (Contact card caption, heading & bottom note) | Effort: Quick
+
+--------------------------------------------------------------------------------
+G. FOOTER
+--------------------------------------------------------------------------------
+Item 123 | src/components/layout/Footer.tsx (Short company summary paragraph) | Effort: Quick
+Item 124 | src/components/layout/Footer.tsx ("Services" heading & "All services" link) | Effort: Quick
+Item 125 | src/components/layout/Footer.tsx ("Contact Us" heading) | Effort: Quick
+Item 126 | src/components/layout/Footer.tsx (Copyright line & designer credit) | Effort: Quick
+Item 127 | src/components/layout/Footer.tsx ("Privacy Policy" link label) | Effort: Quick
+
+--------------------------------------------------------------------------------
+H. OTHER WEBSITE PAGES
+--------------------------------------------------------------------------------
+Item 128 | src/app/privacy/page.tsx ("TODO(client-review): Draft Privacy Policy" badge) | Effort: Quick
+Item 129 | src/app/privacy/page.tsx (Privacy Policy heading, date & 6 legal sections) | Effort: Medium
+Item 130 | src/app/privacy/page.tsx ("Return to Homepage" link) | Effort: Quick
+Item 131 | src/app/not-found.tsx (404 heading, message, quick links & buttons) | Effort: Quick
+
+--------------------------------------------------------------------------------
+I. GENERAL WEBSITE APPEARANCE & SITE-WIDE DETAILS
+--------------------------------------------------------------------------------
+Item 135 | src/app/layout.tsx, about/page.tsx, services/page.tsx, contact/page.tsx, privacy/page.tsx (SEO metadata) | Effort: Medium
+Item 137 | src/components/layout/LayoutClientWrapper.tsx ("Contact us" / "Call us" mobile floating button label) | Effort: Quick
+
+--------------------------------------------------------------------------------
+J. ADDITIONAL ADMIN CAPABILITIES (OPTIONAL FEATURES)
+--------------------------------------------------------------------------------
+Item 138 | src/app/admin/page.tsx & src/app/api/admin/content/route.ts (Add/delete services UI + validation) | Effort: Medium
+Item 139 | src/app/admin/page.tsx & src/lib/content.ts (Move up/down reorder for services array) | Effort: Medium
+Item 140 | src/app/[slug]/page.tsx, src/app/admin/page.tsx, src/lib/content.ts (Custom dynamic pages CMS) | Effort: Bigger
+Item 141 | src/components/layout/Header.tsx & src/app/admin/page.tsx (Configurable top nav order) | Effort: Medium
+Item 142 | src/lib/content.ts, src/app/admin/page.tsx, Footer.tsx, Contact page (Social links array) | Effort: Quick
+Item 143 | src/app/page.tsx, homeContent schema & src/app/admin/page.tsx (Section visibility toggles) | Effort: Quick
+Item 144 | src/components/layout/Footer.tsx & src/app/admin/page.tsx (Enable/render ABN from siteSettings) | Effort: Quick
