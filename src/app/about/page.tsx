@@ -2,13 +2,12 @@ import React from "react";
 import Image from "next/image";
 import type { Metadata } from "next";
 import {
-  ShieldCheck,
   FileCheck2,
   Users2,
   Cpu,
   PackageCheck,
 } from "lucide-react";
-import { getSiteImages } from "@/lib/content";
+import { getAboutCopy, getSiteImages } from "@/lib/content";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import AboutValueCards from "@/components/about/AboutValueCards";
 import AboutPillarBadges from "@/components/about/AboutPillarBadges";
@@ -57,25 +56,32 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage() {
-  const siteImages = await getSiteImages();
+  const [siteImages, aboutData] = await Promise.all([
+    getSiteImages(),
+    getAboutCopy(),
+  ]);
+  const heroHeading = aboutData.heroHeading ?? "";
+  const heroIntro = aboutData.heroIntro ?? "";
   return (
     <div className="bg-white">
       <section className="relative overflow-hidden border-b border-slate-200 bg-surface-subtle py-14 sm:py-20">
         <div className="pointer-events-none absolute -right-20 -top-36 h-96 w-96 rounded-full bg-brand-accent-light blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_.9fr] lg:px-8">
           {/* Hero Header */}
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-primary/5 text-brand-primary text-xs font-bold uppercase tracking-wider mb-4 border border-brand-primary/10">
-              <ShieldCheck className="w-4 h-4 text-brand-accent" />
-              <span>About AusinX Solutions</span>
+          {(heroHeading.trim() || heroIntro.trim()) && (
+            <div className="max-w-2xl">
+              {heroHeading.trim() && (
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-primary tracking-tight leading-tight font-heading">
+                  {heroHeading}
+                </h1>
+              )}
+              {heroIntro.trim() && (
+                <p className={`${heroHeading.trim() ? "mt-5 " : ""}max-w-xl text-lg text-slate-600 leading-relaxed`}>
+                  {heroIntro}
+                </p>
+              )}
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-primary tracking-tight leading-tight font-heading">
-              Specialist Industrial &amp; Biomedical Engineering Solutions
-            </h1>
-            <p className="mt-5 max-w-xl text-lg text-slate-600 leading-relaxed">
-              Supporting organisations across the entire equipment lifecycle, from the first planning conversation through to commissioning, ongoing maintenance, and safe disposal.
-            </p>
-          </div>
+          )}
           <div className="relative">
             <div className="relative aspect-[1.25/1] overflow-hidden rounded-[2rem] border border-white shadow-[0_24px_75px_rgba(11,41,66,.14)]">
               <Image src={siteImages.aboutImage} alt="Biomedical and industrial engineering workshop" fill unoptimized className="object-cover transition-transform duration-700 hover:scale-[1.03] motion-image-enter" sizes="(max-width: 1024px) 100vw, 45vw" />

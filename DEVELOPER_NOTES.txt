@@ -52,9 +52,6 @@ Item 76  | src/app/services/[slug]/page.tsx ("Previous:" / "Next:" prefixes) | E
 --------------------------------------------------------------------------------
 E. ABOUT US PAGE
 --------------------------------------------------------------------------------
-Item 77  | src/app/about/page.tsx ("About AusinX Solutions" pill) | Effort: Quick
-Item 78  | src/app/about/page.tsx (H1: "Specialist Industrial & Biomedical Engineering Solutions") | Effort: Quick
-Item 79  | src/app/about/page.tsx (Hero intro paragraph) | Effort: Quick
 Item 82  | src/components/about/AboutPillarBadges.tsx (Badge 1: "National coverage") | Effort: Medium
 Item 83  | src/components/about/AboutPillarBadges.tsx (Badge 2: "Equipment lifecycle") | Effort: Medium
 Item 84  | src/components/about/AboutPillarBadges.tsx (Badge 3: "Safety and compliance") | Effort: Medium

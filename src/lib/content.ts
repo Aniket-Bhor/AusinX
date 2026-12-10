@@ -102,6 +102,9 @@ export const siteSettings: SiteSettings = {
 };
 
 export const aboutCopy = {
+  heroHeading: "Specialist Industrial & Biomedical Engineering Solutions",
+  heroIntro:
+    "Supporting organisations across the entire equipment lifecycle, from the first planning conversation through to commissioning, ongoing maintenance, and safe disposal.",
   intro: [
     "AusinX provides a comprehensive, full-lifecycle range of engineering services for medical equipment, healthcare technology, and industrial products. We support organisations across the entire equipment lifecycle, from the first planning conversation through to safe, compliant disposal.",
     "Our team delivers complete, end-to-end solutions: planning, decommissioning, disposal, installation and commissioning. Whether you are fitting out a new clinical space, upgrading ageing technology or retiring equipment at end of life, we manage the detail so your teams can stay focused on patient care.",
@@ -323,7 +326,12 @@ export async function getAboutCopy(): Promise<typeof aboutCopy> {
 
   const saved = await readSectionFromActiveStore("about");
   if (saved && typeof saved === "object" && "intro" in saved && "whyChooseUs" in saved) {
-    return saved as typeof aboutCopy;
+    const a = saved as typeof aboutCopy;
+    return {
+      ...a,
+      heroHeading: typeof a.heroHeading === "string" ? a.heroHeading : aboutCopy.heroHeading,
+      heroIntro: typeof a.heroIntro === "string" ? a.heroIntro : aboutCopy.heroIntro,
+    };
   }
   return aboutCopy;
 }

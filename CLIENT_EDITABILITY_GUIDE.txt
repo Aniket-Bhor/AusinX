@@ -6,7 +6,7 @@ Review each item below and tick your choice:
 - Already editable: You can change this yourself in the admin panel right now.
 - Can be made editable: Fixed on the website now, but can be added to admin.
 
-SUMMARY: Total: 94 | Already editable: 52 | Can be made editable: 41 | Removed: 1
+SUMMARY: Total: 94 | Already editable: 53 | Can be made editable: 40 | Removed: 1
 
 ================================================================================
 A. WEBSITE HEADER (TOP BAR ON EVERY PAGE)
@@ -220,10 +220,8 @@ D. INDIVIDUAL SERVICE PAGES (4 PAGES)
 E. ABOUT US PAGE
 ================================================================================
 
-52. Website element: About Us top badge, main heading & intro paragraph
-    Current content: About AusinX Solutions | Specialist Industrial & Biomedical Engineering Solutions | Supporting organisations across the entire equipment lifecycle...
-    Current status: Can be made editable
-    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+52. Website element: About Us main heading & intro paragraph ("About AusinX Solutions" badge removed from the website)
+    Current status: Already editable (Admin: Home Page > About page - top section; blank hides element)
 
 53. Website element: About Us banner workshop image
     Current status: Already editable (Admin: Images > About Us Workshop)
