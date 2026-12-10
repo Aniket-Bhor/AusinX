@@ -100,6 +100,7 @@ export default async function AboutPage() {
             equipmentLifecycle: siteImages.aboutEquipmentLifecycle || "/extra/2about_us.png",
             safetyCompliance: siteImages.aboutSafetyCompliance || "/extra/3about_us.png",
           }}
+          cards={aboutData.flipCards}
         />
 
         {/* Technical Standards & Modality Expertise (Unique to About Page) */}

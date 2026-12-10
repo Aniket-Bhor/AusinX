@@ -226,6 +226,20 @@ export default function AdminDashboardPage() {
         setServicesData(list);
       }
       if (aData.data) {
+        const defaultFlipCards = [
+          {
+            title: "National coverage",
+            text: "AusinX is a proudly Australian-owned and operated company providing a full range of services for medical equipment, healthcare products and industrial products. We support organisations across the entire equipment lifecycle, from the first planning conversation through to safe, compliant disposal.",
+          },
+          {
+            title: "Equipment lifecycle",
+            text: "Our team delivers complete, end-to-end solutions: planning, decommissioning, disposal, installation and commissioning. Whether you are fitting out a new clinical space, upgrading ageing technology or retiring equipment at end of life, we manage the detail so your teams can stay focused on patient care.",
+          },
+          {
+            title: "Safety and compliance",
+            text: "We are committed to reliable parts supply, dependable logistics and exceptional service for the healthcare sector. We understand that downtime in a clinical and industrial environment has real consequences, so we work to keep your equipment available, accurate and performing as it should.",
+          },
+        ];
         setAboutData({
           ...aData.data,
           heroHeading:
@@ -236,6 +250,16 @@ export default function AdminDashboardPage() {
             typeof aData.data.heroIntro === "string"
               ? aData.data.heroIntro
               : "Supporting organisations across the entire equipment lifecycle, from the first planning conversation through to commissioning, ongoing maintenance, and safe disposal.",
+          flipCards: defaultFlipCards.map((def, idx) => ({
+            title:
+              typeof aData.data.flipCards?.[idx]?.title === "string"
+                ? aData.data.flipCards[idx].title
+                : def.title,
+            text:
+              typeof aData.data.flipCards?.[idx]?.text === "string"
+                ? aData.data.flipCards[idx].text
+                : def.text,
+          })),
         });
       }
       if (lData.data) {
@@ -2751,6 +2775,61 @@ export default function AdminDashboardPage() {
                         }}
                         className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
                       />
+                    </div>
+                  </div>
+
+                  <div className="space-y-4 border-b border-slate-100 pb-6">
+                    <div>
+                      <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                        About page - 3 flip cards
+                      </h3>
+                      <p className="text-[11px] text-slate-500 mt-0.5">
+                        Appears on: About Us page, back of the image card (leave blank to hide)
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      {[0, 1, 2].map((cardIdx) => {
+                        const card = aboutData.flipCards?.[cardIdx] || { title: "", text: "" };
+                        return (
+                          <div
+                            key={cardIdx}
+                            className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3"
+                          >
+                            <div>
+                              <label className="block text-xs font-bold text-slate-700 mb-1">
+                                Card {cardIdx + 1} title
+                              </label>
+                              <input
+                                type="text"
+                                value={card.title ?? ""}
+                                onChange={(e) => {
+                                  const nextCards = [...(aboutData.flipCards || [])];
+                                  nextCards[cardIdx] = { ...card, title: e.target.value };
+                                  setAboutData({ ...aboutData, flipCards: nextCards });
+                                  setHasUnsavedChanges(true);
+                                }}
+                                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-bold text-slate-700 mb-1">
+                                Card {cardIdx + 1} text
+                              </label>
+                              <textarea
+                                rows={4}
+                                value={card.text ?? ""}
+                                onChange={(e) => {
+                                  const nextCards = [...(aboutData.flipCards || [])];
+                                  nextCards[cardIdx] = { ...card, text: e.target.value };
+                                  setAboutData({ ...aboutData, flipCards: nextCards });
+                                  setHasUnsavedChanges(true);
+                                }}
+                                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
 

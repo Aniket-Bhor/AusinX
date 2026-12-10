@@ -55,9 +55,6 @@ E. ABOUT US PAGE
 Item 82  | src/components/about/AboutPillarBadges.tsx (Badge 1: "National coverage") | Effort: Medium
 Item 83  | src/components/about/AboutPillarBadges.tsx (Badge 2: "Equipment lifecycle") | Effort: Medium
 Item 84  | src/components/about/AboutPillarBadges.tsx (Badge 3: "Safety and compliance") | Effort: Medium
-Item 86  | src/components/about/AboutValueCards.tsx (Flip Card 1 back-of-card title & paragraph; front is image-only) | Effort: Medium
-Item 88  | src/components/about/AboutValueCards.tsx (Flip Card 2 back-of-card title & paragraph; front is image-only) | Effort: Medium
-Item 90  | src/components/about/AboutValueCards.tsx (Flip Card 3 back-of-card title & paragraph; front is image-only) | Effort: Medium
 Item 91  | src/app/about/page.tsx ("Technical Standards & Modality Capabilities" header) | Effort: Quick
 Item 92  | src/app/about/page.tsx (Technical Standards Card 1) | Effort: Medium
 Item 93  | src/app/about/page.tsx (Technical Standards Card 2) | Effort: Medium

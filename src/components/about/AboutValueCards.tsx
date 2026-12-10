@@ -13,32 +13,43 @@ interface IntroCardItem {
 
 export default function AboutValueCards({
   images,
+  cards,
 }: {
   images?: {
     nationalCoverage?: string;
     equipmentLifecycle?: string;
     safetyCompliance?: string;
   };
+  cards?: { title: string; text: string }[];
 }) {
   const cardsData: IntroCardItem[] = [
     {
       step: "01",
-      title: "National coverage",
-      text: "AusinX is a proudly Australian-owned and operated company providing a full range of services for medical equipment, healthcare products and industrial products. We support organisations across the entire equipment lifecycle, from the first planning conversation through to safe, compliant disposal.",
+      title: typeof cards?.[0]?.title === "string" ? cards[0].title : "National coverage",
+      text:
+        typeof cards?.[0]?.text === "string"
+          ? cards[0].text
+          : "AusinX is a proudly Australian-owned and operated company providing a full range of services for medical equipment, healthcare products and industrial products. We support organisations across the entire equipment lifecycle, from the first planning conversation through to safe, compliant disposal.",
       imgSrc: images?.nationalCoverage || "/extra/1about_us.png",
       imgAlt: "National coverage - AusinX Biomedical & Industrial Engineering Solutions",
     },
     {
       step: "02",
-      title: "Equipment lifecycle",
-      text: "Our team delivers complete, end-to-end solutions: planning, decommissioning, disposal, installation and commissioning. Whether you are fitting out a new clinical space, upgrading ageing technology or retiring equipment at end of life, we manage the detail so your teams can stay focused on patient care.",
+      title: typeof cards?.[1]?.title === "string" ? cards[1].title : "Equipment lifecycle",
+      text:
+        typeof cards?.[1]?.text === "string"
+          ? cards[1].text
+          : "Our team delivers complete, end-to-end solutions: planning, decommissioning, disposal, installation and commissioning. Whether you are fitting out a new clinical space, upgrading ageing technology or retiring equipment at end of life, we manage the detail so your teams can stay focused on patient care.",
       imgSrc: images?.equipmentLifecycle || "/extra/2about_us.png",
       imgAlt: "Equipment lifecycle - AusinX Installation & Commissioning Expertise",
     },
     {
       step: "03",
-      title: "Safety and compliance",
-      text: "We are committed to reliable parts supply, dependable logistics and exceptional service for the healthcare sector. We understand that downtime in a clinical and industrial environment has real consequences, so we work to keep your equipment available, accurate and performing as it should.",
+      title: typeof cards?.[2]?.title === "string" ? cards[2].title : "Safety and compliance",
+      text:
+        typeof cards?.[2]?.text === "string"
+          ? cards[2].text
+          : "We are committed to reliable parts supply, dependable logistics and exceptional service for the healthcare sector. We understand that downtime in a clinical and industrial environment has real consequences, so we work to keep your equipment available, accurate and performing as it should.",
       imgSrc: images?.safetyCompliance || "/extra/3about_us.png",
       imgAlt: "Safety and compliance - AusinX Parts Supply & Engineering Support",
     },
@@ -90,25 +101,17 @@ export default function AboutValueCards({
                   }`}
               >
                 <div className="space-y-4 transition-transform duration-500 ease-out group-hover:-translate-y-1">
-                  {/* Badge & Title */}
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`inline-flex items-center justify-center rounded-lg px-2.5 py-1 text-xs font-mono font-bold tracking-tight transition-colors ${index === 0 || index === 2
-                          ? "bg-emerald-600/15 text-emerald-800"
-                          : "bg-emerald-500/15 text-emerald-700"
-                        }`}
-                    >
-                      {card.step}
-                    </span>
-                    <span className="text-sm font-bold text-brand-primary">
+                  {card.title.trim() && (
+                    <h3 className="text-base font-bold text-brand-primary font-heading">
                       {card.title}
-                    </span>
-                  </div>
+                    </h3>
+                  )}
 
-                  {/* Body Paragraph */}
-                  <p className="text-[13.5px] sm:text-[14px] leading-relaxed text-slate-700 font-normal">
-                    {card.text}
-                  </p>
+                  {card.text.trim() && (
+                    <p className="text-[13.5px] sm:text-[14px] leading-relaxed text-slate-700 font-normal">
+                      {card.text}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>

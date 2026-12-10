@@ -6,7 +6,7 @@ Review each item below and tick your choice:
 - Already editable: You can change this yourself in the admin panel right now.
 - Can be made editable: Fixed on the website now, but can be added to admin.
 
-SUMMARY: Total: 94 | Already editable: 53 | Can be made editable: 40 | Removed: 1
+SUMMARY: Total: 94 | Already editable: 54 | Can be made editable: 39 | Removed: 1
 
 ================================================================================
 A. WEBSITE HEADER (TOP BAR ON EVERY PAGE)
@@ -243,10 +243,8 @@ E. ABOUT US PAGE
 58. Website element: Flipping Card 3 - Image ("Safety and compliance")
     Current status: Already editable (Admin: Images > About Us: "Safety and compliance")
 
-59. Website element: Flipping Cards 1-3 - Back-of-card titles & paragraphs
-    Current content: Front shows photo only; back shows 01 National coverage / 02 Equipment lifecycle / 03 Safety and compliance (full paragraphs on flip)
-    Current status: Can be made editable
-    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+59. Website element: Flipping Cards 1-3 - Back-of-card titles & paragraphs (numbers 01/02/03 removed)
+    Current status: Already editable (Admin: About Us Page > About page - 3 flip cards; blank hides title/text)
 
 60. Website element: "Technical Standards & Modality Capabilities" section (heading, subtitle & 4 cards)
     Current content: Diagnostic Imaging, Predictive Preventive Maintenance, AS/NZS 3551 Electrical Safety & QA, Industrial & Power Electronics

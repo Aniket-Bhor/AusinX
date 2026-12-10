@@ -105,6 +105,20 @@ export const aboutCopy = {
   heroHeading: "Specialist Industrial & Biomedical Engineering Solutions",
   heroIntro:
     "Supporting organisations across the entire equipment lifecycle, from the first planning conversation through to commissioning, ongoing maintenance, and safe disposal.",
+  flipCards: [
+    {
+      title: "National coverage",
+      text: "AusinX is a proudly Australian-owned and operated company providing a full range of services for medical equipment, healthcare products and industrial products. We support organisations across the entire equipment lifecycle, from the first planning conversation through to safe, compliant disposal.",
+    },
+    {
+      title: "Equipment lifecycle",
+      text: "Our team delivers complete, end-to-end solutions: planning, decommissioning, disposal, installation and commissioning. Whether you are fitting out a new clinical space, upgrading ageing technology or retiring equipment at end of life, we manage the detail so your teams can stay focused on patient care.",
+    },
+    {
+      title: "Safety and compliance",
+      text: "We are committed to reliable parts supply, dependable logistics and exceptional service for the healthcare sector. We understand that downtime in a clinical and industrial environment has real consequences, so we work to keep your equipment available, accurate and performing as it should.",
+    },
+  ],
   intro: [
     "AusinX provides a comprehensive, full-lifecycle range of engineering services for medical equipment, healthcare technology, and industrial products. We support organisations across the entire equipment lifecycle, from the first planning conversation through to safe, compliant disposal.",
     "Our team delivers complete, end-to-end solutions: planning, decommissioning, disposal, installation and commissioning. Whether you are fitting out a new clinical space, upgrading ageing technology or retiring equipment at end of life, we manage the detail so your teams can stay focused on patient care.",
@@ -331,6 +345,10 @@ export async function getAboutCopy(): Promise<typeof aboutCopy> {
       ...a,
       heroHeading: typeof a.heroHeading === "string" ? a.heroHeading : aboutCopy.heroHeading,
       heroIntro: typeof a.heroIntro === "string" ? a.heroIntro : aboutCopy.heroIntro,
+      flipCards: aboutCopy.flipCards.map((def, idx) => ({
+        title: typeof a.flipCards?.[idx]?.title === "string" ? a.flipCards[idx].title : def.title,
+        text: typeof a.flipCards?.[idx]?.text === "string" ? a.flipCards[idx].text : def.text,
+      })),
     };
   }
   return aboutCopy;
