@@ -1460,12 +1460,11 @@ export default function AdminDashboardPage() {
 
                     <div className="space-y-3">
                       <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-                        Operational Commitments (leave blank to hide)
+                        Operational Commitments (leave any box blank to hide)
                       </label>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {[0, 1, 2, 3].map((slotIdx) => {
-                          const currentHighlights: string[] =
-                            servicesData[selectedServiceIndex]?.keyHighlights || [];
+                          const currentList = servicesData[selectedServiceIndex]?.keyHighlights || [];
                           return (
                             <div key={slotIdx}>
                               <label className="block text-[11px] font-semibold text-slate-600 mb-1">
@@ -1473,10 +1472,10 @@ export default function AdminDashboardPage() {
                               </label>
                               <input
                                 type="text"
-                                value={currentHighlights[slotIdx] ?? ""}
+                                value={currentList[slotIdx] ?? ""}
                                 onChange={(e) => {
                                   const updated = [...servicesData];
-                                  const existing = [...(updated[selectedServiceIndex].keyHighlights || [])];
+                                  const existing = [...(updated[selectedServiceIndex]?.keyHighlights || [])];
                                   while (existing.length < 4) existing.push("");
                                   existing[slotIdx] = e.target.value;
                                   updated[selectedServiceIndex].keyHighlights = existing;

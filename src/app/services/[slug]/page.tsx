@@ -148,7 +148,7 @@ export default async function ServiceDetailPage({
           </div>
         </div>
 
-        {/* Sub-Services Capabilities */}
+        {/* Sub-Services Capabilities (Verbatim Copy from Section 7.3) */}
         <div className="bg-surface rounded-3xl p-7 sm:p-10 border border-slate-200/90 shadow-sm space-y-6">
           <div className="border-b border-slate-100 pb-4">
             <h2 className="text-2xl font-bold text-brand-primary font-heading">
@@ -179,21 +179,19 @@ export default async function ServiceDetailPage({
           <h2 className="text-xl font-bold text-brand-primary font-heading">
             Operational Commitments
           </h2>
-          {service.keyHighlights.filter((hl) => hl?.trim()).length > 0 && (
-            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm text-slate-700">
-              {service.keyHighlights
-                .filter((hl) => hl?.trim())
-                .map((hl, idx) => (
-                  <li
-                    key={`${idx}-${hl}`}
-                    className="flex items-center gap-2.5 p-4 rounded-xl bg-slate-50 border border-slate-100/90 hover:bg-white hover:shadow-sm transition-all"
-                  >
-                    <span className="w-2.5 h-2.5 rounded-full bg-brand-accent shrink-0" />
-                    <span className="font-semibold text-brand-primary">{hl}</span>
-                  </li>
-                ))}
-            </ul>
-          )}
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm text-slate-700">
+            {(service.keyHighlights || [])
+              .filter((hl) => hl?.trim())
+              .map((hl, idx) => (
+                <li
+                  key={`${idx}-${hl}`}
+                  className="flex items-center gap-2.5 p-4 rounded-xl bg-slate-50 border border-slate-100/90 hover:bg-white hover:shadow-sm transition-all"
+                >
+                  <span className="w-2.5 h-2.5 rounded-full bg-brand-accent shrink-0" />
+                  <span className="font-semibold text-brand-primary">{hl}</span>
+                </li>
+              ))}
+          </ul>
         </div>
 
         {/* Next / Previous Pillar Navigation */}
