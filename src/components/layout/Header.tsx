@@ -49,15 +49,15 @@ export default function Header({
           : "border-slate-200/70 bg-white/95 shadow-none backdrop-blur-sm"
           }`}
       >
-        <div className="mx-auto flex h-[68px] md:h-[100px] md:max-w-[1200px] items-center justify-between md:justify-center md:gap-10 px-4 sm:px-6">
+        <div className="mx-auto flex h-[68px] md:h-[100px] md:max-w-[1200px] items-center justify-between md:justify-center md:gap-12 px-4 sm:px-6">
           <Link href="/" aria-label="AusinX home" className="flex h-full shrink-0 items-center">
             <Logo src={logoUrl} className="h-14 md:h-20 w-auto" />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-10" aria-label="Main navigation">
+          <nav className="hidden md:flex items-center gap-12" aria-label="Main navigation">
             <Link
               href="/"
-              className={`group relative py-2 text-sm font-medium whitespace-nowrap transition-colors ${isLinkActive("/") ? "text-brand-accent-hover font-semibold" : "text-slate-700 hover:text-brand-accent"
+              className={`group relative py-2 text-[16.5px] font-medium whitespace-nowrap transition-colors ${isLinkActive("/") ? "text-brand-accent-hover font-semibold" : "text-slate-700 hover:text-brand-accent"
                 }`}
             >
               <span>Home</span>
@@ -73,7 +73,7 @@ export default function Header({
                 onClick={() => setServicesOpen((open) => !open)}
                 onFocus={() => setServicesOpen(true)}
                 aria-expanded={servicesOpen}
-                className={`group relative py-2 text-sm font-medium whitespace-nowrap transition-colors inline-flex items-center ${isLinkActive("/services") ? "text-brand-accent-hover font-semibold" : "text-slate-700 hover:text-brand-accent"
+                className={`group relative py-2 text-[16.5px] font-medium whitespace-nowrap transition-colors inline-flex items-center ${isLinkActive("/services") ? "text-brand-accent-hover font-semibold" : "text-slate-700 hover:text-brand-accent"
                   }`}
               >
                 <span>Services</span>
@@ -109,7 +109,7 @@ export default function Header({
 
             <Link
               href="/about"
-              className={`group relative py-2 text-sm font-medium whitespace-nowrap transition-colors ${isLinkActive("/about") ? "text-brand-accent-hover font-semibold" : "text-slate-700 hover:text-brand-accent"
+              className={`group relative py-2 text-[16.5px] font-medium whitespace-nowrap transition-colors ${isLinkActive("/about") ? "text-brand-accent-hover font-semibold" : "text-slate-700 hover:text-brand-accent"
                 }`}
             >
               <span>About Us</span>
