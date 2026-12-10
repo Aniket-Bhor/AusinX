@@ -71,7 +71,7 @@ export default async function AboutPage() {
           {(heroHeading.trim() || heroIntro.trim()) && (
             <div className="max-w-2xl">
               {heroHeading.trim() && (
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-primary tracking-tight leading-tight font-heading">
+                <h1 className="text-[24px] sm:text-[29px] lg:text-[38px] font-extrabold text-brand-primary tracking-tight leading-[1.15] font-heading">
                   {heroHeading}
                 </h1>
               )}

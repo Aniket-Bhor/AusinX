@@ -31,6 +31,7 @@ import {
   Sparkles,
   Palette,
   Type,
+  FileText,
 } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 import { PALETTES, type ThemePalette } from "@/lib/themes";
@@ -94,7 +95,7 @@ export default function AdminDashboardPage() {
   const [user, setUser] = useState<AdminUser | null>(null);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<
-    "enquiries" | "home" | "services" | "images" | "theme" | "settings"
+    "enquiries" | "home" | "about" | "services" | "images" | "theme" | "settings"
   >("enquiries");
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
@@ -110,7 +111,7 @@ export default function AdminDashboardPage() {
     return () => window.removeEventListener("beforeunload", handleBeforeUnload);
   }, [hasUnsavedChanges]);
 
-  const switchTab = (tab: "enquiries" | "home" | "services" | "images" | "theme" | "settings") => {
+  const switchTab = (tab: "enquiries" | "home" | "about" | "services" | "images" | "theme" | "settings") => {
     if (hasUnsavedChanges && activeTab !== tab) {
       const confirmLeave = window.confirm("You have unsaved changes. Are you sure you want to switch tabs without saving?");
       if (!confirmLeave) return;
@@ -823,6 +824,7 @@ export default function AdminDashboardPage() {
           {[
             { id: "enquiries", label: "Enquiries", icon: Inbox, badge: enquiries.filter((e) => e.status === "new").length },
             { id: "home", label: "Home Page", icon: Layers },
+            { id: "about", label: "About Us Page", icon: FileText },
             { id: "services", label: "Services", icon: Wrench },
             { id: "images", label: "Images", icon: ImageIcon },
             { id: "theme", label: "Colors & Theme", icon: Palette },
@@ -881,6 +883,7 @@ export default function AdminDashboardPage() {
             {[
               { id: "enquiries", label: "Enquiries", icon: Inbox, desc: "Customer messages", badge: enquiries.filter((e) => e.status === "new").length },
               { id: "home", label: "Home Page", icon: Layers, desc: "Hero, stats & steps" },
+              { id: "about", label: "About Us Page", icon: FileText, desc: "Hero, intro & key pillars" },
               { id: "services", label: "Services", icon: Wrench, desc: "Capabilities & scope" },
               { id: "images", label: "Images", icon: ImageIcon, desc: "Photos & banners" },
               { id: "theme", label: "Colors & Theme", icon: Palette, desc: "12 live palettes" },
@@ -2639,6 +2642,79 @@ export default function AdminDashboardPage() {
                 </div>
 
                 <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-sm space-y-6">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                      5-Stage Lifecycle Integration Steps
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
+                      {lifecycleData.map((step: any, idx: number) => (
+                        <div
+                          key={idx}
+                          className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs"
+                        >
+                          <span className="font-mono text-[10px] font-bold text-brand-accent block">
+                            Step {step.step}
+                          </span>
+                          <input
+                            type="text"
+                            value={step.title}
+                            onChange={(e) => {
+                              const updated = [...lifecycleData];
+                              updated[idx].title = e.target.value;
+                              setLifecycleData(updated);
+                            }}
+                            className="w-full px-2 py-1 rounded border border-slate-300 text-xs font-bold"
+                          />
+                          <textarea
+                            rows={3}
+                            value={step.description}
+                            onChange={(e) => {
+                              const updated = [...lifecycleData];
+                              updated[idx].description = e.target.value;
+                              setLifecycleData(updated);
+                            }}
+                            className="w-full px-2 py-1 rounded border border-slate-300 text-[11px]"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-slate-100 flex justify-end">
+                    <button
+                      type="submit"
+                      disabled={savingHome}
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-accent text-white font-bold text-sm hover:bg-brand-accent-hover transition-colors shadow-md disabled:opacity-50"
+                    >
+                      {savingHome ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <Save className="w-4 h-4" />
+                      )}
+                      <span>Save changes</span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          )}
+
+          {/* TAB: ABOUT US PAGE */}
+          {activeTab === "about" && aboutData && (
+            <div className="space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h1 className="text-2xl font-extrabold text-brand-primary font-heading">
+                    About Us Page
+                  </h1>
+                  <p className="text-xs text-slate-500 mt-1">
+                    Edit the About Us top section, intro paragraphs, and 4 key pillars.
+                  </p>
+                </div>
+              </div>
+
+              <form onSubmit={handleSaveHome} className="space-y-6">
+                <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-sm space-y-6">
                   <div className="space-y-4 border-b border-slate-100 pb-6">
                     <div>
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
@@ -2728,44 +2804,6 @@ export default function AdminDashboardPage() {
                               setAboutData({ ...aboutData, whyChooseUs: updated });
                             }}
                             className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                      5-Stage Lifecycle Integration Steps
-                    </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
-                      {lifecycleData.map((step: any, idx: number) => (
-                        <div
-                          key={idx}
-                          className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs"
-                        >
-                          <span className="font-mono text-[10px] font-bold text-brand-accent block">
-                            Step {step.step}
-                          </span>
-                          <input
-                            type="text"
-                            value={step.title}
-                            onChange={(e) => {
-                              const updated = [...lifecycleData];
-                              updated[idx].title = e.target.value;
-                              setLifecycleData(updated);
-                            }}
-                            className="w-full px-2 py-1 rounded border border-slate-300 text-xs font-bold"
-                          />
-                          <textarea
-                            rows={3}
-                            value={step.description}
-                            onChange={(e) => {
-                              const updated = [...lifecycleData];
-                              updated[idx].description = e.target.value;
-                              setLifecycleData(updated);
-                            }}
-                            className="w-full px-2 py-1 rounded border border-slate-300 text-[11px]"
                           />
                         </div>
                       ))}

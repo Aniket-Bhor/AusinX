@@ -221,7 +221,7 @@ E. ABOUT US PAGE
 ================================================================================
 
 52. Website element: About Us main heading & intro paragraph ("About AusinX Solutions" badge removed from the website)
-    Current status: Already editable (Admin: Home Page > About page - top section; blank hides element)
+    Current status: Already editable (Admin: About Us Page > About page - top section; blank hides element)
 
 53. Website element: About Us banner workshop image
     Current status: Already editable (Admin: Images > About Us Workshop)
@@ -272,7 +272,7 @@ E. ABOUT US PAGE
     Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
 
 65. Website element: Trust section - 4 Feature Cards (titles & descriptions)
-    Current status: Already editable (Admin: Home Page > "Why Choose Us" 4 Key Pillars)
+    Current status: Already editable (Admin: About Us Page > Why Healthcare Teams Choose AusinX)
 
 ================================================================================
 F. CONTACT PAGE
