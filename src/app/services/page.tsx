@@ -123,12 +123,6 @@ export default async function ServicesPage() {
                   {/* Service Information */}
                   <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-between space-y-6">
                     <div className="space-y-4">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold uppercase tracking-wider text-brand-accent-hover bg-brand-accent-light px-2.5 py-1 rounded-md border border-brand-accent/20">
-                          Pillar 0{index + 1}
-                        </span>
-                      </div>
-
                       <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-primary font-heading">
                         {service.title}
                       </h2>

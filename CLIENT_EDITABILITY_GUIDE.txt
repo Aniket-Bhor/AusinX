@@ -173,8 +173,8 @@ C. SERVICES OVERVIEW PAGE
 41. Website element: Services page top banner right-side image
     Current status: Already editable (Admin: Images > Services page image)
 
-42. Website element: Service card fixed labels & button ("Pillar 01..04", "Sub-Service Scope & Details:", "Detailed Specifications")
-    Current content: Pillar 01..04 / Sub-Service Scope & Details: / Detailed Specifications
+42. Website element: Service card fixed labels & button ("Sub-Service Scope & Details:", "Detailed Specifications"; "Pillar 01..04" badge removed)
+    Current content: Sub-Service Scope & Details: / Detailed Specifications (Pillar 01..04 badge removed from the website)
     Current status: Can be made editable
     Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
 
@@ -195,21 +195,21 @@ D. INDIVIDUAL SERVICE PAGES (4 PAGES)
 ================================================================================
 (Service titles, descriptions, and sub-service cards are shared with Section C.)
 
-47. Website element: Top badge & enquiry button on all 4 service pages
-    Current content: Engineering Service / Enquire for This Service
+47. Website element: Enquiry button on all 4 service pages ("Engineering Service" badge removed)
+    Current content: Enquire for This Service ("Engineering Service" label removed from the website)
     Current status: Can be made editable
     Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
 
 48. Website element: Hero right-side image on each individual service page (4 pages)
     Current status: Already editable (Admin: Images > Service Page Images, or Services > Page image)
 
-49. Website element: Capabilities & Commitments section headings and note
-    Current content: Service Capabilities & Scope / Client copy from brief Section 7.3 used verbatim. / Operational Commitments
+49. Website element: Capabilities & Commitments section headings ("Client copy from brief Section 7.3..." note removed)
+    Current content: Service Capabilities & Scope / Operational Commitments (internal note removed from the website)
     Current status: Can be made editable
     Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
 
-50. Website element: Operational commitments bullet list (4 bullets per service page)
-    Current status: Already editable (Admin: Services > Key Highlights)
+50. Website element: Operational commitments bullet list (4 separate Commitment 1 to 4 boxes per service)
+    Current status: Already editable (Admin: Services > [select service] > Operational Commitments (Commitment 1 to Commitment 4))
 
 51. Website element: Bottom "Previous" and "Next" navigation bar prefixes
     Current content: Previous: [Service Name] / Next: [Service Name]

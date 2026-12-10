@@ -104,10 +104,7 @@ export default async function ServiceDetailPage({
                   <Icon className="w-6 h-6" />
                 </div>
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-brand-accent-hover bg-brand-accent-light px-2.5 py-0.5 rounded border border-brand-accent/20">
-                    Engineering Service
-                  </span>
-                  <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-primary tracking-tight font-heading mt-1">
+                  <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-primary tracking-tight font-heading">
                     {service.title}
                   </h1>
                 </div>
@@ -151,15 +148,12 @@ export default async function ServiceDetailPage({
           </div>
         </div>
 
-        {/* Sub-Services Capabilities (Verbatim Copy from Section 7.3) */}
+        {/* Sub-Services Capabilities */}
         <div className="bg-surface rounded-3xl p-7 sm:p-10 border border-slate-200/90 shadow-sm space-y-6">
           <div className="border-b border-slate-100 pb-4">
             <h2 className="text-2xl font-bold text-brand-primary font-heading">
               Service Capabilities &amp; Scope
             </h2>
-            <p className="text-xs text-text-muted mt-1">
-              Client copy from brief Section 7.3 used verbatim.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
@@ -185,17 +179,21 @@ export default async function ServiceDetailPage({
           <h2 className="text-xl font-bold text-brand-primary font-heading">
             Operational Commitments
           </h2>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm text-slate-700">
-            {service.keyHighlights.map((hl) => (
-              <li
-                key={hl}
-                className="flex items-center gap-2.5 p-4 rounded-xl bg-slate-50 border border-slate-100/90 hover:bg-white hover:shadow-sm transition-all"
-              >
-                <span className="w-2.5 h-2.5 rounded-full bg-brand-accent shrink-0" />
-                <span className="font-semibold text-brand-primary">{hl}</span>
-              </li>
-            ))}
-          </ul>
+          {service.keyHighlights.filter((hl) => hl?.trim()).length > 0 && (
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm text-slate-700">
+              {service.keyHighlights
+                .filter((hl) => hl?.trim())
+                .map((hl, idx) => (
+                  <li
+                    key={`${idx}-${hl}`}
+                    className="flex items-center gap-2.5 p-4 rounded-xl bg-slate-50 border border-slate-100/90 hover:bg-white hover:shadow-sm transition-all"
+                  >
+                    <span className="w-2.5 h-2.5 rounded-full bg-brand-accent shrink-0" />
+                    <span className="font-semibold text-brand-primary">{hl}</span>
+                  </li>
+                ))}
+            </ul>
+          )}
         </div>
 
         {/* Next / Previous Pillar Navigation */}

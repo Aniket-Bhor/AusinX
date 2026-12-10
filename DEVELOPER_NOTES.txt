@@ -40,15 +40,13 @@ C. SERVICES OVERVIEW PAGE
 Item 52  | src/app/services/page.tsx ("Australian Healthcare & Industrial Engineering" pill) | Effort: Quick
 Item 53  | src/app/services/page.tsx (H1: "Services for the full equipment lifecycle") | Effort: Quick
 Item 54  | src/app/services/page.tsx (Hero intro paragraph) | Effort: Quick
-Item 56  | src/app/services/page.tsx ("Pillar 01..04", "Sub-Service Scope & Details:", "Detailed Specifications") | Effort: Quick
+Item 56  | src/app/services/page.tsx ("Sub-Service Scope & Details:", "Detailed Specifications") | Effort: Quick
 
 --------------------------------------------------------------------------------
 D. INDIVIDUAL SERVICE PAGES
 --------------------------------------------------------------------------------
-Item 69  | src/app/services/[slug]/page.tsx ("Engineering Service" badge) | Effort: Quick
 Item 70  | src/app/services/[slug]/page.tsx ("Enquire for This Service" CTA button) | Effort: Quick
 Item 72  | src/app/services/[slug]/page.tsx ("Service Capabilities & Scope" heading) | Effort: Quick
-Item 73  | src/app/services/[slug]/page.tsx ("Client copy from brief Section 7.3 used verbatim." subtitle) | Effort: Quick
 Item 74  | src/app/services/[slug]/page.tsx ("Operational Commitments" heading) | Effort: Quick
 Item 76  | src/app/services/[slug]/page.tsx ("Previous:" / "Next:" prefixes) | Effort: Quick
 

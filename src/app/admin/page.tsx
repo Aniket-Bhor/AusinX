@@ -1317,7 +1317,7 @@ export default function AdminDashboardPage() {
 
                       <div>
                         <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                          Main Pillar Title
+                          Service Title
                         </label>
                         <input
                           type="text"
@@ -1458,24 +1458,37 @@ export default function AdminDashboardPage() {
                       />
                     </div>
 
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                        Key Highlights (one per line)
+                    <div className="space-y-3">
+                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                        Operational Commitments (leave blank to hide)
                       </label>
-                      <textarea
-                        rows={4}
-                        value={(servicesData[selectedServiceIndex]?.keyHighlights || []).join("\n")}
-                        onChange={(e) => {
-                          const updated = [...servicesData];
-                          updated[selectedServiceIndex].keyHighlights = e.target.value
-                            .split("\n")
-                            .map((line) => line.trim())
-                            .filter(Boolean);
-                          setServicesData(updated);
-                        }}
-                        placeholder="Preventive maintenance scheduling\nRapid response support"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent"
-                      />
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {[0, 1, 2, 3].map((slotIdx) => {
+                          const currentHighlights: string[] =
+                            servicesData[selectedServiceIndex]?.keyHighlights || [];
+                          return (
+                            <div key={slotIdx}>
+                              <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                                Commitment {slotIdx + 1}
+                              </label>
+                              <input
+                                type="text"
+                                value={currentHighlights[slotIdx] ?? ""}
+                                onChange={(e) => {
+                                  const updated = [...servicesData];
+                                  const existing = [...(updated[selectedServiceIndex].keyHighlights || [])];
+                                  while (existing.length < 4) existing.push("");
+                                  existing[slotIdx] = e.target.value;
+                                  updated[selectedServiceIndex].keyHighlights = existing;
+                                  setServicesData(updated);
+                                }}
+                                placeholder={`Commitment ${slotIdx + 1}`}
+                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent"
+                              />
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
 
                     <div className="pt-2">
