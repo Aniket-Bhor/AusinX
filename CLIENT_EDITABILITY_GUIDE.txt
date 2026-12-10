@@ -165,16 +165,16 @@ B. HOME PAGE
 C. SERVICES OVERVIEW PAGE
 ================================================================================
 
-40. Website element: Services page top badge, heading & intro paragraph
-    Current content: Australian Healthcare & Industrial Engineering | Services for the full equipment lifecycle | AusinX provides a full range of services...
+40. Website element: Services page heading & intro paragraph ("Australian Healthcare & Industrial Engineering" badge removed from the website)
+    Current content: Services for the full equipment lifecycle | AusinX provides a full range of services... (top badge removed)
     Current status: Can be made editable
     Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
 
 41. Website element: Services page top banner right-side image
     Current status: Already editable (Admin: Images > Services page image)
 
-42. Website element: Service card fixed labels & button ("Sub-Service Scope & Details:", "Detailed Specifications"; "Pillar" label removed from the website)
-    Current content: Sub-Service Scope & Details: / Detailed Specifications (Pillar 01..04 removed)
+42. Website element: Service card fixed label ("Sub-Service Scope & Details:"; "Pillar" and "Detailed Specifications" button removed from the website)
+    Current content: Sub-Service Scope & Details: (Pillar 01..04 and Detailed Specifications button removed)
     Current status: Can be made editable
     Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
 

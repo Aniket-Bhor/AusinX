@@ -1,5 +1,4 @@
 import React from "react";
-import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import {
@@ -7,9 +6,7 @@ import {
   Cpu,
   Package,
   Gauge,
-  ArrowRight,
   CheckCircle2,
-  ShieldCheck,
   ImageIcon,
 } from "lucide-react";
 import { getServices, getSiteImages } from "@/lib/content";
@@ -49,11 +46,6 @@ export default async function ServicesPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-brand-accent-hover text-xs font-semibold border border-brand-accent/20">
-                <ShieldCheck className="w-4 h-4 text-brand-accent" />
-                <span>Australian Healthcare & Industrial Engineering</span>
-              </div>
-
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-brand-primary tracking-tight leading-tight font-heading">
                 Services for the full equipment lifecycle
               </h1>
@@ -155,17 +147,6 @@ export default async function ServicesPage() {
                           ))}
                         </div>
                       </div>
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                      <Link
-                        href={`/services/${service.slug}`}
-                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-brand-primary text-white font-bold text-sm hover:bg-brand-primary-hover transition-colors shadow-sm"
-                      >
-                        <span>Detailed Specifications</span>
-                        <ArrowRight className="w-4 h-4 text-brand-accent" />
-                      </Link>
                     </div>
                   </div>
                 </div>

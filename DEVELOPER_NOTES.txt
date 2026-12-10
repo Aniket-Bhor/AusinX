@@ -37,10 +37,9 @@ Note     | Items 29-39 can be stored as a 4-item array in homeContent (Zod + adm
 --------------------------------------------------------------------------------
 C. SERVICES OVERVIEW PAGE
 --------------------------------------------------------------------------------
-Item 52  | src/app/services/page.tsx ("Australian Healthcare & Industrial Engineering" pill) | Effort: Quick
 Item 53  | src/app/services/page.tsx (H1: "Services for the full equipment lifecycle") | Effort: Quick
 Item 54  | src/app/services/page.tsx (Hero intro paragraph) | Effort: Quick
-Item 56  | src/app/services/page.tsx ("Sub-Service Scope & Details:", "Detailed Specifications") | Effort: Quick
+Item 56  | src/app/services/page.tsx ("Sub-Service Scope & Details:") | Effort: Quick
 
 --------------------------------------------------------------------------------
 D. INDIVIDUAL SERVICE PAGES
