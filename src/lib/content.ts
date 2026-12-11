@@ -351,7 +351,15 @@ export async function getAboutCopy(): Promise<typeof aboutCopy> {
     return {
       ...a,
       heroHeading: typeof a.heroHeading === "string" ? a.heroHeading : aboutCopy.heroHeading,
-      heroIntro: typeof a.heroIntro === "string" ? a.heroIntro : aboutCopy.heroIntro,
+      heroIntro:
+        typeof a.heroIntro === "string"
+          ? a.heroIntro
+          : Array.isArray(a.intro) &&
+              typeof a.intro[0] === "string" &&
+              a.intro[0].trim() &&
+              a.intro[0] !== aboutCopy.intro[0]
+            ? a.intro[0]
+            : aboutCopy.heroIntro,
       trustBadge: typeof a.trustBadge === "string" ? a.trustBadge : aboutCopy.trustBadge,
       trustHeading: typeof a.trustHeading === "string" ? a.trustHeading : aboutCopy.trustHeading,
       trustIntro: typeof a.trustIntro === "string" ? a.trustIntro : aboutCopy.trustIntro,

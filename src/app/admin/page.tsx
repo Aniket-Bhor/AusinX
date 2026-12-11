@@ -257,7 +257,12 @@ export default function AdminDashboardPage() {
           heroIntro:
             typeof aData.data.heroIntro === "string"
               ? aData.data.heroIntro
-              : "Supporting organisations across the entire equipment lifecycle, from the first planning conversation through to commissioning, ongoing maintenance, and safe disposal.",
+              : Array.isArray(aData.data.intro) &&
+                  typeof aData.data.intro[0] === "string" &&
+                  aData.data.intro[0].trim() &&
+                  !aData.data.intro[0].startsWith("AusinX provides a comprehensive, full-lifecycle range")
+                ? aData.data.intro[0]
+                : "Supporting organisations across the entire equipment lifecycle, from the first planning conversation through to commissioning, ongoing maintenance, and safe disposal.",
           trustBadge:
             typeof aData.data.trustBadge === "string"
               ? aData.data.trustBadge
@@ -2740,27 +2745,6 @@ export default function AdminDashboardPage() {
                           </div>
                         );
                       })}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                      About Us Intro Paragraphs
-                    </label>
-                    <div className="space-y-2">
-                      {aboutData.intro?.map((p: string, idx: number) => (
-                        <textarea
-                          key={idx}
-                          rows={2}
-                          value={p}
-                          onChange={(e) => {
-                            const newIntro = [...aboutData.intro];
-                            newIntro[idx] = e.target.value;
-                            setAboutData({ ...aboutData, intro: newIntro });
-                          }}
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
-                        />
-                      ))}
                     </div>
                   </div>
 
