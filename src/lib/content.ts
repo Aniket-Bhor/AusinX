@@ -4,18 +4,21 @@ import { getLocalContentSection } from "@/lib/local-content-storage";
 import { PALETTES, type ThemePalette } from "@/lib/themes";
 import { FONT_PRESETS, type FontPreset } from "@/lib/fonts";
 import {
+  defaultContactContent,
   defaultHeroMetrics,
   defaultHomeContent,
   defaultSiteImages,
+  mergeContactContent,
   mergeHomeContent,
+  type ContactContentConfig,
   type HeroMetricItem,
   type HeroMetricsConfig,
   type HomeContentConfig,
   type SiteImages,
 } from "@/lib/site-images";
 
-export type { HeroMetricItem, HeroMetricsConfig, HomeContentConfig, SiteImages };
-export { defaultHeroMetrics, defaultHomeContent, defaultSiteImages };
+export type { ContactContentConfig, HeroMetricItem, HeroMetricsConfig, HomeContentConfig, SiteImages };
+export { defaultContactContent, defaultHeroMetrics, defaultHomeContent, defaultSiteImages };
 
 export interface SiteThemeConfig {
   themeId: string;
@@ -500,6 +503,17 @@ export async function getHomeContent(): Promise<HomeContentConfig> {
     return mergeHomeContent(saved);
   }
   return defaultHomeContent;
+}
+
+export async function getContactContent(): Promise<ContactContentConfig> {
+  "use cache";
+  cacheTag("contact-content");
+
+  const saved = await readSectionFromActiveStore("contactContent");
+  if (saved && typeof saved === "object") {
+    return mergeContactContent(saved);
+  }
+  return defaultContactContent;
 }
 
 

@@ -158,3 +158,125 @@ export function mergeHomeContent(raw: unknown): HomeContentConfig {
   };
 }
 
+export const contactContentSchema = z.object({
+  topBadge: z.string().optional(),
+  heading: z.string().optional(),
+  intro: z.string().optional(),
+  cardHeading: z.string().optional(),
+  addressLabel: z.string().optional(),
+  emailLabel: z.string().optional(),
+  phoneLabel: z.string().optional(),
+  hoursLabel: z.string().optional(),
+  formHeading: z.string().optional(),
+  nameLabel: z.string().optional(),
+  namePlaceholder: z.string().optional(),
+  organisationLabel: z.string().optional(),
+  organisationPlaceholder: z.string().optional(),
+  emailLabelForm: z.string().optional(),
+  emailPlaceholder: z.string().optional(),
+  phoneLabelForm: z.string().optional(),
+  phonePlaceholder: z.string().optional(),
+  serviceLabel: z.string().optional(),
+  messageLabel: z.string().optional(),
+  messagePlaceholder: z.string().optional(),
+  submitButtonText: z.string().optional(),
+  successTitle: z.string().optional(),
+  successMessage: z.string().optional(),
+  errorMessage: z.string().optional(),
+});
+
+export interface ContactContentConfig {
+  topBadge: string;
+  heading: string;
+  intro: string;
+  cardHeading: string;
+  addressLabel: string;
+  emailLabel: string;
+  phoneLabel: string;
+  hoursLabel: string;
+  formHeading: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  organisationLabel: string;
+  organisationPlaceholder: string;
+  emailLabelForm: string;
+  emailPlaceholder: string;
+  phoneLabelForm: string;
+  phonePlaceholder: string;
+  serviceLabel: string;
+  messageLabel: string;
+  messagePlaceholder: string;
+  submitButtonText: string;
+  successTitle: string;
+  successMessage: string;
+  errorMessage: string;
+}
+
+export const defaultContactContent: ContactContentConfig = {
+  topBadge: "Contact & Support",
+  heading: "Get in Touch with Our Engineering Team",
+  intro:
+    "Enquire about equipment servicing, installation, calibration, or urgent parts supply across Australia.",
+  cardHeading: "Company Contact Information",
+  addressLabel: "Office Address",
+  emailLabel: "Email Enquiries",
+  phoneLabel: "Direct Phone Lines",
+  hoursLabel: "Operating Hours",
+  formHeading: "Healthcare & Industrial Service Enquiry",
+  nameLabel: "Full Name",
+  namePlaceholder: "e.g. Dr. Jane Smith",
+  organisationLabel: "Organisation / Hospital",
+  organisationPlaceholder: "e.g. Melbourne Health Clinic",
+  emailLabelForm: "Official Email Address",
+  emailPlaceholder: "name@hospital.com.au",
+  phoneLabelForm: "Contact Phone Number",
+  phonePlaceholder: "04XX XXX XXX",
+  serviceLabel: "Service of Interest",
+  messageLabel: "Message / Equipment Details",
+  messagePlaceholder:
+    "Describe your equipment model, facility department, and support requirements...",
+  submitButtonText: "Submit Service Enquiry",
+  successTitle: "Enquiry Received Successfully",
+  successMessage:
+    "Thank you for contacting AusinX Solutions. An engineer will review your request and respond promptly during standard business hours.",
+  errorMessage:
+    "Network connection error. Please try again or email us for immediate assistance.",
+};
+
+export function mergeContactContent(raw: unknown): ContactContentConfig {
+  const obj = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+  const strOrDefault = (k: keyof ContactContentConfig) =>
+    typeof obj[k] === "string" ? (obj[k] as string) : defaultContactContent[k];
+  const nonEmptyOrDefault = (k: keyof ContactContentConfig) =>
+    typeof obj[k] === "string" && (obj[k] as string).trim()
+      ? (obj[k] as string)
+      : defaultContactContent[k];
+
+  return {
+    topBadge: strOrDefault("topBadge"),
+    heading: strOrDefault("heading"),
+    intro: strOrDefault("intro"),
+    cardHeading: strOrDefault("cardHeading"),
+    addressLabel: strOrDefault("addressLabel"),
+    emailLabel: strOrDefault("emailLabel"),
+    phoneLabel: strOrDefault("phoneLabel"),
+    hoursLabel: strOrDefault("hoursLabel"),
+    formHeading: nonEmptyOrDefault("formHeading"),
+    nameLabel: nonEmptyOrDefault("nameLabel"),
+    namePlaceholder: nonEmptyOrDefault("namePlaceholder"),
+    organisationLabel: nonEmptyOrDefault("organisationLabel"),
+    organisationPlaceholder: nonEmptyOrDefault("organisationPlaceholder"),
+    emailLabelForm: nonEmptyOrDefault("emailLabelForm"),
+    emailPlaceholder: nonEmptyOrDefault("emailPlaceholder"),
+    phoneLabelForm: nonEmptyOrDefault("phoneLabelForm"),
+    phonePlaceholder: nonEmptyOrDefault("phonePlaceholder"),
+    serviceLabel: nonEmptyOrDefault("serviceLabel"),
+    messageLabel: nonEmptyOrDefault("messageLabel"),
+    messagePlaceholder: nonEmptyOrDefault("messagePlaceholder"),
+    submitButtonText: nonEmptyOrDefault("submitButtonText"),
+    successTitle: nonEmptyOrDefault("successTitle"),
+    successMessage: nonEmptyOrDefault("successMessage"),
+    errorMessage: nonEmptyOrDefault("errorMessage"),
+  };
+}
+

@@ -57,16 +57,6 @@ Item 83  | src/components/about/AboutPillarBadges.tsx (Badge 2: "Equipment lifec
 Item 84  | src/components/about/AboutPillarBadges.tsx (Badge 3: "Safety and compliance") | Effort: Medium
 
 --------------------------------------------------------------------------------
-F. CONTACT PAGE
---------------------------------------------------------------------------------
-Item 111 | src/app/contact/page.tsx (Top badge, H1 heading & subtitle) | Effort: Quick
-Item 112 | src/components/contact/ContactForm.tsx (Form heading) | Effort: Quick
-Item 113 | src/components/contact/ContactForm.tsx (Field labels & placeholders) | Effort: Medium
-Item 114 | src/components/contact/ContactForm.tsx (Security strip, consent text & Submit/Clear buttons) | Effort: Quick
-Item 115 | src/components/contact/ContactForm.tsx (Success & error messages) | Effort: Quick
-Item 117 | src/app/contact/page.tsx (Contact card caption, heading & bottom note) | Effort: Quick
-
---------------------------------------------------------------------------------
 G. FOOTER
 --------------------------------------------------------------------------------
 Item 123 | src/components/layout/Footer.tsx (Short company summary paragraph) | Effort: Quick

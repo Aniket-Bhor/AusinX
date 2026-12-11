@@ -6,7 +6,7 @@ Review each item below and tick your choice:
 - Already editable: You can change this yourself in the admin panel right now.
 - Can be made editable: Fixed on the website now, but can be added to admin.
 
-SUMMARY: Total: 94 | Already editable: 55 | Can be made editable: 35 | Removed: 4
+SUMMARY: Total: 94 | Already editable: 59 | Can be made editable: 31 | Removed: 4
 
 ================================================================================
 A. WEBSITE HEADER (TOP BAR ON EVERY PAGE)
@@ -269,27 +269,19 @@ F. CONTACT PAGE
 ================================================================================
 
 66. Website element: Contact page top badge, heading & subtitle
-    Current content: Contact & Support | Get in Touch with Our Engineering Team | Enquire about medical equipment servicing...
-    Current status: Can be made editable
-    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+    Current status: Already editable (Admin: Contact Page > Top Section; blank hides element)
 
-67. Website element: Enquiry form heading, field labels, placeholders & buttons
-    Current content: Healthcare & Industrial Service Enquiry (Full Name, Organisation, Email, Phone, Service, Message, Consent, Submit / Clear buttons)
-    Current status: Can be made editable
-    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+67. Website element: Enquiry form heading, field labels, placeholders & submit button
+    Current status: Already editable (Admin: Contact Page > Enquiry Form; blank falls back to default)
 
 68. Website element: Enquiry form success & error messages
-    Current content: "Enquiry Received Successfully..." / "Send Another Enquiry" / validation & connection messages
-    Current status: Can be made editable
-    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+    Current status: Already editable (Admin: Contact Page > Enquiry Form; blank falls back to default)
 
 69. Website element: Contact card top image
     Current status: Already editable (Admin: Images > Contact Page Support Desk)
 
-70. Website element: Contact card image caption, heading & bottom note
-    Current content: "Engineering support, made accessible" / "Direct Engineering Desk - Company Contact Information" / "Australian-owned and operated engineering support"
-    Current status: Can be made editable
-    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+70. Website element: Contact card heading & detail labels ("Engineering support, made accessible", "Direct Engineering Desk", "Public" in Email Enquiries, and "Australian-owned and operated engineering support" removed from the website)
+    Current status: Already editable (Admin: Contact Page > Contact Card & Details Labels; blank hides element)
 
 71. Website element: Office address (also shown in Footer)
     Current status: Already editable (Admin: Business Info > Address fields)

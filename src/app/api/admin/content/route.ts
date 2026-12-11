@@ -8,7 +8,16 @@ import {
   initialServicesData,
   initialSiteSettings,
 } from "@/lib/initial-content";
-import { defaultHeroMetrics, defaultHomeContent, defaultSiteImages, homeContentSchema, mergeHomeContent } from "@/lib/site-images";
+import {
+  contactContentSchema,
+  defaultContactContent,
+  defaultHeroMetrics,
+  defaultHomeContent,
+  defaultSiteImages,
+  homeContentSchema,
+  mergeContactContent,
+  mergeHomeContent,
+} from "@/lib/site-images";
 import {
   getLocalContentSection,
   saveLocalContentSection,
@@ -22,6 +31,7 @@ const editableSections = new Set([
   "siteImages",
   "heroMetrics",
   "homeContent",
+  "contactContent",
   "theme",
   "font",
 ]);
@@ -34,6 +44,7 @@ const initialDefaults: Record<string, unknown> = {
   siteImages: defaultSiteImages,
   heroMetrics: defaultHeroMetrics,
   homeContent: defaultHomeContent,
+  contactContent: defaultContactContent,
   theme: { themeId: "default" },
   font: { fontId: "default" },
 };
@@ -183,6 +194,15 @@ export async function PUT(request: Request) {
         );
       }
       Object.assign(data as Record<string, unknown>, mergeHomeContent(parsed.data));
+    } else if (section === "contactContent") {
+      const parsed = contactContentSchema.safeParse(data);
+      if (!parsed.success) {
+        return NextResponse.json(
+          { error: "Invalid contact content format." },
+          { status: 400 }
+        );
+      }
+      Object.assign(data as Record<string, unknown>, mergeContactContent(parsed.data));
     }
 
     // Save locally for dev/offline resilience
@@ -235,6 +255,9 @@ export async function PUT(request: Request) {
     } else if (section === "homeContent") {
       revalidateTag("home-content", { expire: 0 });
       revalidatePath("/");
+    } else if (section === "contactContent") {
+      revalidateTag("contact-content", { expire: 0 });
+      revalidatePath("/contact");
     } else if (section === "theme") {
       revalidateTag("site-theme", { expire: 0 });
       revalidatePath("/", "layout");

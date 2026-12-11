@@ -37,10 +37,13 @@ import Logo from "@/components/ui/Logo";
 import { PALETTES, type ThemePalette } from "@/lib/themes";
 import { FONT_PRESETS, type FontPreset } from "@/lib/fonts";
 import {
+  defaultContactContent,
   defaultHeroMetrics,
   defaultHomeContent,
   defaultSiteImages,
+  mergeContactContent,
   mergeHomeContent,
+  type ContactContentConfig,
   type HeroMetricsConfig,
   type HomeContentConfig,
   type SiteImages,
@@ -95,7 +98,7 @@ export default function AdminDashboardPage() {
   const [user, setUser] = useState<AdminUser | null>(null);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<
-    "enquiries" | "home" | "about" | "services" | "images" | "theme" | "settings"
+    "enquiries" | "home" | "about" | "contact" | "services" | "images" | "theme" | "settings"
   >("enquiries");
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
@@ -111,7 +114,7 @@ export default function AdminDashboardPage() {
     return () => window.removeEventListener("beforeunload", handleBeforeUnload);
   }, [hasUnsavedChanges]);
 
-  const switchTab = (tab: "enquiries" | "home" | "about" | "services" | "images" | "theme" | "settings") => {
+  const switchTab = (tab: "enquiries" | "home" | "about" | "contact" | "services" | "images" | "theme" | "settings") => {
     if (hasUnsavedChanges && activeTab !== tab) {
       const confirmLeave = window.confirm("You have unsaved changes. Are you sure you want to switch tabs without saving?");
       if (!confirmLeave) return;
@@ -151,7 +154,10 @@ export default function AdminDashboardPage() {
     useState<HeroMetricsConfig>(defaultHeroMetrics);
   const [homeContentData, setHomeContentData] =
     useState<HomeContentConfig>(defaultHomeContent);
+  const [contactContentData, setContactContentData] =
+    useState<ContactContentConfig>(defaultContactContent);
   const [savingHome, setSavingHome] = useState(false);
+  const [savingContact, setSavingContact] = useState(false);
 
   // Website Images state
   const [siteImagesData, setSiteImagesData] = useState<SiteImages>(defaultSiteImages);
@@ -195,7 +201,7 @@ export default function AdminDashboardPage() {
   // Load Content from RTDB
   const loadContent = async () => {
     try {
-      const [resSettings, resServices, resAbout, resLifecycle, resImages, resMetrics, resHomeContent, resTheme, resFont] =
+      const [resSettings, resServices, resAbout, resLifecycle, resImages, resMetrics, resHomeContent, resContactContent, resTheme, resFont] =
         await Promise.all([
           fetch("/api/admin/content?section=siteSettings"),
           fetch("/api/admin/content?section=services"),
@@ -204,6 +210,7 @@ export default function AdminDashboardPage() {
           fetch("/api/admin/content?section=siteImages"),
           fetch("/api/admin/content?section=heroMetrics"),
           fetch("/api/admin/content?section=homeContent"),
+          fetch("/api/admin/content?section=contactContent"),
           fetch("/api/admin/content?section=theme"),
           fetch("/api/admin/content?section=font"),
         ]);
@@ -215,6 +222,7 @@ export default function AdminDashboardPage() {
       const iData = await resImages.json();
       const mData = await resMetrics.json();
       const hcData = await resHomeContent.json();
+      const ccData = await resContactContent.json();
       const tData = await resTheme.json();
       const fData = await resFont.json();
 
@@ -291,6 +299,9 @@ export default function AdminDashboardPage() {
       }
       if (hcData.data && typeof hcData.data === "object") {
         setHomeContentData(mergeHomeContent(hcData.data));
+      }
+      if (ccData.data && typeof ccData.data === "object") {
+        setContactContentData(mergeContactContent(ccData.data));
       }
       if (tData.data && typeof tData.data === "object" && typeof tData.data.themeId === "string") {
         setSelectedThemeId(tData.data.themeId);
@@ -718,6 +729,29 @@ export default function AdminDashboardPage() {
     }
   };
 
+  const handleSaveContact = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingContact(true);
+    try {
+      const res = await fetch("/api/admin/content", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ section: "contactContent", data: contactContentData }),
+      });
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        showFeedback("error", errBody.error || "Error saving contact page.");
+        return;
+      }
+      showFeedback("success", "Contact page saved successfully.");
+      setHasUnsavedChanges(false);
+    } catch {
+      showFeedback("error", "Error saving contact page.");
+    } finally {
+      setSavingContact(false);
+    }
+  };
+
   // Upload Website Image for a specific slot
   const handleSiteImageUpload = async (
     slot: keyof SiteImages,
@@ -866,6 +900,7 @@ export default function AdminDashboardPage() {
             { id: "enquiries", label: "Enquiries", icon: Inbox, badge: enquiries.filter((e) => e.status === "new").length },
             { id: "home", label: "Home Page", icon: Layers },
             { id: "about", label: "About Us Page", icon: FileText },
+            { id: "contact", label: "Contact Page", icon: Mail },
             { id: "services", label: "Services", icon: Wrench },
             { id: "images", label: "Images", icon: ImageIcon },
             { id: "theme", label: "Colors & Theme", icon: Palette },
@@ -925,6 +960,7 @@ export default function AdminDashboardPage() {
               { id: "enquiries", label: "Enquiries", icon: Inbox, desc: "Customer messages", badge: enquiries.filter((e) => e.status === "new").length },
               { id: "home", label: "Home Page", icon: Layers, desc: "Hero, stats & steps" },
               { id: "about", label: "About Us Page", icon: FileText, desc: "Hero, intro & key pillars" },
+              { id: "contact", label: "Contact Page", icon: Mail, desc: "Form, headings & labels" },
               { id: "services", label: "Services", icon: Wrench, desc: "Capabilities & scope" },
               { id: "images", label: "Images", icon: ImageIcon, desc: "Photos & banners" },
               { id: "theme", label: "Colors & Theme", icon: Palette, desc: "12 live palettes" },
@@ -2920,6 +2956,281 @@ export default function AdminDashboardPage() {
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-accent text-white font-bold text-sm hover:bg-brand-accent-hover transition-colors shadow-md disabled:opacity-50"
                     >
                       {savingHome ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <Save className="w-4 h-4" />
+                      )}
+                      <span>Save changes</span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          )}
+
+          {/* TAB: CONTACT PAGE */}
+          {activeTab === "contact" && (
+            <div className="space-y-6">
+              <div>
+                <h1 className="text-2xl font-extrabold text-brand-primary font-heading">
+                  Contact Page
+                </h1>
+                <p className="text-xs text-slate-500 mt-1">
+                  Edit Contact page headings, contact card labels, and enquiry form text.
+                </p>
+              </div>
+
+              <form onSubmit={handleSaveContact} className="space-y-6">
+                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-5">
+                  <div>
+                    <h2 className="text-base font-extrabold text-brand-primary font-heading">
+                      Top Section
+                    </h2>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
+                      Appears on: Contact page, top (leave blank to hide)
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                        Small badge
+                      </label>
+                      <input
+                        type="text"
+                        value={contactContentData.topBadge}
+                        onChange={(e) => {
+                          setContactContentData({ ...contactContentData, topBadge: e.target.value });
+                          setHasUnsavedChanges(true);
+                        }}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                        Main heading
+                      </label>
+                      <input
+                        type="text"
+                        value={contactContentData.heading}
+                        onChange={(e) => {
+                          setContactContentData({ ...contactContentData, heading: e.target.value });
+                          setHasUnsavedChanges(true);
+                        }}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                      Intro paragraph
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={contactContentData.intro}
+                      onChange={(e) => {
+                        setContactContentData({ ...contactContentData, intro: e.target.value });
+                        setHasUnsavedChanges(true);
+                      }}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent"
+                    />
+                  </div>
+                </div>
+
+                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-5">
+                  <div>
+                    <h2 className="text-base font-extrabold text-brand-primary font-heading">
+                      Contact Card &amp; Details Labels
+                    </h2>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
+                      Appears on: Contact page, right-hand card (leave blank to hide). Change the address, email, phone and hours in Business Info.
+                    </p>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                      Card heading
+                    </label>
+                    <input
+                      type="text"
+                      value={contactContentData.cardHeading}
+                      onChange={(e) => {
+                        setContactContentData({ ...contactContentData, cardHeading: e.target.value });
+                        setHasUnsavedChanges(true);
+                      }}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent"
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                        Address label
+                      </label>
+                      <input
+                        type="text"
+                        value={contactContentData.addressLabel}
+                        onChange={(e) => {
+                          setContactContentData({ ...contactContentData, addressLabel: e.target.value });
+                          setHasUnsavedChanges(true);
+                        }}
+                        className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                        Email label
+                      </label>
+                      <input
+                        type="text"
+                        value={contactContentData.emailLabel}
+                        onChange={(e) => {
+                          setContactContentData({ ...contactContentData, emailLabel: e.target.value });
+                          setHasUnsavedChanges(true);
+                        }}
+                        className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                        Phone label
+                      </label>
+                      <input
+                        type="text"
+                        value={contactContentData.phoneLabel}
+                        onChange={(e) => {
+                          setContactContentData({ ...contactContentData, phoneLabel: e.target.value });
+                          setHasUnsavedChanges(true);
+                        }}
+                        className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                        Opening hours label
+                      </label>
+                      <input
+                        type="text"
+                        value={contactContentData.hoursLabel}
+                        onChange={(e) => {
+                          setContactContentData({ ...contactContentData, hoursLabel: e.target.value });
+                          setHasUnsavedChanges(true);
+                        }}
+                        className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-5">
+                  <div>
+                    <h2 className="text-base font-extrabold text-brand-primary font-heading">
+                      Enquiry Form
+                    </h2>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
+                      Appears on: Contact page, enquiry form (empty values fall back to default text)
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                        Form heading
+                      </label>
+                      <input
+                        type="text"
+                        value={contactContentData.formHeading}
+                        onChange={(e) => {
+                          setContactContentData({ ...contactContentData, formHeading: e.target.value });
+                          setHasUnsavedChanges(true);
+                        }}
+                        className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                        Submit button text
+                      </label>
+                      <input
+                        type="text"
+                        value={contactContentData.submitButtonText}
+                        onChange={(e) => {
+                          setContactContentData({ ...contactContentData, submitButtonText: e.target.value });
+                          setHasUnsavedChanges(true);
+                        }}
+                        className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Full Name label</label>
+                      <input type="text" value={contactContentData.nameLabel} onChange={(e) => { setContactContentData({ ...contactContentData, nameLabel: e.target.value }); setHasUnsavedChanges(true); }} className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Full Name placeholder</label>
+                      <input type="text" value={contactContentData.namePlaceholder} onChange={(e) => { setContactContentData({ ...contactContentData, namePlaceholder: e.target.value }); setHasUnsavedChanges(true); }} className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Organisation label</label>
+                      <input type="text" value={contactContentData.organisationLabel} onChange={(e) => { setContactContentData({ ...contactContentData, organisationLabel: e.target.value }); setHasUnsavedChanges(true); }} className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Organisation placeholder</label>
+                      <input type="text" value={contactContentData.organisationPlaceholder} onChange={(e) => { setContactContentData({ ...contactContentData, organisationPlaceholder: e.target.value }); setHasUnsavedChanges(true); }} className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Email field label</label>
+                      <input type="text" value={contactContentData.emailLabelForm} onChange={(e) => { setContactContentData({ ...contactContentData, emailLabelForm: e.target.value }); setHasUnsavedChanges(true); }} className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Email field placeholder</label>
+                      <input type="text" value={contactContentData.emailPlaceholder} onChange={(e) => { setContactContentData({ ...contactContentData, emailPlaceholder: e.target.value }); setHasUnsavedChanges(true); }} className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Phone field label</label>
+                      <input type="text" value={contactContentData.phoneLabelForm} onChange={(e) => { setContactContentData({ ...contactContentData, phoneLabelForm: e.target.value }); setHasUnsavedChanges(true); }} className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Phone field placeholder</label>
+                      <input type="text" value={contactContentData.phonePlaceholder} onChange={(e) => { setContactContentData({ ...contactContentData, phonePlaceholder: e.target.value }); setHasUnsavedChanges(true); }} className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Service dropdown label</label>
+                      <input type="text" value={contactContentData.serviceLabel} onChange={(e) => { setContactContentData({ ...contactContentData, serviceLabel: e.target.value }); setHasUnsavedChanges(true); }} className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Message field label</label>
+                      <input type="text" value={contactContentData.messageLabel} onChange={(e) => { setContactContentData({ ...contactContentData, messageLabel: e.target.value }); setHasUnsavedChanges(true); }} className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">Message field placeholder</label>
+                    <input type="text" value={contactContentData.messagePlaceholder} onChange={(e) => { setContactContentData({ ...contactContentData, messagePlaceholder: e.target.value }); setHasUnsavedChanges(true); }} className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent" />
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Success heading</label>
+                      <input type="text" value={contactContentData.successTitle} onChange={(e) => { setContactContentData({ ...contactContentData, successTitle: e.target.value }); setHasUnsavedChanges(true); }} className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Network error message</label>
+                      <input type="text" value={contactContentData.errorMessage} onChange={(e) => { setContactContentData({ ...contactContentData, errorMessage: e.target.value }); setHasUnsavedChanges(true); }} className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">Success message</label>
+                    <textarea rows={2} value={contactContentData.successMessage} onChange={(e) => { setContactContentData({ ...contactContentData, successMessage: e.target.value }); setHasUnsavedChanges(true); }} className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-accent" />
+                  </div>
+
+                  <div className="pt-4 border-t border-slate-100 flex justify-end">
+                    <button
+                      type="submit"
+                      disabled={savingContact}
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-accent text-white font-bold text-sm hover:bg-brand-accent-hover transition-colors shadow-md disabled:opacity-50"
+                    >
+                      {savingContact ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
                       ) : (
                         <Save className="w-4 h-4" />

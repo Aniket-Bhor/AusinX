@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Loader2,
 } from "lucide-react";
+import { defaultContactContent, type ContactContentConfig } from "@/lib/site-images";
 
 interface ContactServiceOption {
   slug: string;
@@ -16,7 +17,13 @@ interface ContactServiceOption {
   contactValue: string;
 }
 
-export default function ContactForm({ services }: { services: ContactServiceOption[] }) {
+export default function ContactForm({
+  services,
+  contactContent = defaultContactContent,
+}: {
+  services: ContactServiceOption[];
+  contactContent?: ContactContentConfig;
+}) {
   const searchParams = useSearchParams();
   const serviceParam = searchParams.get("service")?.toLowerCase();
   const serviceSlugMap = useMemo(
@@ -183,9 +190,7 @@ export default function ContactForm({ services }: { services: ContactServiceOpti
         setSubmitted(true);
       }
     } catch {
-      setErrorMessage(
-        "Network connection error. Please try again or email us for immediate assistance."
-      );
+      setErrorMessage(contactContent.errorMessage);
     } finally {
       setSubmitting(false);
     }
@@ -199,10 +204,10 @@ export default function ContactForm({ services }: { services: ContactServiceOpti
             <CheckCircle2 className="w-8 h-8" />
           </div>
           <h3 className="text-2xl font-bold text-brand-primary font-heading">
-            Enquiry Received Successfully
+            {contactContent.successTitle}
           </h3>
           <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-            Thank you for contacting AusinX Solutions. An engineer will review your request and respond promptly during standard business hours.
+            {contactContent.successMessage}
           </p>
           <div className="pt-4">
             <button
@@ -230,7 +235,7 @@ export default function ContactForm({ services }: { services: ContactServiceOpti
         <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
           <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
             <h2 className="text-xl font-bold text-brand-primary font-heading">
-              Healthcare & Industrial Service Enquiry
+              {contactContent.formHeading}
             </h2>
             {serviceParam && (
               <span className="text-xs bg-brand-accent-light text-brand-accent-hover border border-brand-accent/20 px-2.5 py-1 rounded-full font-semibold">
@@ -269,7 +274,7 @@ export default function ContactForm({ services }: { services: ContactServiceOpti
                 htmlFor="fullName"
                 className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
               >
-                Full Name <span className="text-red-500">*</span>
+                {contactContent.nameLabel} <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
@@ -279,7 +284,7 @@ export default function ContactForm({ services }: { services: ContactServiceOpti
                 value={formData.fullName}
                 onChange={handleChange}
                 onBlur={() => handleBlur("fullName")}
-                placeholder="e.g. Dr. Jane Smith"
+                placeholder={contactContent.namePlaceholder}
                 className={`w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none transition-all ${fieldErrors.fullName
                     ? "border-red-400 bg-red-50/20 focus:border-red-500 focus:ring-2 focus:ring-red-200"
                     : "border-slate-300 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20"
@@ -298,7 +303,7 @@ export default function ContactForm({ services }: { services: ContactServiceOpti
                 htmlFor="organisation"
                 className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
               >
-                Organisation / Hospital <span className="text-red-500">*</span>
+                {contactContent.organisationLabel} <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
@@ -307,7 +312,7 @@ export default function ContactForm({ services }: { services: ContactServiceOpti
                 required
                 value={formData.organisation}
                 onChange={handleChange}
-                placeholder="e.g. Melbourne Health Clinic"
+                placeholder={contactContent.organisationPlaceholder}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 outline-none transition-all"
               />
             </div>
@@ -319,7 +324,7 @@ export default function ContactForm({ services }: { services: ContactServiceOpti
                 htmlFor="email"
                 className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
               >
-                Official Email Address <span className="text-red-500">*</span>
+                {contactContent.emailLabelForm} <span className="text-red-500">*</span>
               </label>
               <input
                 type="email"
@@ -329,7 +334,7 @@ export default function ContactForm({ services }: { services: ContactServiceOpti
                 value={formData.email}
                 onChange={handleChange}
                 onBlur={() => handleBlur("email")}
-                placeholder="name@hospital.com.au"
+                placeholder={contactContent.emailPlaceholder}
                 className={`w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none transition-all ${fieldErrors.email
                     ? "border-red-400 bg-red-50/20 focus:border-red-500 focus:ring-2 focus:ring-red-200"
                     : "border-slate-300 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20"
@@ -348,7 +353,7 @@ export default function ContactForm({ services }: { services: ContactServiceOpti
                 htmlFor="phone"
                 className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
               >
-                Contact Phone Number <span className="text-red-500">*</span>
+                {contactContent.phoneLabelForm} <span className="text-red-500">*</span>
               </label>
               <input
                 type="tel"
@@ -358,7 +363,7 @@ export default function ContactForm({ services }: { services: ContactServiceOpti
                 value={formData.phone}
                 onChange={handleChange}
                 onBlur={() => handleBlur("phone")}
-                placeholder="04XX XXX XXX"
+                placeholder={contactContent.phonePlaceholder}
                 className={`w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none transition-all ${fieldErrors.phone
                     ? "border-red-400 bg-red-50/20 focus:border-red-500 focus:ring-2 focus:ring-red-200"
                     : "border-slate-300 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20"
@@ -378,7 +383,7 @@ export default function ContactForm({ services }: { services: ContactServiceOpti
               htmlFor="serviceInterest"
               className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
             >
-              Service of Interest <span className="text-red-500">*</span>
+              {contactContent.serviceLabel} <span className="text-red-500">*</span>
             </label>
             <select
               id="serviceInterest"
@@ -401,7 +406,7 @@ export default function ContactForm({ services }: { services: ContactServiceOpti
               htmlFor="message"
               className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
             >
-              Message / Equipment Details <span className="text-red-500">*</span>
+              {contactContent.messageLabel} <span className="text-red-500">*</span>
             </label>
             <textarea
               id="message"
@@ -410,7 +415,7 @@ export default function ContactForm({ services }: { services: ContactServiceOpti
               required
               value={formData.message}
               onChange={handleChange}
-              placeholder="Describe your equipment model, facility department, and support requirements..."
+              placeholder={contactContent.messagePlaceholder}
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 outline-none transition-all"
             ></textarea>
           </div>
@@ -457,7 +462,7 @@ export default function ContactForm({ services }: { services: ContactServiceOpti
               ) : (
                 <>
                   <Send className="w-4 h-4" />
-                  <span>Submit Service Enquiry</span>
+                  <span>{contactContent.submitButtonText}</span>
                 </>
               )}
             </button>
