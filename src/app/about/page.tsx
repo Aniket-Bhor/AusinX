@@ -1,47 +1,10 @@
 import React from "react";
 import Image from "next/image";
 import type { Metadata } from "next";
-import {
-  FileCheck2,
-  Users2,
-  Cpu,
-  PackageCheck,
-} from "lucide-react";
 import { getAboutCopy, getSiteImages } from "@/lib/content";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import AboutValueCards from "@/components/about/AboutValueCards";
 import AboutPillarBadges from "@/components/about/AboutPillarBadges";
-
-const engineeringStandards = [
-  {
-    title: "AS/NZS 3551 Compliance & Safety",
-    description:
-      "All medical electrical equipment is tested, serviced, and verified in strict accordance with Australian regulatory frameworks, complete with full audit documentation.",
-    badge: "Safety Standard",
-    Icon: FileCheck2,
-  },
-  {
-    title: "Direct Senior Engineering Access",
-    description:
-      "Direct technical consultation without offshore call center delays. Facilities speak immediately with qualified biomedical and industrial systems specialists.",
-    badge: "Fast Response",
-    Icon: Users2,
-  },
-  {
-    title: "Multi-Modality Technical Depth",
-    description:
-      "Specialized cross-disciplinary expertise spanning diagnostic imaging (CT, C-Arms, X-Ray), patient monitoring, clinical ultrasound, and industrial automation.",
-    badge: "Technical Depth",
-    Icon: Cpu,
-  },
-  {
-    title: "Strategic Spares & Supply Assurance",
-    description:
-      "Dedicated local warehousing of OEM replacement boards, transducers, sensors, and consumables to minimize unplanned equipment downtime.",
-    badge: "Supply Chain",
-    Icon: PackageCheck,
-  },
-];
 
 export const metadata: Metadata = {
   title: "About Us | Industrial & Biomedical Engineering Solutions",
@@ -102,107 +65,9 @@ export default async function AboutPage() {
           }}
           cards={aboutData.flipCards}
         />
-
-        {/* Technical Standards & Modality Expertise (Unique to About Page) */}
-        <div className="mb-16 rounded-3xl bg-surface-subtle p-6 sm:mb-16 sm:p-10 border border-slate-200/80">
-          <div className="max-w-3xl mb-8">
-            <span className="text-xs font-bold uppercase tracking-wider text-brand-accent-hover bg-brand-accent-light px-2.5 py-1 rounded-md border border-brand-accent/20 inline-block mb-3">
-              Engineering Scope
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-primary font-heading">
-              Technical Standards &amp; Modality Capabilities
-            </h2>
-            <p className="mt-2 text-slate-600 text-sm">
-              Our engineering framework delivers dependable performance across mission-critical biomedical systems and specialized industrial machinery.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {[
-              {
-                title: "Diagnostic Imaging & Medical Modalities",
-                description:
-                  "Turnkey mechanical anchoring, electrical verification, and OEM commissioning for CT suites, C-Arms, and specialized imaging rooms.",
-              },
-              {
-                title: "Predictive Preventive Maintenance",
-                description:
-                  "Proactive telemetry, electronic waveform analysis, and scheduled component servicing to prevent equipment downtime before it occurs.",
-              },
-              {
-                title: "AS/NZS 3551 Electrical Safety & QA",
-                description:
-                  "NATA-traceable calibration, electrical leakage audits, and documented compliance certificates for health authority audits.",
-              },
-              {
-                title: "Industrial & Power Electronics",
-                description:
-                  "Fault diagnostics, board-level repairs, and component sourcing for complex industrial electronics and automated control equipment.",
-              },
-            ].map((pillar) => (
-              <div
-                key={pillar.title}
-                className="hover-lift p-6 rounded-2xl bg-white border border-slate-200 space-y-2.5 transition-all flex flex-col justify-between"
-              >
-                <div className="space-y-2">
-                  <h3 className="text-base font-bold text-brand-primary font-heading">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {pillar.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Core Operational Standards (About Page Unique) */}
-        <div className="p-8 sm:p-12 rounded-3xl bg-bg-tint border border-slate-200 mb-16">
-          <div className="max-w-3xl mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-brand-accent-hover bg-brand-accent-light px-2.5 py-1 rounded-md border border-brand-accent/20 inline-block mb-3">
-              Operational Standards
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-primary font-heading">
-              How AusinX Delivers Engineering Certainty
-            </h2>
-            <p className="mt-2 text-sm text-slate-600">
-              Our engineering governance combines regulatory compliance, technical specialisation, and proactive supply logistics.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {engineeringStandards.map((item) => {
-              const Icon = item.Icon;
-              return (
-                <div
-                  key={item.title}
-                  className="hover-lift p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-3 transition-all"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-xl bg-brand-primary text-brand-accent-on-dark flex items-center justify-center font-bold shadow-sm">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-brand-accent-hover bg-brand-accent-light border border-brand-accent/20 px-2.5 py-0.5 rounded-full">
-                      {item.badge}
-                    </span>
-                  </div>
-
-                  <h3 className="text-base font-bold text-brand-primary font-heading pt-1">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
       </div>
 
-      {/* Why Businesses & Clinics Trust AusinX (Moved from Homepage) */}
+      {/* Why Businesses & Clinics Trust AusinX */}
       <WhyChooseUs />
     </div>
   );

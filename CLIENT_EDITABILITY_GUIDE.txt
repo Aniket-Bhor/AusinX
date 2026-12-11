@@ -6,7 +6,7 @@ Review each item below and tick your choice:
 - Already editable: You can change this yourself in the admin panel right now.
 - Can be made editable: Fixed on the website now, but can be added to admin.
 
-SUMMARY: Total: 94 | Already editable: 54 | Can be made editable: 39 | Removed: 1
+SUMMARY: Total: 94 | Already editable: 55 | Can be made editable: 35 | Removed: 4
 
 ================================================================================
 A. WEBSITE HEADER (TOP BAR ON EVERY PAGE)
@@ -246,31 +246,23 @@ E. ABOUT US PAGE
 59. Website element: Flipping Cards 1-3 - Back-of-card titles & paragraphs (numbers 01/02/03 removed)
     Current status: Already editable (Admin: About Us Page > About page - 3 flip cards; blank hides title/text)
 
-60. Website element: "Technical Standards & Modality Capabilities" section (heading, subtitle & 4 cards)
-    Current content: Diagnostic Imaging, Predictive Preventive Maintenance, AS/NZS 3551 Electrical Safety & QA, Industrial & Power Electronics
-    Current status: Can be made editable
-    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+60. Website element: "Technical Standards & Modality Capabilities" section
+    Current status: Removed from the website (no longer shown)
 
-61. Website element: "How AusinX Delivers Engineering Certainty" section (heading, subtitle & 4 cards)
-    Current content: AS/NZS 3551 Compliance & Safety, Direct Senior Engineering Access, Multi-Modality Technical Depth, Strategic Spares & Supply Assurance
-    Current status: Can be made editable
-    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+61. Website element: "How AusinX Delivers Engineering Certainty" section
+    Current status: Removed from the website (no longer shown)
 
 62. Website element: "Why Businesses & Clinics Trust AusinX" badge, heading & intro
-    Current content: Trust & Engineering Accountability | Why Businesses & Clinics Trust AusinX | Downtime in biomedical and industrial environments...
-    Current status: Can be made editable
-    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+    Current status: Already editable (Admin: About Us Page > Why Businesses & Clinics Trust AusinX (section); blank hides element)
 
 63. Website element: Trust section slider - 4 photos (Slides 1 to 4)
-    Current status: Already editable (Admin: Images > Why Choose Us - Slide 1 to Slide 4)
+    Current status: Already editable (Admin: About Us Page > Why Businesses & Clinics Trust AusinX (section) - Slide 1 to Slide 4)
 
-64. Website element: Trust section slider - Captions on the 4 slides
-    Current content: Direct Senior Engineer Accountability, AS/NZS 3551 Compliance & Safety, Component-Level PCB Repair, Zero Compromise Uptime
-    Current status: Can be made editable
-    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+64. Website element: Trust section slider - Captions & tags on the 4 slides
+    Current status: Removed from the website (no longer shown - slider shows images only)
 
-65. Website element: Trust section - 4 Feature Cards (titles & descriptions)
-    Current status: Already editable (Admin: About Us Page > Why Healthcare Teams Choose AusinX)
+65. Website element: Trust section - 4 Feature Cards (titles & descriptions; numbers 01-04 removed)
+    Current status: Already editable (Admin: About Us Page > Why Businesses & Clinics Trust AusinX (section); blank hides card)
 
 ================================================================================
 F. CONTACT PAGE

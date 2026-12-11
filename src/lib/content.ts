@@ -105,6 +105,10 @@ export const aboutCopy = {
   heroHeading: "Specialist Industrial & Biomedical Engineering Solutions",
   heroIntro:
     "Supporting organisations across the entire equipment lifecycle, from the first planning conversation through to commissioning, ongoing maintenance, and safe disposal.",
+  trustBadge: "Trust & Engineering Accountability",
+  trustHeading: "Why Businesses & Clinics Trust AusinX",
+  trustIntro:
+    "Downtime in biomedical and industrial environments has direct consequences for operations and patient care. We eliminate risk with proactive engineering.",
   flipCards: [
     {
       title: "National coverage",
@@ -345,6 +349,9 @@ export async function getAboutCopy(): Promise<typeof aboutCopy> {
       ...a,
       heroHeading: typeof a.heroHeading === "string" ? a.heroHeading : aboutCopy.heroHeading,
       heroIntro: typeof a.heroIntro === "string" ? a.heroIntro : aboutCopy.heroIntro,
+      trustBadge: typeof a.trustBadge === "string" ? a.trustBadge : aboutCopy.trustBadge,
+      trustHeading: typeof a.trustHeading === "string" ? a.trustHeading : aboutCopy.trustHeading,
+      trustIntro: typeof a.trustIntro === "string" ? a.trustIntro : aboutCopy.trustIntro,
       flipCards: aboutCopy.flipCards.map((def, idx) => ({
         title: typeof a.flipCards?.[idx]?.title === "string" ? a.flipCards[idx].title : def.title,
         text: typeof a.flipCards?.[idx]?.text === "string" ? a.flipCards[idx].text : def.text,

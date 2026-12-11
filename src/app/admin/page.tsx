@@ -250,6 +250,18 @@ export default function AdminDashboardPage() {
             typeof aData.data.heroIntro === "string"
               ? aData.data.heroIntro
               : "Supporting organisations across the entire equipment lifecycle, from the first planning conversation through to commissioning, ongoing maintenance, and safe disposal.",
+          trustBadge:
+            typeof aData.data.trustBadge === "string"
+              ? aData.data.trustBadge
+              : "Trust & Engineering Accountability",
+          trustHeading:
+            typeof aData.data.trustHeading === "string"
+              ? aData.data.trustHeading
+              : "Why Businesses & Clinics Trust AusinX",
+          trustIntro:
+            typeof aData.data.trustIntro === "string"
+              ? aData.data.trustIntro
+              : "Downtime in biomedical and industrial environments has direct consequences for operations and patient care. We eliminate risk with proactive engineering.",
           flipCards: defaultFlipCards.map((def, idx) => ({
             title:
               typeof aData.data.flipCards?.[idx]?.title === "string"
@@ -684,6 +696,11 @@ export default function AdminDashboardPage() {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ section: "homeContent", data: homeContentData }),
+        }),
+        fetch("/api/admin/content", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ section: "siteImages", data: siteImagesData }),
         }),
       ]);
       const failed = responses.find((r) => !r.ok);
@@ -2342,150 +2359,7 @@ export default function AdminDashboardPage() {
                   </div>
                 </div>
 
-                {/* WHY CHOOSE US - HOVER SLIDER IMAGES */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-5">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
-                  <div>
-                    <h2 className="text-lg font-extrabold text-brand-primary font-heading">
-                      Why Businesses &amp; Clinics Trust AusinX - Continuous Hover Slider
-                    </h2>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      Configure the 4 showcase images for the &quot;Why Businesses &amp; Clinics Trust AusinX&quot; card. Slides continuously advance when hovered, otherwise stay static.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  {(
-                    [
-                      {
-                        key: "whyChooseUsImage",
-                        label: "Slide 1 (Default)",
-                        sub: "Precision Calibration Bench",
-                        defaultUrl: defaultSiteImages.whyChooseUsImage,
-                      },
-                      {
-                        key: "whyChooseUsSlide2",
-                        label: "Slide 2",
-                        sub: "Calibration Workbench",
-                        defaultUrl: defaultSiteImages.whyChooseUsSlide2,
-                      },
-                      {
-                        key: "whyChooseUsSlide3",
-                        label: "Slide 3",
-                        sub: "PCB Hardware Micro-Inspection",
-                        defaultUrl: defaultSiteImages.whyChooseUsSlide3,
-                      },
-                      {
-                        key: "whyChooseUsSlide4",
-                        label: "Slide 4",
-                        sub: "Critical Telemetry & Sensors",
-                        defaultUrl: defaultSiteImages.whyChooseUsSlide4,
-                      },
-                    ] as { key: keyof SiteImages; label: string; sub: string; defaultUrl?: string }[]
-                  ).map((slide) => {
-                    const currentUrl = siteImagesData[slide.key] ?? slide.defaultUrl ?? "";
-                    const isUploading = uploadingImageSlot === slide.key;
-
-                    return (
-                      <div
-                        key={slide.key}
-                        className="rounded-2xl border border-slate-200 bg-surface-subtle p-3.5 flex flex-col justify-between space-y-3"
-                      >
-                        <div className="space-y-2">
-                          <div className="flex items-start justify-between gap-1">
-                            <div>
-                              <h3 className="text-xs font-bold text-brand-primary">
-                                {slide.label}
-                              </h3>
-                              <p className="text-[10px] text-slate-500 leading-tight">
-                                {slide.sub}
-                              </p>
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                const resetVal = slide.defaultUrl || "";
-                                setSiteImagesData((prev) => ({ ...prev, [slide.key]: resetVal }));
-                              }}
-                              title="Reset to default image"
-                              className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-white border border-transparent hover:border-slate-200 transition-colors"
-                            >
-                              <RotateCcw className="w-3 h-3" />
-                            </button>
-                          </div>
-
-                          <div className="relative h-28 w-full rounded-xl overflow-hidden border border-slate-200 bg-white">
-                            {currentUrl ? (
-                              <Image
-                                src={currentUrl}
-                                alt={slide.label}
-                                fill
-                                unoptimized
-                                className="object-cover"
-                                sizes="(max-width: 768px) 100vw, 25vw"
-                              />
-                            ) : (
-                              <div className="flex items-center justify-center h-full text-xs text-slate-400">
-                                No image set
-                              </div>
-                            )}
-                          </div>
-                        </div>
-
-                        <div className="space-y-2">
-                          <select
-                            value=""
-                            onChange={(e) => {
-                              if (e.target.value) {
-                                const val = e.target.value;
-                                setSiteImagesData((prev) => ({ ...prev, [slide.key]: val }));
-                              }
-                            }}
-                            className="w-full px-2 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-medium text-slate-700"
-                          >
-                            <option value="">Choose preset...</option>
-                            {PRESET_IMAGE_OPTIONS.filter((p) => p.value).map((opt, i) => (
-                              <option key={i} value={opt.value}>
-                                {opt.label}
-                              </option>
-                            ))}
-                          </select>
-
-                          <input
-                            type="text"
-                            value={currentUrl}
-                            onChange={(e) => {
-                              const val = e.target.value;
-                              setSiteImagesData((prev) => ({ ...prev, [slide.key]: val }));
-                            }}
-                            placeholder="/images/client/... or URL"
-                            className="w-full px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-[10px] font-mono text-slate-700"
-                          />
-
-                          <label className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-primary text-white text-[11px] font-bold hover:bg-brand-primary-hover transition-colors cursor-pointer">
-                            {isUploading ? (
-                              <Loader2 className="w-3 h-3 animate-spin" />
-                            ) : (
-                              <UploadCloud className="w-3 h-3 text-brand-accent-on-dark" />
-                            )}
-                            <span>{isUploading ? "Uploading..." : "Replace"}</span>
-                            <input
-                              type="file"
-                              accept="image/jpeg,image/png,image/webp"
-                              className="hidden"
-                              disabled={isUploading}
-                              onChange={(e) => handleSiteImageUpload(slide.key, e)}
-                            />
-                          </label>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* HERO STATS BAR (OPTIONAL & EDITABLE) */}
+                {/* HERO STATS BAR (OPTIONAL & EDITABLE) */}
                 <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-5">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
                     <div>
@@ -2854,38 +2728,188 @@ export default function AdminDashboardPage() {
                     </div>
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                      Why Healthcare Teams Choose AusinX (4 Points)
-                    </label>
+                  <div className="space-y-5 border-t border-slate-100 pt-6">
+                    <div>
+                      <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                        Why Businesses &amp; Clinics Trust AusinX (section)
+                      </h3>
+                      <p className="text-[11px] text-slate-500 mt-0.5">
+                        Appears on: About Us page (leave any field blank to hide it)
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                          Section badge
+                        </label>
+                        <input
+                          type="text"
+                          value={aboutData.trustBadge ?? ""}
+                          onChange={(e) => {
+                            setAboutData({ ...aboutData, trustBadge: e.target.value });
+                            setHasUnsavedChanges(true);
+                          }}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                          Section heading
+                        </label>
+                        <input
+                          type="text"
+                          value={aboutData.trustHeading ?? ""}
+                          onChange={(e) => {
+                            setAboutData({ ...aboutData, trustHeading: e.target.value });
+                            setHasUnsavedChanges(true);
+                          }}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                        Intro text
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={aboutData.trustIntro ?? ""}
+                        onChange={(e) => {
+                          setAboutData({ ...aboutData, trustIntro: e.target.value });
+                          setHasUnsavedChanges(true);
+                        }}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                      />
+                    </div>
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {aboutData.whyChooseUs?.map((item: any, idx: number) => (
                         <div
                           key={idx}
-                          className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2"
+                          className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5"
                         >
-                          <input
-                            type="text"
-                            value={item.title}
-                            onChange={(e) => {
-                              const updated = [...aboutData.whyChooseUs];
-                              updated[idx].title = e.target.value;
-                              setAboutData({ ...aboutData, whyChooseUs: updated });
-                            }}
-                            className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold"
-                          />
-                          <textarea
-                            rows={2}
-                            value={item.description}
-                            onChange={(e) => {
-                              const updated = [...aboutData.whyChooseUs];
-                              updated[idx].description = e.target.value;
-                              setAboutData({ ...aboutData, whyChooseUs: updated });
-                            }}
-                            className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs"
-                          />
+                          <div>
+                            <label className="block text-xs font-bold text-slate-700 mb-1">
+                              Card {idx + 1} title
+                            </label>
+                            <input
+                              type="text"
+                              value={item.title}
+                              onChange={(e) => {
+                                const updated = [...aboutData.whyChooseUs];
+                                updated[idx].title = e.target.value;
+                                setAboutData({ ...aboutData, whyChooseUs: updated });
+                                setHasUnsavedChanges(true);
+                              }}
+                              className="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs font-bold text-slate-700 mb-1">
+                              Card {idx + 1} text
+                            </label>
+                            <textarea
+                              rows={2}
+                              value={item.description}
+                              onChange={(e) => {
+                                const updated = [...aboutData.whyChooseUs];
+                                updated[idx].description = e.target.value;
+                                setAboutData({ ...aboutData, whyChooseUs: updated });
+                                setHasUnsavedChanges(true);
+                              }}
+                              className="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs"
+                            />
+                          </div>
                         </div>
                       ))}
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+                      {(
+                        [
+                          {
+                            key: "whyChooseUsImage",
+                            label: "Slide 1 image",
+                            defaultUrl: defaultSiteImages.whyChooseUsImage,
+                          },
+                          {
+                            key: "whyChooseUsSlide2",
+                            label: "Slide 2 image",
+                            defaultUrl: defaultSiteImages.whyChooseUsSlide2,
+                          },
+                          {
+                            key: "whyChooseUsSlide3",
+                            label: "Slide 3 image",
+                            defaultUrl: defaultSiteImages.whyChooseUsSlide3,
+                          },
+                          {
+                            key: "whyChooseUsSlide4",
+                            label: "Slide 4 image",
+                            defaultUrl: defaultSiteImages.whyChooseUsSlide4,
+                          },
+                        ] as { key: keyof SiteImages; label: string; defaultUrl?: string }[]
+                      ).map((slide) => {
+                        const currentUrl = siteImagesData[slide.key] ?? slide.defaultUrl ?? "";
+                        const isUploading = uploadingImageSlot === slide.key;
+                        return (
+                          <div
+                            key={slide.key}
+                            className="rounded-2xl border border-slate-200 bg-surface-subtle p-3.5 flex flex-col justify-between space-y-3"
+                          >
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between gap-1">
+                                <span className="text-xs font-bold text-brand-primary">
+                                  {slide.label}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const resetVal = slide.defaultUrl || "";
+                                    setSiteImagesData((prev) => ({ ...prev, [slide.key]: resetVal }));
+                                  }}
+                                  title="Reset to default image"
+                                  className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-white border border-transparent hover:border-slate-200 transition-colors"
+                                >
+                                  <RotateCcw className="w-3 h-3" />
+                                </button>
+                              </div>
+                              <div className="relative h-28 w-full rounded-xl overflow-hidden border border-slate-200 bg-white">
+                                {currentUrl ? (
+                                  <Image
+                                    src={currentUrl}
+                                    alt={slide.label}
+                                    fill
+                                    unoptimized
+                                    className="object-cover"
+                                    sizes="(max-width: 768px) 100vw, 25vw"
+                                  />
+                                ) : (
+                                  <div className="flex items-center justify-center h-full text-xs text-slate-400">
+                                    No image set
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                            <label className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-primary text-white text-[11px] font-bold hover:bg-brand-primary-hover transition-colors cursor-pointer">
+                              {isUploading ? (
+                                <Loader2 className="w-3 h-3 animate-spin" />
+                              ) : (
+                                <UploadCloud className="w-3 h-3 text-brand-accent-on-dark" />
+                              )}
+                              <span>{isUploading ? "Uploading..." : "Replace"}</span>
+                              <input
+                                type="file"
+                                accept="image/jpeg,image/png,image/webp"
+                                className="hidden"
+                                disabled={isUploading}
+                                onChange={(e) => handleSiteImageUpload(slide.key, e)}
+                              />
+                            </label>
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
 

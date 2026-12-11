@@ -55,18 +55,6 @@ E. ABOUT US PAGE
 Item 82  | src/components/about/AboutPillarBadges.tsx (Badge 1: "National coverage") | Effort: Medium
 Item 83  | src/components/about/AboutPillarBadges.tsx (Badge 2: "Equipment lifecycle") | Effort: Medium
 Item 84  | src/components/about/AboutPillarBadges.tsx (Badge 3: "Safety and compliance") | Effort: Medium
-Item 91  | src/app/about/page.tsx ("Technical Standards & Modality Capabilities" header) | Effort: Quick
-Item 92  | src/app/about/page.tsx (Technical Standards Card 1) | Effort: Medium
-Item 93  | src/app/about/page.tsx (Technical Standards Card 2) | Effort: Medium
-Item 94  | src/app/about/page.tsx (Technical Standards Card 3) | Effort: Medium
-Item 95  | src/app/about/page.tsx (Technical Standards Card 4) | Effort: Medium
-Item 96  | src/app/about/page.tsx ("How AusinX Delivers Engineering Certainty" header) | Effort: Quick
-Item 97  | src/app/about/page.tsx (Operational Standard Card 1) | Effort: Medium
-Item 98  | src/app/about/page.tsx (Operational Standard Card 2) | Effort: Medium
-Item 99  | src/app/about/page.tsx (Operational Standard Card 3) | Effort: Medium
-Item 100 | src/app/about/page.tsx (Operational Standard Card 4) | Effort: Medium
-Item 101 | src/components/home/WhyChooseUs.tsx (Badge, heading & intro paragraph) | Effort: Quick
-Item 106 | src/components/home/WhyChooseUsSlider.tsx (4 slide badges, titles & descriptions) | Effort: Medium
 
 --------------------------------------------------------------------------------
 F. CONTACT PAGE

@@ -22,6 +22,10 @@ export const initialAboutCopy = {
   heroHeading: "Specialist Industrial & Biomedical Engineering Solutions",
   heroIntro:
     "Supporting organisations across the entire equipment lifecycle, from the first planning conversation through to commissioning, ongoing maintenance, and safe disposal.",
+  trustBadge: "Trust & Engineering Accountability",
+  trustHeading: "Why Businesses & Clinics Trust AusinX",
+  trustIntro:
+    "Downtime in biomedical and industrial environments has direct consequences for operations and patient care. We eliminate risk with proactive engineering.",
   flipCards: [
     {
       title: "National coverage",

@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { CheckCircle2, Sparkles } from "lucide-react";
 import type { SiteImages } from "@/lib/site-images";
 
 export interface WhyChooseSlideItem {
@@ -84,11 +83,9 @@ export default function WhyChooseUsSlider({
     };
   }, [currentIndex, isHovered, slides.length]);
 
-  const activeSlide = slides[currentIndex] || slides[0];
-
   return (
     <div
-      className="relative h-72 sm:h-80 lg:h-[350px] w-full rounded-3xl overflow-hidden border border-slate-200/90 bg-slate-950 shadow-xl group cursor-pointer select-none transition-all duration-500 hover:shadow-2xl hover:border-brand-accent/50"
+      className="relative h-72 sm:h-80 lg:h-[350px] w-full rounded-3xl overflow-hidden border border-slate-200/90 bg-slate-100 shadow-xl group cursor-pointer select-none transition-all duration-500 hover:shadow-2xl hover:border-brand-accent/50"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -122,39 +119,18 @@ export default function WhyChooseUsSlider({
         );
       })}
 
-      {/* Top Floating Badge */}
-      <div className="absolute top-4 left-4 sm:top-5 sm:left-5 z-30 pointer-events-none">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md border border-white/20 text-brand-accent-on-dark text-[11px] font-mono font-bold shadow-md">
-          <Sparkles className="w-3.5 h-3.5 text-brand-accent-on-dark animate-pulse" />
-          <span>{activeSlide.badge}</span>
-        </span>
-      </div>
-
-      {/* Bottom Floating Info Banner */}
-      <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-white/15 p-4 sm:p-5 shadow-2xl z-30 pointer-events-none">
-        <div key={activeSlide.id} className="animate-fade-in space-y-1">
-          <div className="flex items-center gap-2 text-sm sm:text-base font-bold text-white">
-            <CheckCircle2 className="w-4 h-4 text-brand-accent-on-dark shrink-0" />
-            <span>{activeSlide.title}</span>
-          </div>
-          <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed font-normal">
-            {activeSlide.desc}
-          </p>
-        </div>
-
-        {/* Slide Progress Dots */}
-        <div className="flex items-center gap-1.5 pt-3">
-          {slides.map((_, i) => (
-            <div
-              key={i}
-              className={`h-1.5 rounded-full transition-all duration-500 ${
-                i === currentIndex
-                  ? "w-8 bg-brand-accent"
-                  : "w-2 bg-white/30"
-              }`}
-            />
-          ))}
-        </div>
+      {/* Slide Progress Dots */}
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 pointer-events-none flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 backdrop-blur-sm">
+        {slides.map((_, i) => (
+          <div
+            key={i}
+            className={`h-1.5 rounded-full transition-all duration-500 ${
+              i === currentIndex
+                ? "w-8 bg-brand-accent"
+                : "w-2 bg-white/50"
+            }`}
+          />
+        ))}
       </div>
     </div>
   );
