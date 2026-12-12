@@ -63,20 +63,16 @@ Item 123 | src/components/layout/Footer.tsx (Short company summary paragraph) | 
 Item 124 | src/components/layout/Footer.tsx ("Services" heading & "All services" link) | Effort: Quick
 Item 125 | src/components/layout/Footer.tsx ("Contact Us" heading) | Effort: Quick
 Item 126 | src/components/layout/Footer.tsx (Copyright line & designer credit) | Effort: Quick
-Item 127 | src/components/layout/Footer.tsx ("Privacy Policy" link label) | Effort: Quick
 
 --------------------------------------------------------------------------------
 H. OTHER WEBSITE PAGES
 --------------------------------------------------------------------------------
-Item 128 | src/app/privacy/page.tsx ("TODO(client-review): Draft Privacy Policy" badge) | Effort: Quick
-Item 129 | src/app/privacy/page.tsx (Privacy Policy heading, date & 6 legal sections) | Effort: Medium
-Item 130 | src/app/privacy/page.tsx ("Return to Homepage" link) | Effort: Quick
 Item 131 | src/app/not-found.tsx (404 heading, message, quick links & buttons) | Effort: Quick
 
 --------------------------------------------------------------------------------
 I. GENERAL WEBSITE APPEARANCE & SITE-WIDE DETAILS
 --------------------------------------------------------------------------------
-Item 135 | src/app/layout.tsx, about/page.tsx, services/page.tsx, contact/page.tsx, privacy/page.tsx (SEO metadata) | Effort: Medium
+Item 135 | src/app/layout.tsx, about/page.tsx, services/page.tsx, contact/page.tsx (SEO metadata) | Effort: Medium
 Item 137 | src/components/layout/LayoutClientWrapper.tsx ("Contact us" / "Call us" mobile floating button label) | Effort: Quick
 
 --------------------------------------------------------------------------------

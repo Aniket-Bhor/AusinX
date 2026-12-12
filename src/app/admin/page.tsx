@@ -37,12 +37,18 @@ import Logo from "@/components/ui/Logo";
 import { PALETTES, type ThemePalette } from "@/lib/themes";
 import { FONT_PRESETS, type FontPreset } from "@/lib/fonts";
 import {
+  ABOUT_TEXT_SIZE_OPTIONS,
+  ABOUT_TEXT_WEIGHT_OPTIONS,
+  defaultAboutHeroStyle,
+  defaultAboutTextStyle,
   defaultContactContent,
   defaultHeroMetrics,
   defaultHomeContent,
   defaultSiteImages,
   mergeContactContent,
   mergeHomeContent,
+  sanitizeAboutHeroStyle,
+  type AboutTextStyle,
   type ContactContentConfig,
   type HeroMetricsConfig,
   type HomeContentConfig,
@@ -275,6 +281,7 @@ export default function AdminDashboardPage() {
             typeof aData.data.trustIntro === "string"
               ? aData.data.trustIntro
               : "Downtime in biomedical and industrial environments has direct consequences for operations and patient care. We eliminate risk with proactive engineering.",
+          heroStyle: sanitizeAboutHeroStyle(aData.data.heroStyle),
           flipCards: defaultFlipCards.map((def, idx) => ({
             title:
               typeof aData.data.flipCards?.[idx]?.title === "string"
@@ -2692,6 +2699,188 @@ export default function AdminDashboardPage() {
                       />
                     </div>
                   </div>
+
+                  {/* About hero - text style */}
+                  {(() => {
+                    const heroStyle = aboutData.heroStyle || defaultAboutHeroStyle;
+                    const updateSubStyle = (
+                      target: "heading" | "intro",
+                      patch: Partial<AboutTextStyle>
+                    ) => {
+                      const nextStyle = {
+                        ...heroStyle,
+                        [target]: {
+                          ...heroStyle[target],
+                          ...patch,
+                        },
+                      };
+                      setAboutData({ ...aboutData, heroStyle: nextStyle });
+                      setHasUnsavedChanges(true);
+                    };
+
+                    const getPreviewStyle = (
+                      target: "heading" | "intro",
+                      st: AboutTextStyle
+                    ): React.CSSProperties => ({
+                      fontFamily:
+                        st.font !== "default" && FONT_PRESETS[st.font]
+                          ? `${target === "heading" ? FONT_PRESETS[st.font].headingVariable : FONT_PRESETS[st.font].bodyVariable}, system-ui, sans-serif`
+                          : undefined,
+                      fontSize:
+                        target === "heading"
+                          ? `${(24 * st.size) / 100}px`
+                          : `${(16 * st.size) / 100}px`,
+                      fontWeight: st.weight !== "default" ? Number(st.weight) : target === "heading" ? 800 : 400,
+                      color: /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(st.color)
+                        ? st.color
+                        : target === "heading"
+                          ? "#0F172A"
+                          : "#475569",
+                    });
+
+                    return (
+                      <div className="space-y-4 border-b border-slate-100 pb-6">
+                        <div>
+                          <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                            About hero - text style
+                          </h3>
+                          <p className="text-[11px] text-slate-500 mt-0.5">
+                            Appears on: About Us page, top section only (does not affect other pages)
+                          </p>
+                        </div>
+
+                        {/* Live Preview */}
+                        <div className="rounded-2xl border border-slate-200 bg-surface-subtle p-5 space-y-2">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                            Live Preview
+                          </span>
+                          <div style={getPreviewStyle("heading", heroStyle.heading)} className="leading-tight">
+                            {aboutData.heroHeading || "Specialist Industrial & Biomedical Engineering Solutions"}
+                          </div>
+                          <p style={getPreviewStyle("intro", heroStyle.intro)} className="leading-relaxed">
+                            {aboutData.heroIntro || "Supporting organisations across the entire equipment lifecycle..."}
+                          </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                          {(
+                            [
+                              { key: "heading", title: "Heading", defaultHex: "#0F172A" },
+                              { key: "intro", title: "Intro paragraph", defaultHex: "#475569" },
+                            ] as const
+                          ).map(({ key, title, defaultHex }) => {
+                            const st: AboutTextStyle = heroStyle[key] || defaultAboutTextStyle;
+                            const pickerVal = /^#[0-9a-fA-F]{6}$/.test(st.color)
+                              ? st.color
+                              : defaultHex;
+                            return (
+                              <div
+                                key={key}
+                                className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3"
+                              >
+                                <div className="flex items-center justify-between gap-2">
+                                  <h4 className="text-xs font-extrabold text-brand-primary uppercase tracking-wider">
+                                    {title}
+                                  </h4>
+                                  <button
+                                    type="button"
+                                    onClick={() => updateSubStyle(key, { ...defaultAboutTextStyle })}
+                                    className="text-[11px] font-semibold text-slate-600 hover:text-brand-primary underline"
+                                  >
+                                    Reset all text styles
+                                  </button>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                  <div>
+                                    <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                                      Font
+                                    </label>
+                                    <select
+                                      value={st.font}
+                                      onChange={(e) => updateSubStyle(key, { font: e.target.value })}
+                                      className="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-800 outline-none focus:border-brand-accent"
+                                    >
+                                      <option value="default">Site default</option>
+                                      {Object.values(FONT_PRESETS).map((preset) => (
+                                        <option key={preset.id} value={preset.id}>
+                                          {preset.name} ({key === "heading" ? preset.headingName : preset.bodyName})
+                                        </option>
+                                      ))}
+                                    </select>
+                                  </div>
+
+                                  <div>
+                                    <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                                      Size
+                                    </label>
+                                    <select
+                                      value={st.size}
+                                      onChange={(e) =>
+                                        updateSubStyle(key, { size: Number(e.target.value) })
+                                      }
+                                      className="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-800 outline-none focus:border-brand-accent"
+                                    >
+                                      {ABOUT_TEXT_SIZE_OPTIONS.map((pct) => (
+                                        <option key={pct} value={pct}>
+                                          {pct}%{pct === 100 ? " (Default)" : ""}
+                                        </option>
+                                      ))}
+                                    </select>
+                                  </div>
+
+                                  <div>
+                                    <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                                      Weight
+                                    </label>
+                                    <select
+                                      value={st.weight}
+                                      onChange={(e) => updateSubStyle(key, { weight: e.target.value })}
+                                      className="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-800 outline-none focus:border-brand-accent"
+                                    >
+                                      {ABOUT_TEXT_WEIGHT_OPTIONS.map((w) => (
+                                        <option key={w.value} value={w.value}>
+                                          {w.label}
+                                        </option>
+                                      ))}
+                                    </select>
+                                  </div>
+                                </div>
+
+                                <div>
+                                  <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                                    Colour
+                                  </label>
+                                  <div className="flex items-center gap-2">
+                                    <input
+                                      type="color"
+                                      value={pickerVal}
+                                      onChange={(e) => updateSubStyle(key, { color: e.target.value })}
+                                      className="h-9 w-11 rounded-lg border border-slate-300 bg-white p-0.5 cursor-pointer"
+                                    />
+                                    <input
+                                      type="text"
+                                      value={st.color}
+                                      placeholder={`Default (${defaultHex})`}
+                                      onChange={(e) => updateSubStyle(key, { color: e.target.value })}
+                                      className="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono text-slate-800 outline-none focus:border-brand-accent"
+                                    />
+                                    <button
+                                      type="button"
+                                      onClick={() => updateSubStyle(key, { color: "" })}
+                                      className="px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-[11px] font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
+                                    >
+                                      Reset to default
+                                    </button>
+                                  </div>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })()}
 
                   <div className="space-y-4 border-b border-slate-100 pb-6">
                     <div>

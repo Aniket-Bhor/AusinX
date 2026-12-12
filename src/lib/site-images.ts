@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { FONT_PRESETS } from "@/lib/fonts";
 
 export interface SiteImages {
   headerLogo: string;
@@ -277,6 +278,72 @@ export function mergeContactContent(raw: unknown): ContactContentConfig {
     successTitle: nonEmptyOrDefault("successTitle"),
     successMessage: nonEmptyOrDefault("successMessage"),
     errorMessage: nonEmptyOrDefault("errorMessage"),
+  };
+}
+
+export const ABOUT_TEXT_SIZE_OPTIONS = [70, 80, 90, 100, 110, 120, 130] as const;
+export const ABOUT_TEXT_WEIGHT_OPTIONS = [
+  { value: "default", label: "Default" },
+  { value: "300", label: "Light" },
+  { value: "400", label: "Regular" },
+  { value: "500", label: "Medium" },
+  { value: "600", label: "Semibold" },
+  { value: "700", label: "Bold" },
+  { value: "800", label: "Extra bold" },
+] as const;
+
+export interface AboutTextStyle {
+  font: string;
+  size: number;
+  weight: string;
+  color: string;
+}
+
+export interface AboutHeroStyleConfig {
+  heading: AboutTextStyle;
+  intro: AboutTextStyle;
+}
+
+export const defaultAboutTextStyle: AboutTextStyle = {
+  font: "default",
+  size: 100,
+  weight: "default",
+  color: "",
+};
+
+export const defaultAboutHeroStyle: AboutHeroStyleConfig = {
+  heading: { ...defaultAboutTextStyle },
+  intro: { ...defaultAboutTextStyle },
+};
+
+const VALID_WEIGHTS = new Set(ABOUT_TEXT_WEIGHT_OPTIONS.map((w) => w.value));
+const VALID_SIZES = new Set<number>(ABOUT_TEXT_SIZE_OPTIONS);
+const HEX_COLOR_RE = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
+
+export function sanitizeAboutTextStyle(raw: unknown): AboutTextStyle {
+  const obj = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+  const font =
+    typeof obj.font === "string" && (obj.font === "default" || Boolean(FONT_PRESETS[obj.font]))
+      ? obj.font
+      : "default";
+  const numSize = typeof obj.size === "number" ? obj.size : Number(obj.size);
+  const size = VALID_SIZES.has(numSize) ? numSize : 100;
+  const weight =
+    typeof obj.weight === "string" && VALID_WEIGHTS.has(obj.weight as typeof ABOUT_TEXT_WEIGHT_OPTIONS[number]["value"])
+      ? obj.weight
+      : "default";
+  const color =
+    typeof obj.color === "string" && HEX_COLOR_RE.test(obj.color.trim())
+      ? obj.color.trim()
+      : "";
+  return { font, size, weight, color };
+}
+
+export function sanitizeAboutHeroStyle(raw: unknown): AboutHeroStyleConfig {
+  const obj = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+  return {
+    heading: sanitizeAboutTextStyle(obj.heading),
+    intro: sanitizeAboutTextStyle(obj.intro),
   };
 }
 

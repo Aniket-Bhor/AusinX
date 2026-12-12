@@ -8,8 +8,11 @@ import {
   defaultHeroMetrics,
   defaultHomeContent,
   defaultSiteImages,
+  defaultAboutHeroStyle,
   mergeContactContent,
   mergeHomeContent,
+  sanitizeAboutHeroStyle,
+  type AboutHeroStyleConfig,
   type ContactContentConfig,
   type HeroMetricItem,
   type HeroMetricsConfig,
@@ -17,8 +20,8 @@ import {
   type SiteImages,
 } from "@/lib/site-images";
 
-export type { ContactContentConfig, HeroMetricItem, HeroMetricsConfig, HomeContentConfig, SiteImages };
-export { defaultContactContent, defaultHeroMetrics, defaultHomeContent, defaultSiteImages };
+export type { AboutHeroStyleConfig, ContactContentConfig, HeroMetricItem, HeroMetricsConfig, HomeContentConfig, SiteImages };
+export { defaultAboutHeroStyle, defaultContactContent, defaultHeroMetrics, defaultHomeContent, defaultSiteImages };
 
 export interface SiteThemeConfig {
   themeId: string;
@@ -112,6 +115,7 @@ export const aboutCopy = {
   trustHeading: "Why Businesses & Clinics Trust AusinX",
   trustIntro:
     "Downtime in biomedical and industrial environments has direct consequences for operations and patient care. We eliminate risk with proactive engineering.",
+  heroStyle: defaultAboutHeroStyle,
   flipCards: [
     {
       title: "National coverage",
@@ -363,6 +367,7 @@ export async function getAboutCopy(): Promise<typeof aboutCopy> {
       trustBadge: typeof a.trustBadge === "string" ? a.trustBadge : aboutCopy.trustBadge,
       trustHeading: typeof a.trustHeading === "string" ? a.trustHeading : aboutCopy.trustHeading,
       trustIntro: typeof a.trustIntro === "string" ? a.trustIntro : aboutCopy.trustIntro,
+      heroStyle: sanitizeAboutHeroStyle(a.heroStyle),
       flipCards: aboutCopy.flipCards.map((def, idx) => ({
         title: typeof a.flipCards?.[idx]?.title === "string" ? a.flipCards[idx].title : def.title,
         text: typeof a.flipCards?.[idx]?.text === "string" ? a.flipCards[idx].text : def.text,

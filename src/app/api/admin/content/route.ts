@@ -17,6 +17,7 @@ import {
   homeContentSchema,
   mergeContactContent,
   mergeHomeContent,
+  sanitizeAboutHeroStyle,
 } from "@/lib/site-images";
 import {
   getLocalContentSection,
@@ -203,6 +204,11 @@ export async function PUT(request: Request) {
         );
       }
       Object.assign(data as Record<string, unknown>, mergeContactContent(parsed.data));
+    } else if (section === "about" && data && typeof data === "object") {
+      const aboutObj = data as Record<string, unknown>;
+      if (aboutObj.heroStyle !== undefined) {
+        aboutObj.heroStyle = sanitizeAboutHeroStyle(aboutObj.heroStyle);
+      }
     }
 
     // Save locally for dev/offline resilience

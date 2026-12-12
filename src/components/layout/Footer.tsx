@@ -65,7 +65,7 @@ export default function Footer({
               thefifthelements.com
             </a>
           </span>
-          <div className="flex gap-5"><Link href="/about" className="hover:text-brand-accent">About</Link><Link href="/contact" className="hover:text-brand-accent">Contact</Link><Link href="/privacy" className="hover:text-brand-accent">Privacy policy</Link></div>
+          <div className="flex gap-5"><Link href="/about" className="hover:text-brand-accent">About</Link><Link href="/contact" className="hover:text-brand-accent">Contact</Link></div>
         </div>
       </div>
     </footer>

@@ -1,3 +1,5 @@
+import { defaultAboutHeroStyle } from "@/lib/site-images";
+
 export const initialSiteSettings = {
   companyName: "AusinX Solutions Pty Ltd",
   tagline: "Biomedical & Industrial Engineering Solutions",
@@ -26,6 +28,7 @@ export const initialAboutCopy = {
   trustHeading: "Why Businesses & Clinics Trust AusinX",
   trustIntro:
     "Downtime in biomedical and industrial environments has direct consequences for operations and patient care. We eliminate risk with proactive engineering.",
+  heroStyle: defaultAboutHeroStyle,
   flipCards: [
     {
       title: "National coverage",

@@ -420,7 +420,7 @@ export default function ContactForm({
             ></textarea>
           </div>
 
-          {/* Privacy & Anti-Spam Notice */}
+          {/* Anti-Spam Notice */}
           <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-brand-accent shrink-0" />
@@ -440,11 +440,7 @@ export default function ContactForm({
               className="mt-1 rounded border-slate-300 text-brand-accent focus:ring-brand-accent"
             />
             <label htmlFor="consent" className="text-xs text-slate-600 leading-relaxed">
-              I consent to AusinX Solutions contacting me regarding this enquiry. We respect your privacy in accordance with our{" "}
-              <a href="/privacy" className="underline text-slate-800 hover:text-black">
-                Privacy Policy
-              </a>
-              .
+              I consent to AusinX Solutions contacting me regarding this enquiry.
             </label>
           </div>
 

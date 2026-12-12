@@ -6,7 +6,7 @@ Review each item below and tick your choice:
 - Already editable: You can change this yourself in the admin panel right now.
 - Can be made editable: Fixed on the website now, but can be added to admin.
 
-SUMMARY: Total: 94 | Already editable: 59 | Can be made editable: 31 | Removed: 4
+SUMMARY: Total: 95 | Already editable: 60 | Can be made editable: 29 | Removed: 6
 
 ================================================================================
 A. WEBSITE HEADER (TOP BAR ON EVERY PAGE)
@@ -307,8 +307,8 @@ G. FOOTER (BOTTOM OF EVERY PAGE)
     Current status: Can be made editable
     Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
 
-77. Website element: Footer column headings & static links
-    Current content: "Services" / "All services" / "Contact Us" / "Privacy Policy"
+77. Website element: Footer column headings & static links ("Privacy Policy" link removed from the website)
+    Current content: "Services" / "All services" / "Contact Us" (Privacy Policy link removed)
     Current status: Can be made editable
     Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
 
@@ -322,14 +322,10 @@ H. OTHER WEBSITE PAGES
 ================================================================================
 
 79. Website element: Privacy Policy draft badge ("TODO(client-review): Draft Privacy Policy")
-    Current content: TODO(client-review): Draft Privacy Policy
-    Current status: Can be made editable
-    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+    Current status: Removed from the website (no longer shown)
 
 80. Website element: Privacy Policy heading, date & 6 legal text sections
-    Current content: Privacy Policy - Last updated: October 2026 - AusinX Solutions Pty Ltd (plus 6 sections)
-    Current status: Can be made editable
-    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+    Current status: Removed from the website (no longer shown)
 
 81. Website element: "Page Not Found" (404) heading, message & buttons
     Current content: 404 - Page Not Found / Core Engineering Services / Return Home / Contact Engineering Support
@@ -400,6 +396,9 @@ J. ADDITIONAL ADMIN CAPABILITIES (OPTIONAL)
     Current content: Hidden until an ABN is provided
     Current status: Can be made editable
     Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+
+95. Website element: About page top section - text style (font, size, weight, colour)
+    Current status: Already editable (Admin: About Us Page > About hero - text style)
 
 ================================================================================
 CLIENT COMMENTS & SIGN-OFF

@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { getAboutCopy, getSiteImages } from "@/lib/content";
+import { FONT_PRESETS } from "@/lib/fonts";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import AboutValueCards from "@/components/about/AboutValueCards";
 import AboutPillarBadges from "@/components/about/AboutPillarBadges";
@@ -25,6 +26,35 @@ export default async function AboutPage() {
   ]);
   const heroHeading = aboutData.heroHeading ?? "";
   const heroIntro = aboutData.heroIntro ?? "";
+  const headingStyle = aboutData.heroStyle?.heading;
+  const introStyle = aboutData.heroStyle?.intro;
+
+  const headingInlineStyle: React.CSSProperties = {
+    ...(headingStyle && headingStyle.size !== 100
+      ? ({ "--about-h-scale": headingStyle.size / 100 } as React.CSSProperties)
+      : {}),
+    ...(headingStyle && headingStyle.font !== "default" && FONT_PRESETS[headingStyle.font]
+      ? { fontFamily: `${FONT_PRESETS[headingStyle.font].headingVariable}, system-ui, sans-serif` }
+      : {}),
+    ...(headingStyle && headingStyle.weight !== "default"
+      ? { fontWeight: Number(headingStyle.weight) }
+      : {}),
+    ...(headingStyle && headingStyle.color ? { color: headingStyle.color } : {}),
+  };
+
+  const introInlineStyle: React.CSSProperties = {
+    ...(introStyle && introStyle.size !== 100
+      ? ({ "--about-p-scale": introStyle.size / 100 } as React.CSSProperties)
+      : {}),
+    ...(introStyle && introStyle.font !== "default" && FONT_PRESETS[introStyle.font]
+      ? { fontFamily: `${FONT_PRESETS[introStyle.font].bodyVariable}, system-ui, sans-serif` }
+      : {}),
+    ...(introStyle && introStyle.weight !== "default"
+      ? { fontWeight: Number(introStyle.weight) }
+      : {}),
+    ...(introStyle && introStyle.color ? { color: introStyle.color } : {}),
+  };
+
   return (
     <div className="bg-white">
       <section className="relative overflow-hidden border-b border-slate-200 bg-surface-subtle py-14 sm:py-20">
@@ -34,12 +64,18 @@ export default async function AboutPage() {
           {(heroHeading.trim() || heroIntro.trim()) && (
             <div className="w-full">
               {heroHeading.trim() && (
-                <h1 className="text-[24px] sm:text-[29px] lg:text-[38px] font-extrabold text-brand-primary tracking-tight leading-[1.15] font-heading">
+                <h1
+                  style={headingInlineStyle}
+                  className="text-[calc(24px*var(--about-h-scale,1))] sm:text-[calc(29px*var(--about-h-scale,1))] lg:text-[calc(38px*var(--about-h-scale,1))] font-extrabold text-brand-primary tracking-tight leading-[1.15] font-heading"
+                >
                   {heroHeading}
                 </h1>
               )}
               {heroIntro.trim() && (
-                <p className={`${heroHeading.trim() ? "mt-5 " : ""}text-lg text-slate-600 leading-relaxed`}>
+                <p
+                  style={introInlineStyle}
+                  className={`${heroHeading.trim() ? "mt-5 " : ""}text-[calc(1.125rem*var(--about-p-scale,1))] text-slate-600 leading-relaxed`}
+                >
                   {heroIntro}
                 </p>
               )}
