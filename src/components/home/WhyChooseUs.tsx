@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { getAboutCopy, getSiteImages } from "@/lib/content";
 import Reveal from "@/components/ui/Reveal";
+import { PAGE_CONTAINER_CLASS } from "@/components/ui/PageContainer";
 import WhyChooseUsSlider from "./WhyChooseUsSlider";
 
 const icons = [ShieldCheck, RefreshCw, Clock, MessageSquareCheck];
@@ -26,7 +27,7 @@ export default async function WhyChooseUs() {
 
   return (
     <section className="py-20 sm:py-28 bg-white relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className={PAGE_CONTAINER_CLASS}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 
           {/* Left Column: Heading, Value Proposition & Expanded Interactive Slider */}

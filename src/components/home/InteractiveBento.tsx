@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
+import { PAGE_CONTAINER_CLASS } from "@/components/ui/PageContainer";
 import {
   defaultHomeContent,
   defaultSiteImages,
@@ -81,7 +82,7 @@ export default function InteractiveBento({
   const modalities = getModalities(siteImages);
   return (
     <section className="py-20 sm:py-24 bg-surface-subtle">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className={PAGE_CONTAINER_CLASS}>
 
         {/* Section Header */}
         <div className="max-w-3xl space-y-3 mb-14 text-center mx-auto">

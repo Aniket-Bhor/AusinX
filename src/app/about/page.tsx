@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { getAboutCopy, getSiteImages } from "@/lib/content";
 import { FONT_PRESETS } from "@/lib/fonts";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
+import { PAGE_CONTAINER_CLASS } from "@/components/ui/PageContainer";
 import AboutValueCards from "@/components/about/AboutValueCards";
 import AboutPillarBadges from "@/components/about/AboutPillarBadges";
 
@@ -59,7 +60,7 @@ export default async function AboutPage() {
     <div className="bg-white">
       <section className="relative overflow-hidden border-b border-slate-200 bg-surface-subtle py-14 sm:py-20">
         <div className="pointer-events-none absolute -right-20 -top-36 h-96 w-96 rounded-full bg-brand-accent-light blur-3xl" />
-        <div className="relative mx-auto grid md:max-w-[1200px] items-center gap-8 lg:grid-cols-[9fr_11fr] lg:gap-12 px-4 sm:px-6">
+        <div className={`${PAGE_CONTAINER_CLASS} relative grid items-center gap-10 lg:grid-cols-2 xl:gap-16`}>
           {/* Hero Header */}
           {(heroHeading.trim() || heroIntro.trim()) && (
             <div className="w-full">
@@ -74,7 +75,7 @@ export default async function AboutPage() {
               {heroIntro.trim() && (
                 <p
                   style={introInlineStyle}
-                  className={`${heroHeading.trim() ? "mt-5 " : ""}text-[calc(1.125rem*var(--about-p-scale,1))] text-slate-600 leading-relaxed`}
+                  className={`${heroHeading.trim() ? "mt-5 " : ""}max-w-[62ch] text-[calc(1.125rem*var(--about-p-scale,1))] text-slate-600 leading-relaxed`}
                 >
                   {heroIntro}
                 </p>
@@ -83,12 +84,12 @@ export default async function AboutPage() {
           )}
           <div className="relative w-full">
             <div className="relative aspect-[1.25/1] w-full overflow-hidden rounded-[2rem] border border-white shadow-[0_24px_75px_rgba(11,41,66,.14)]">
-              <Image src={siteImages.aboutImage} alt="Biomedical and industrial engineering workshop" fill unoptimized className="object-cover transition-transform duration-700 hover:scale-[1.03] motion-image-enter" sizes="(max-width: 1024px) 100vw, 55vw" />
+              <Image src={siteImages.aboutImage} alt="Biomedical and industrial engineering workshop" fill unoptimized className="object-cover transition-transform duration-700 hover:scale-[1.03] motion-image-enter" sizes="(max-width: 1024px) 100vw, 50vw" />
             </div>
           </div>
         </div>
       </section>
-      <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div className={`${PAGE_CONTAINER_CLASS} py-12 sm:py-16`}>
         {/* Animated Theme-Matched Pillar Badges */}
         <AboutPillarBadges />
 

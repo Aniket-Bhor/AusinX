@@ -14,6 +14,7 @@ import {
   ImageIcon,
 } from "lucide-react";
 import { getServiceBySlug, getServices } from "@/lib/content";
+import { PAGE_CONTAINER_CLASS } from "@/components/ui/PageContainer";
 
 const iconMap = {
   "service-maintenance": Wrench,
@@ -92,12 +93,12 @@ export default async function ServiceDetailPage({
 
   return (
     <div className="bg-bg-tint min-h-screen py-8 sm:py-14 lg:py-16">
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 lg:space-y-10">
+      <div className={`${PAGE_CONTAINER_CLASS} space-y-8 lg:space-y-10`}>
         
         {/* Top Hero Section: Header Info + Featured Image side-by-side on Desktop */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 xl:gap-16 items-center">
           {/* Header Box */}
-          <div className="lg:col-span-7 bg-surface rounded-3xl p-7 sm:p-10 border border-slate-200/90 shadow-sm flex flex-col justify-between space-y-6">
+          <div className="bg-surface rounded-3xl p-7 sm:p-10 border border-slate-200/90 shadow-sm flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-xl bg-brand-primary text-brand-accent flex items-center justify-center shrink-0 shadow-md">
@@ -110,7 +111,7 @@ export default async function ServiceDetailPage({
                 </div>
               </div>
 
-              <p className="text-base sm:text-lg text-slate-700 leading-relaxed pt-1">
+              <p className="text-base sm:text-lg text-slate-700 leading-relaxed pt-1 max-w-[62ch]">
                 {service.fullDescription}
               </p>
             </div>
@@ -127,7 +128,7 @@ export default async function ServiceDetailPage({
           </div>
 
           {/* Featured Visual Image */}
-          <div className="lg:col-span-5">
+          <div className="w-full">
             <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-[2.5rem] border border-slate-200/80 bg-slate-100 shadow-[0_20px_50px_rgba(15,41,57,0.12)]">
               {(service.pageImage?.trim() || service.image?.trim()) ? (
                 <Image
@@ -136,7 +137,7 @@ export default async function ServiceDetailPage({
                   fill
                   unoptimized
                   className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   priority
                 />
               ) : (

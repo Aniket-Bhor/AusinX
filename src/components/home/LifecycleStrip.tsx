@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { getHomeContent, getLifecycleSteps } from "@/lib/content";
 import Reveal from "@/components/ui/Reveal";
+import { PAGE_CONTAINER_CLASS } from "@/components/ui/PageContainer";
 import LifecycleGrid from "./LifecycleGrid";
 
 const icons = [ClipboardList, Cpu, Wrench, PackageCheck, Trash2];
@@ -22,7 +23,7 @@ export default async function LifecycleStrip() {
       {/* Background radial glow */}
       <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[70rem] h-[25rem] bg-brand-accent-bright/10 blur-[140px] rounded-full animate-orb" />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className={`${PAGE_CONTAINER_CLASS} relative z-10`}>
 
         {/* Header */}
         {(homeContent.lifecycleHeading.trim() || homeContent.lifecycleSubtext.trim()) && (

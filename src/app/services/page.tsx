@@ -10,6 +10,7 @@ import {
   ImageIcon,
 } from "lucide-react";
 import { getServices, getSiteImages } from "@/lib/content";
+import { PAGE_CONTAINER_CLASS } from "@/components/ui/PageContainer";
 
 export const metadata: Metadata = {
 
@@ -43,19 +44,19 @@ export default async function ServicesPage() {
     <div className="bg-white min-h-screen">
       {/* Services Header Banner */}
       <section className="bg-surface-subtle text-brand-primary py-16 sm:py-24 border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-7 space-y-4">
+        <div className={PAGE_CONTAINER_CLASS}>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 xl:gap-16 items-center">
+            <div className="space-y-4">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-brand-primary tracking-tight leading-tight font-heading">
                 Services for the full equipment lifecycle
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-[62ch]">
                 AusinX provides a full range of services for medical equipment, healthcare products and industrial products across the entire equipment lifecycle: planning, decommissioning, disposal, installation and commissioning, plus parts supply, service and calibration.
               </p>
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="w-full">
               <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-[2.5rem] border border-slate-200/80 bg-slate-100 shadow-[0_20px_50px_rgba(15,41,57,0.12)]">
                 {heroPageImage ? (
                   <Image
@@ -65,7 +66,7 @@ export default async function ServicesPage() {
                     unoptimized
                     priority
                     className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 45vw"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center text-slate-400">
@@ -80,7 +81,7 @@ export default async function ServicesPage() {
 
       {/* 4 Pillars Grid */}
       <section className="py-16 sm:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className={PAGE_CONTAINER_CLASS}>
           <div className="space-y-16">
             {servicesData.map((service, index) => {
               const Icon = iconMap[service.slug as keyof typeof iconMap] || Wrench;

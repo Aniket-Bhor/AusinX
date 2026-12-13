@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Home, Phone, ArrowRight, Wrench, Settings, Package, Gauge } from "lucide-react";
 import { getServices } from "@/lib/content";
+import { PAGE_CONTAINER_CLASS } from "@/components/ui/PageContainer";
 
 const serviceIcons: Record<string, typeof Wrench> = {
   "service-maintenance": Wrench,
@@ -14,8 +15,9 @@ export default async function NotFound() {
   const services = await getServices();
 
   return (
-    <div className="min-h-[75vh] flex items-center justify-center bg-bg-tint px-4 py-16">
-      <div className="max-w-2xl w-full bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/90 shadow-xl text-center space-y-6">
+    <div className="min-h-[75vh] flex items-center justify-center bg-bg-tint py-16">
+      <div className={PAGE_CONTAINER_CLASS}>
+        <div className="max-w-2xl mx-auto w-full bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/90 shadow-xl text-center space-y-6">
         <div className="space-y-2">
           <span className="text-5xl font-extrabold text-brand-accent font-mono tracking-tight">404</span>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-brand-primary font-heading">
@@ -74,6 +76,7 @@ export default async function NotFound() {
             <Phone className="w-4 h-4" />
             <span>Contact Engineering Support</span>
           </Link>
+        </div>
         </div>
       </div>
     </div>

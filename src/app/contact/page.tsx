@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Phone, Mail, MapPin, Clock, ShieldCheck } from "lucide-react";
 import { getContactContent, getServices, getSiteImages, getSiteSettings } from "@/lib/content";
 import ContactForm from "@/components/contact/ContactForm";
+import { PAGE_CONTAINER_CLASS } from "@/components/ui/PageContainer";
 
 export const metadata: Metadata = {
   title: "Contact Us | Biomedical & Industrial Engineering Enquiries",
@@ -26,7 +27,7 @@ export default async function ContactPage() {
   ]);
   return (
     <div className="py-12 sm:py-20 bg-bg-tint">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className={PAGE_CONTAINER_CLASS}>
         {/* Header */}
         {(contactContent.topBadge.trim() || contactContent.heading.trim() || contactContent.intro.trim()) && (
           <div className="max-w-3xl mb-12">
@@ -42,7 +43,7 @@ export default async function ContactPage() {
               </h1>
             )}
             {contactContent.intro.trim() && (
-              <p className={`${contactContent.heading.trim() ? "mt-3 " : ""}text-base sm:text-lg text-slate-600 leading-relaxed`}>
+              <p className={`${contactContent.heading.trim() ? "mt-3 " : ""}max-w-[62ch] text-base sm:text-lg text-slate-600 leading-relaxed`}>
                 {contactContent.intro}
               </p>
             )}

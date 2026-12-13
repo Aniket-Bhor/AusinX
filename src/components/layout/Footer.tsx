@@ -3,6 +3,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import type { SiteSettings } from "@/lib/content";
 import CurrentYear from "@/components/layout/CurrentYear";
 import Logo, { BRAND_LOGO_SIZE_CLASS } from "@/components/ui/Logo";
+import { PAGE_CONTAINER_CLASS } from "@/components/ui/PageContainer";
 
 interface ServiceNavItem {
   slug: string;
@@ -20,7 +21,7 @@ export default function Footer({
 }) {
   return (
     <footer className="border-t border-slate-200 bg-surface-subtle text-slate-600">
-      <div className="mx-auto grid md:max-w-[1200px] gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className={`${PAGE_CONTAINER_CLASS} grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4`}>
         <div className="space-y-4 lg:col-span-2">
           <Link href="/" aria-label="AusinX home" className="inline-flex items-center">
             <Logo src={logoUrl} className={BRAND_LOGO_SIZE_CLASS} />
@@ -53,7 +54,7 @@ export default function Footer({
         </div>
       </div>
       <div className="border-t border-slate-200 bg-white">
-        <div className="mx-auto flex md:max-w-[1200px] flex-col gap-3 px-4 py-5 text-xs text-slate-500 sm:px-6 md:flex-row md:items-center md:justify-between">
+        <div className={`${PAGE_CONTAINER_CLASS} flex flex-col gap-3 py-5 text-xs text-slate-500 md:flex-row md:items-center md:justify-between`}>
           <span>
             © <CurrentYear /> AusinX – All rights reserved | Designed By{" "}
             <a

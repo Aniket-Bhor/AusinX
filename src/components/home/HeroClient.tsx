@@ -9,6 +9,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import CountUp from "@/components/ui/CountUp";
+import { PAGE_CONTAINER_CLASS } from "@/components/ui/PageContainer";
 import HeroWindowSlider from "./HeroWindowSlider";
 import type { SiteImages } from "@/lib/content";
 import {
@@ -61,11 +62,11 @@ export default function HeroClient({
         style={{ opacity: "calc(0.4 * var(--hero-fx))" }}
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+      <div className={`${PAGE_CONTAINER_CLASS} relative`}>
+        <div className="grid items-center gap-10 lg:grid-cols-2 xl:gap-16">
 
           {/* Left Column: Bold Copy & Direct 'Talk to our team' Action */}
-          <div className="lg:col-span-6 space-y-7 text-center lg:text-left">
+          <div className="space-y-7 text-center lg:text-left">
             {/* Punchy Visual Heading */}
             {(homeContent.heroLine1.trim() ||
               homeContent.heroLine2.trim() ||
@@ -95,7 +96,7 @@ export default function HeroClient({
                 )}
 
                 {homeContent.heroSubheading.trim() && (
-                  <p className="motion-pop motion-pop-delay-1 text-base sm:text-lg text-hero-text-muted max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                  <p className="motion-pop motion-pop-delay-1 text-base sm:text-lg text-hero-text-muted max-w-[62ch] mx-auto lg:mx-0 leading-relaxed font-normal">
                     {homeContent.heroSubheading}
                   </p>
                 )}
@@ -138,7 +139,7 @@ export default function HeroClient({
           </div>
 
           {/* Right Column: Visual Image Showcase with Sliding Window Animation */}
-          <div className="motion-image lg:col-span-6 relative mx-auto w-full max-w-lg lg:max-w-none">
+          <div className="motion-image relative w-full">
             <HeroWindowSlider siteImages={siteImages} />
           </div>
 
