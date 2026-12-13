@@ -254,6 +254,31 @@ export default function AdminDashboardPage() {
             text: "We are committed to reliable parts supply, dependable logistics and exceptional service for the healthcare sector. We understand that downtime in a clinical and industrial environment has real consequences, so we work to keep your equipment available, accurate and performing as it should.",
           },
         ];
+        const defaultOurApproach = {
+          enabled: true,
+          label: "OUR APPROACH",
+          heading: "Engineering Expertise. Dependable Solutions.",
+          intro:
+            "Combining technical knowledge, practical experience and a customer-focused approach to deliver reliable engineering solutions across healthcare and industrial sectors.",
+          cards: [
+            {
+              title: "Specialised Technical Expertise",
+              text: "Practical engineering knowledge across radiotherapy, medical imaging, diagnostic and industrial equipment, supporting diverse technical requirements.",
+            },
+            {
+              title: "Customer-Focused Service",
+              text: "Flexible service solutions tailored to operational requirements, with clear communication, technical assistance and effective fault resolution.",
+            },
+            {
+              title: "Proactive Engineering Approach",
+              text: "Preventive maintenance, equipment performance analysis and early fault identification to enhance reliability and reduce unexpected failures.",
+            },
+            {
+              title: "Dependable Parts & Logistics",
+              text: "Strategic sourcing of critical components, equipment and spare parts, supported by coordinated logistics to meet operational demands.",
+            },
+          ],
+        };
         setAboutData({
           ...aData.data,
           heroHeading:
@@ -292,6 +317,34 @@ export default function AdminDashboardPage() {
                 ? aData.data.flipCards[idx].text
                 : def.text,
           })),
+          ourApproach: {
+            enabled:
+              typeof aData.data.ourApproach?.enabled === "boolean"
+                ? aData.data.ourApproach.enabled
+                : defaultOurApproach.enabled,
+            label:
+              typeof aData.data.ourApproach?.label === "string"
+                ? aData.data.ourApproach.label
+                : defaultOurApproach.label,
+            heading:
+              typeof aData.data.ourApproach?.heading === "string"
+                ? aData.data.ourApproach.heading
+                : defaultOurApproach.heading,
+            intro:
+              typeof aData.data.ourApproach?.intro === "string"
+                ? aData.data.ourApproach.intro
+                : defaultOurApproach.intro,
+            cards: defaultOurApproach.cards.map((def, idx) => ({
+              title:
+                typeof aData.data.ourApproach?.cards?.[idx]?.title === "string"
+                  ? aData.data.ourApproach.cards[idx].title
+                  : def.title,
+              text:
+                typeof aData.data.ourApproach?.cards?.[idx]?.text === "string"
+                  ? aData.data.ourApproach.cards[idx].text
+                  : def.text,
+            })),
+          },
         });
       }
       if (lData.data) {
@@ -2926,6 +2979,166 @@ export default function AdminDashboardPage() {
                                   const nextCards = [...(aboutData.flipCards || [])];
                                   nextCards[cardIdx] = { ...card, text: e.target.value };
                                   setAboutData({ ...aboutData, flipCards: nextCards });
+                                  setHasUnsavedChanges(true);
+                                }}
+                                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="space-y-5 border-b border-slate-100 pb-6">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                          Our Approach (section)
+                        </h3>
+                        <p className="text-[11px] text-slate-500 mt-0.5">
+                          Appears on: About Us page, below the 3 image cards
+                        </p>
+                      </div>
+                      <label className="inline-flex items-center gap-2.5 cursor-pointer select-none px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <input
+                          type="checkbox"
+                          checked={aboutData.ourApproach?.enabled !== false}
+                          onChange={(e) => {
+                            setAboutData({
+                              ...aboutData,
+                              ourApproach: {
+                                ...(aboutData.ourApproach || {}),
+                                enabled: e.target.checked,
+                              },
+                            });
+                            setHasUnsavedChanges(true);
+                          }}
+                          className="h-4 w-4 rounded border-slate-300 text-brand-accent focus:ring-brand-accent"
+                        />
+                        <span className="text-xs font-bold text-slate-700">
+                          Show this section
+                        </span>
+                      </label>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                          Section label
+                        </label>
+                        <input
+                          type="text"
+                          value={aboutData.ourApproach?.label ?? ""}
+                          onChange={(e) => {
+                            setAboutData({
+                              ...aboutData,
+                              ourApproach: {
+                                ...(aboutData.ourApproach || {}),
+                                label: e.target.value,
+                              },
+                            });
+                            setHasUnsavedChanges(true);
+                          }}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1">
+                          Section heading
+                        </label>
+                        <input
+                          type="text"
+                          value={aboutData.ourApproach?.heading ?? ""}
+                          onChange={(e) => {
+                            setAboutData({
+                              ...aboutData,
+                              ourApproach: {
+                                ...(aboutData.ourApproach || {}),
+                                heading: e.target.value,
+                              },
+                            });
+                            setHasUnsavedChanges(true);
+                          }}
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        Intro text
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={aboutData.ourApproach?.intro ?? ""}
+                        onChange={(e) => {
+                          setAboutData({
+                            ...aboutData,
+                            ourApproach: {
+                              ...(aboutData.ourApproach || {}),
+                              intro: e.target.value,
+                            },
+                          });
+                          setHasUnsavedChanges(true);
+                        }}
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {[0, 1, 2, 3].map((cardIdx) => {
+                        const card = aboutData.ourApproach?.cards?.[cardIdx] || {
+                          title: "",
+                          text: "",
+                        };
+                        return (
+                          <div
+                            key={cardIdx}
+                            className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3"
+                          >
+                            <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                              Card {cardIdx + 1}
+                            </div>
+                            <div>
+                              <label className="block text-xs font-bold text-slate-700 mb-1">
+                                Title
+                              </label>
+                              <input
+                                type="text"
+                                value={card.title ?? ""}
+                                onChange={(e) => {
+                                  const nextCards = [...(aboutData.ourApproach?.cards || [])];
+                                  nextCards[cardIdx] = { ...card, title: e.target.value };
+                                  setAboutData({
+                                    ...aboutData,
+                                    ourApproach: {
+                                      ...(aboutData.ourApproach || {}),
+                                      cards: nextCards,
+                                    },
+                                  });
+                                  setHasUnsavedChanges(true);
+                                }}
+                                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-bold text-slate-700 mb-1">
+                                Text
+                              </label>
+                              <textarea
+                                rows={3}
+                                value={card.text ?? ""}
+                                onChange={(e) => {
+                                  const nextCards = [...(aboutData.ourApproach?.cards || [])];
+                                  nextCards[cardIdx] = { ...card, text: e.target.value };
+                                  setAboutData({
+                                    ...aboutData,
+                                    ourApproach: {
+                                      ...(aboutData.ourApproach || {}),
+                                      cards: nextCards,
+                                    },
+                                  });
                                   setHasUnsavedChanges(true);
                                 }}
                                 className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"

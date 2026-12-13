@@ -130,6 +130,31 @@ export const aboutCopy = {
       text: "We are committed to reliable parts supply, dependable logistics and exceptional service for the healthcare sector. We understand that downtime in a clinical and industrial environment has real consequences, so we work to keep your equipment available, accurate and performing as it should.",
     },
   ],
+  ourApproach: {
+    enabled: true,
+    label: "OUR APPROACH",
+    heading: "Engineering Expertise. Dependable Solutions.",
+    intro:
+      "Combining technical knowledge, practical experience and a customer-focused approach to deliver reliable engineering solutions across healthcare and industrial sectors.",
+    cards: [
+      {
+        title: "Specialised Technical Expertise",
+        text: "Practical engineering knowledge across radiotherapy, medical imaging, diagnostic and industrial equipment, supporting diverse technical requirements.",
+      },
+      {
+        title: "Customer-Focused Service",
+        text: "Flexible service solutions tailored to operational requirements, with clear communication, technical assistance and effective fault resolution.",
+      },
+      {
+        title: "Proactive Engineering Approach",
+        text: "Preventive maintenance, equipment performance analysis and early fault identification to enhance reliability and reduce unexpected failures.",
+      },
+      {
+        title: "Dependable Parts & Logistics",
+        text: "Strategic sourcing of critical components, equipment and spare parts, supported by coordinated logistics to meet operational demands.",
+      },
+    ],
+  },
   intro: [
     "AusinX provides a comprehensive, full-lifecycle range of engineering services for medical equipment, healthcare technology, and industrial products. We support organisations across the entire equipment lifecycle, from the first planning conversation through to safe, compliant disposal.",
     "Our team delivers complete, end-to-end solutions: planning, decommissioning, disposal, installation and commissioning. Whether you are fitting out a new clinical space, upgrading ageing technology or retiring equipment at end of life, we manage the detail so your teams can stay focused on patient care.",
@@ -372,6 +397,34 @@ export async function getAboutCopy(): Promise<typeof aboutCopy> {
         title: typeof a.flipCards?.[idx]?.title === "string" ? a.flipCards[idx].title : def.title,
         text: typeof a.flipCards?.[idx]?.text === "string" ? a.flipCards[idx].text : def.text,
       })),
+      ourApproach: {
+        enabled:
+          typeof a.ourApproach?.enabled === "boolean"
+            ? a.ourApproach.enabled
+            : aboutCopy.ourApproach.enabled,
+        label:
+          typeof a.ourApproach?.label === "string"
+            ? a.ourApproach.label
+            : aboutCopy.ourApproach.label,
+        heading:
+          typeof a.ourApproach?.heading === "string"
+            ? a.ourApproach.heading
+            : aboutCopy.ourApproach.heading,
+        intro:
+          typeof a.ourApproach?.intro === "string"
+            ? a.ourApproach.intro
+            : aboutCopy.ourApproach.intro,
+        cards: aboutCopy.ourApproach.cards.map((def, idx) => ({
+          title:
+            typeof a.ourApproach?.cards?.[idx]?.title === "string"
+              ? a.ourApproach.cards[idx].title
+              : def.title,
+          text:
+            typeof a.ourApproach?.cards?.[idx]?.text === "string"
+              ? a.ourApproach.cards[idx].text
+              : def.text,
+        })),
+      },
     };
   }
   return aboutCopy;

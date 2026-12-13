@@ -6,7 +6,7 @@ Review each item below and tick your choice:
 - Already editable: You can change this yourself in the admin panel right now.
 - Can be made editable: Fixed on the website now, but can be added to admin.
 
-SUMMARY: Total: 95 | Already editable: 60 | Can be made editable: 29 | Removed: 6
+SUMMARY: Total: 103 | Already editable: 68 | Can be made editable: 29 | Removed: 6
 
 ================================================================================
 A. WEBSITE HEADER (TOP BAR ON EVERY PAGE)
@@ -399,6 +399,30 @@ J. ADDITIONAL ADMIN CAPABILITIES (OPTIONAL)
 
 95. Website element: About page top section - text style (font, size, weight, colour)
     Current status: Already editable (Admin: About Us Page > About hero - text style)
+
+96. Website element: About page - "Our Approach" section visibility (show or hide the whole section)
+    Current status: Already editable (Admin: About Us Page > Our Approach (section) > Show this section)
+
+97. Website element: About page - "Our Approach" section label ("OUR APPROACH")
+    Current status: Already editable (Admin: About Us Page > Our Approach (section) > Section label)
+
+98. Website element: About page - "Our Approach" section heading ("Engineering Expertise. Dependable Solutions.")
+    Current status: Already editable (Admin: About Us Page > Our Approach (section) > Section heading)
+
+99. Website element: About page - "Our Approach" intro text
+    Current status: Already editable (Admin: About Us Page > Our Approach (section) > Intro text)
+
+100. Website element: About page - "Our Approach" Card 1 title and text ("Specialised Technical Expertise"; icon is fixed)
+     Current status: Already editable (Admin: About Us Page > Our Approach (section) > Card 1 > Title / Text)
+
+101. Website element: About page - "Our Approach" Card 2 title and text ("Customer-Focused Service"; icon is fixed)
+     Current status: Already editable (Admin: About Us Page > Our Approach (section) > Card 2 > Title / Text)
+
+102. Website element: About page - "Our Approach" Card 3 title and text ("Proactive Engineering Approach"; icon is fixed)
+     Current status: Already editable (Admin: About Us Page > Our Approach (section) > Card 3 > Title / Text)
+
+103. Website element: About page - "Our Approach" Card 4 title and text ("Dependable Parts & Logistics"; icon is fixed)
+     Current status: Already editable (Admin: About Us Page > Our Approach (section) > Card 4 > Title / Text)
 
 ================================================================================
 CLIENT COMMENTS & SIGN-OFF

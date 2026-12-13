@@ -7,6 +7,7 @@ import WhyChooseUs from "@/components/home/WhyChooseUs";
 import { PAGE_CONTAINER_CLASS } from "@/components/ui/PageContainer";
 import AboutValueCards from "@/components/about/AboutValueCards";
 import AboutPillarBadges from "@/components/about/AboutPillarBadges";
+import { Cpu, Headset, Activity, PackageCheck } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About Us | Industrial & Biomedical Engineering Solutions",
@@ -103,6 +104,68 @@ export default async function AboutPage() {
           cards={aboutData.flipCards}
         />
       </div>
+
+      {/* Our Approach */}
+      {(() => {
+        const approach = aboutData.ourApproach;
+        const approachIcons = [Cpu, Headset, Activity, PackageCheck];
+        const visibleCards = (approach?.cards ?? [])
+          .map((card, idx) => ({ ...card, idx }))
+          .filter((card) => card.title.trim() !== "" || card.text.trim() !== "");
+
+        if (!approach || approach.enabled === false || visibleCards.length === 0) {
+          return null;
+        }
+
+        return (
+          <section className="py-12 sm:py-16 bg-white">
+            <div className={PAGE_CONTAINER_CLASS}>
+              <div className="rounded-3xl bg-brand-accent-light border border-slate-200/80 p-6 sm:p-10 lg:p-12">
+                {approach.label.trim() !== "" && (
+                  <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-accent mb-3">
+                    {approach.label}
+                  </p>
+                )}
+                {approach.heading.trim() !== "" && (
+                  <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-primary mb-4">
+                    {approach.heading}
+                  </h2>
+                )}
+                {approach.intro.trim() !== "" && (
+                  <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-[70ch] mb-8 sm:mb-10">
+                    {approach.intro}
+                  </p>
+                )}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                  {visibleCards.map((card) => {
+                    const IconComponent = approachIcons[card.idx] ?? Cpu;
+                    return (
+                      <div
+                        key={card.idx}
+                        className="rounded-2xl bg-white border border-slate-200/90 shadow-sm p-6 sm:p-7 flex flex-col items-start"
+                      >
+                        <div className="w-11 h-11 rounded-xl bg-brand-primary text-brand-accent-on-dark flex items-center justify-center mb-5 shrink-0">
+                          <IconComponent className="w-5 h-5" />
+                        </div>
+                        {card.title.trim() !== "" && (
+                          <h3 className="text-lg font-extrabold text-brand-primary mb-2">
+                            {card.title}
+                          </h3>
+                        )}
+                        {card.text.trim() !== "" && (
+                          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                            {card.text}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* Why Businesses & Clinics Trust AusinX */}
       <WhyChooseUs />
