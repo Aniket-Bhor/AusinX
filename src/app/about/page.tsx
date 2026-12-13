@@ -58,16 +58,16 @@ export default async function AboutPage() {
 
   return (
     <div className="bg-white">
-      <section className="relative overflow-hidden border-b border-slate-200 bg-surface-subtle py-14 sm:py-20">
+      <section className="relative overflow-hidden border-b border-slate-200 bg-surface-subtle py-[clamp(56px,calc(38px+2.9167vw),108px)]">
         <div className="pointer-events-none absolute -right-20 -top-36 h-96 w-96 rounded-full bg-brand-accent-light blur-3xl" />
-        <div className={`${PAGE_CONTAINER_CLASS} relative grid items-center gap-10 lg:grid-cols-2 xl:gap-16`}>
+        <div className={`${PAGE_CONTAINER_CLASS} relative grid items-center gap-[clamp(32px,4vw,96px)] lg:grid-cols-2`}>
           {/* Hero Header */}
           {(heroHeading.trim() || heroIntro.trim()) && (
             <div className="w-full">
               {heroHeading.trim() && (
                 <h1
                   style={headingInlineStyle}
-                  className="text-[calc(24px*var(--about-h-scale,1))] sm:text-[calc(29px*var(--about-h-scale,1))] lg:text-[calc(38px*var(--about-h-scale,1))] font-extrabold text-brand-primary tracking-tight leading-[1.15] font-heading"
+                  className="text-[calc(clamp(24px,calc(18.05px+1.3854vw),51.3px)*var(--about-h-scale,1))] font-extrabold text-brand-primary tracking-tight leading-[1.15] font-heading"
                 >
                   {heroHeading}
                 </h1>
@@ -75,7 +75,7 @@ export default async function AboutPage() {
               {heroIntro.trim() && (
                 <p
                   style={introInlineStyle}
-                  className={`${heroHeading.trim() ? "mt-5 " : ""}max-w-[62ch] text-[calc(1.125rem*var(--about-p-scale,1))] text-slate-600 leading-relaxed`}
+                  className={`${heroHeading.trim() ? "mt-5 " : ""}max-w-[70ch] text-[calc(clamp(16px,calc(8.55px+0.65625vw),24.3px)*var(--about-p-scale,1))] text-slate-600 leading-relaxed`}
                 >
                   {heroIntro}
                 </p>
@@ -83,7 +83,7 @@ export default async function AboutPage() {
             </div>
           )}
           <div className="relative w-full">
-            <div className="relative aspect-[1.25/1] w-full overflow-hidden rounded-[2rem] border border-white shadow-[0_24px_75px_rgba(11,41,66,.14)]">
+            <div className="relative aspect-[1.25/1] max-h-[85vh] w-full overflow-hidden rounded-[2rem] border border-white shadow-[0_24px_75px_rgba(11,41,66,.14)]">
               <Image src={siteImages.aboutImage} alt="Biomedical and industrial engineering workshop" fill unoptimized className="object-cover transition-transform duration-700 hover:scale-[1.03] motion-image-enter" sizes="(max-width: 1024px) 100vw, 50vw" />
             </div>
           </div>

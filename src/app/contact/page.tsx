@@ -26,11 +26,11 @@ export default async function ContactPage() {
     getContactContent(),
   ]);
   return (
-    <div className="py-12 sm:py-20 bg-bg-tint">
+    <div className="py-[clamp(48px,calc(38px+2.9167vw),108px)] bg-bg-tint">
       <div className={PAGE_CONTAINER_CLASS}>
         {/* Header */}
         {(contactContent.topBadge.trim() || contactContent.heading.trim() || contactContent.intro.trim()) && (
-          <div className="max-w-3xl mb-12">
+          <div className="mb-12">
             {contactContent.topBadge.trim() && (
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface text-brand-primary text-xs font-bold uppercase tracking-wider mb-3 border border-slate-200">
                 <ShieldCheck className="w-4 h-4 text-brand-accent" />
@@ -38,12 +38,12 @@ export default async function ContactPage() {
               </div>
             )}
             {contactContent.heading.trim() && (
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-primary tracking-tight font-heading">
+              <h1 className="text-[clamp(30px,calc(22.8px+1.75vw),64.8px)] font-extrabold text-brand-primary tracking-tight font-heading">
                 {contactContent.heading}
               </h1>
             )}
             {contactContent.intro.trim() && (
-              <p className={`${contactContent.heading.trim() ? "mt-3 " : ""}max-w-[62ch] text-base sm:text-lg text-slate-600 leading-relaxed`}>
+              <p className={`${contactContent.heading.trim() ? "mt-3 " : ""}max-w-[70ch] text-[clamp(16px,calc(8.55px+0.65625vw),24.3px)] text-slate-600 leading-relaxed`}>
                 {contactContent.intro}
               </p>
             )}

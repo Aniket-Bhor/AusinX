@@ -45,7 +45,7 @@ export default function HeroClient({
     ? (heroMetrics.items || []).filter((item) => item.visible !== false && item.stat?.trim())
     : [];
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-hero-from via-hero-via to-hero-to text-hero-text pt-10 pb-20 sm:pt-14 sm:pb-28">
+    <section className="relative overflow-hidden bg-gradient-to-b from-hero-from via-hero-via to-hero-to text-hero-text pt-[clamp(40px,calc(26.6px+2.0417vw),75.6px)] pb-[clamp(80px,calc(53.2px+4.0833vw),151.2px)]">
       {/* Glowing Background Radial Effects */}
       <div
         className="pointer-events-none absolute -top-40 -left-40 h-[38rem] w-[38rem] rounded-full bg-brand-accent/20 blur-[130px] animate-orb"
@@ -63,7 +63,7 @@ export default function HeroClient({
       />
 
       <div className={`${PAGE_CONTAINER_CLASS} relative`}>
-        <div className="grid items-center gap-10 lg:grid-cols-2 xl:gap-16">
+        <div className="grid items-center gap-[clamp(32px,4vw,96px)] lg:grid-cols-2">
 
           {/* Left Column: Bold Copy & Direct 'Talk to our team' Action */}
           <div className="space-y-7 text-center lg:text-left">
@@ -76,7 +76,7 @@ export default function HeroClient({
                 {(homeContent.heroLine1.trim() ||
                   homeContent.heroLine2.trim() ||
                   homeContent.heroLine3.trim()) && (
-                  <h1 className="motion-pop text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] font-heading">
+                  <h1 className="motion-pop text-[clamp(36px,calc(28.5px+2.1875vw),81px)] font-extrabold tracking-tight leading-[1.08] font-heading">
                     {homeContent.heroLine1.trim() && (
                       <>
                         {homeContent.heroLine1}
@@ -96,7 +96,7 @@ export default function HeroClient({
                 )}
 
                 {homeContent.heroSubheading.trim() && (
-                  <p className="motion-pop motion-pop-delay-1 text-base sm:text-lg text-hero-text-muted max-w-[62ch] mx-auto lg:mx-0 leading-relaxed font-normal">
+                  <p className="motion-pop motion-pop-delay-1 text-[clamp(16px,calc(8.55px+0.65625vw),24.3px)] text-hero-text-muted max-w-[70ch] mx-auto lg:mx-0 leading-relaxed font-normal">
                     {homeContent.heroSubheading}
                   </p>
                 )}

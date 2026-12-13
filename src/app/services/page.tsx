@@ -43,21 +43,21 @@ export default async function ServicesPage() {
   return (
     <div className="bg-white min-h-screen">
       {/* Services Header Banner */}
-      <section className="bg-surface-subtle text-brand-primary py-16 sm:py-24 border-b border-slate-200">
+      <section className="bg-surface-subtle text-brand-primary py-[clamp(64px,calc(45.6px+3.5vw),129.6px)] border-b border-slate-200">
         <div className={PAGE_CONTAINER_CLASS}>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 xl:gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-[clamp(32px,4vw,96px)] items-center">
             <div className="space-y-4">
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-brand-primary tracking-tight leading-tight font-heading">
+              <h1 className="text-[clamp(30px,calc(22.8px+1.75vw),64.8px)] font-semibold text-brand-primary tracking-tight leading-tight font-heading">
                 Services for the full equipment lifecycle
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-[62ch]">
+              <p className="text-[clamp(16px,calc(8.55px+0.65625vw),24.3px)] text-slate-600 leading-relaxed max-w-[70ch]">
                 AusinX provides a full range of services for medical equipment, healthcare products and industrial products across the entire equipment lifecycle: planning, decommissioning, disposal, installation and commissioning, plus parts supply, service and calibration.
               </p>
             </div>
 
             <div className="w-full">
-              <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-[2.5rem] border border-slate-200/80 bg-slate-100 shadow-[0_20px_50px_rgba(15,41,57,0.12)]">
+              <div className="relative aspect-[4/3] sm:aspect-[16/11] max-h-[85vh] w-full overflow-hidden rounded-[2.5rem] border border-slate-200/80 bg-slate-100 shadow-[0_20px_50px_rgba(15,41,57,0.12)]">
                 {heroPageImage ? (
                   <Image
                     src={heroPageImage}

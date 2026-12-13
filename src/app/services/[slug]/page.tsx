@@ -92,11 +92,11 @@ export default async function ServiceDetailPage({
       : undefined;
 
   return (
-    <div className="bg-bg-tint min-h-screen py-8 sm:py-14 lg:py-16">
+    <div className="bg-bg-tint min-h-screen py-[clamp(32px,calc(30.4px+2.3333vw),86.4px)]">
       <div className={`${PAGE_CONTAINER_CLASS} space-y-8 lg:space-y-10`}>
         
         {/* Top Hero Section: Header Info + Featured Image side-by-side on Desktop */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 xl:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-[clamp(32px,4vw,96px)] items-center">
           {/* Header Box */}
           <div className="bg-surface rounded-3xl p-7 sm:p-10 border border-slate-200/90 shadow-sm flex flex-col justify-between space-y-6">
             <div className="space-y-4">
@@ -105,13 +105,13 @@ export default async function ServiceDetailPage({
                   <Icon className="w-6 h-6" />
                 </div>
                 <div>
-                  <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-primary tracking-tight font-heading">
+                  <h1 className="text-[clamp(24px,calc(17.1px+1.3125vw),48.6px)] font-extrabold text-brand-primary tracking-tight font-heading">
                     {service.title}
                   </h1>
                 </div>
               </div>
 
-              <p className="text-base sm:text-lg text-slate-700 leading-relaxed pt-1 max-w-[62ch]">
+              <p className="text-[clamp(16px,calc(8.55px+0.65625vw),24.3px)] text-slate-700 leading-relaxed pt-1 max-w-[70ch]">
                 {service.fullDescription}
               </p>
             </div>
@@ -129,7 +129,7 @@ export default async function ServiceDetailPage({
 
           {/* Featured Visual Image */}
           <div className="w-full">
-            <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-[2.5rem] border border-slate-200/80 bg-slate-100 shadow-[0_20px_50px_rgba(15,41,57,0.12)]">
+            <div className="relative aspect-[4/3] sm:aspect-[16/11] max-h-[85vh] w-full overflow-hidden rounded-[2.5rem] border border-slate-200/80 bg-slate-100 shadow-[0_20px_50px_rgba(15,41,57,0.12)]">
               {(service.pageImage?.trim() || service.image?.trim()) ? (
                 <Image
                   src={service.pageImage?.trim() || service.image}

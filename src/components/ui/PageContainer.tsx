@@ -1,7 +1,7 @@
 import React from "react";
 
 export const PAGE_CONTAINER_CLASS =
-  "mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10";
+  "mx-auto w-full max-w-[2400px] px-[clamp(20px,4vw,96px)]";
 
 export default function PageContainer({
   children,
