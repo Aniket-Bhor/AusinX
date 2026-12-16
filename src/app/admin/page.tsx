@@ -2295,6 +2295,86 @@ export default function AdminDashboardPage() {
                   </div>
 
                   <div className="space-y-4 border-t border-slate-100 pt-5">
+                    <div>
+                      <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                        Home page - 4 image cards (text)
+                      </h3>
+                      <p className="text-[11px] text-slate-500 mt-0.5">
+                        Appears on: Home page, on the 4 photos under the section heading
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {[0, 1, 2, 3].map((cardIdx) => {
+                        const card =
+                          homeContentData.capabilityCards?.[cardIdx] || {
+                            badge: "",
+                            title: "",
+                          };
+                        return (
+                          <div
+                            key={cardIdx}
+                            className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3"
+                          >
+                            <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                              Card {cardIdx + 1}
+                            </div>
+                            <div>
+                              <label className="block text-xs font-bold text-slate-700 mb-1">
+                                Badge
+                              </label>
+                              <input
+                                type="text"
+                                value={card.badge ?? ""}
+                                onChange={(e) => {
+                                  const nextCards = [
+                                    ...(homeContentData.capabilityCards ||
+                                      defaultHomeContent.capabilityCards),
+                                  ];
+                                  nextCards[cardIdx] = {
+                                    ...card,
+                                    badge: e.target.value,
+                                  };
+                                  setHomeContentData({
+                                    ...homeContentData,
+                                    capabilityCards: nextCards,
+                                  });
+                                  setHasUnsavedChanges(true);
+                                }}
+                                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-bold text-slate-700 mb-1">
+                                Title
+                              </label>
+                              <input
+                                type="text"
+                                value={card.title ?? ""}
+                                onChange={(e) => {
+                                  const nextCards = [
+                                    ...(homeContentData.capabilityCards ||
+                                      defaultHomeContent.capabilityCards),
+                                  ];
+                                  nextCards[cardIdx] = {
+                                    ...card,
+                                    title: e.target.value,
+                                  };
+                                  setHomeContentData({
+                                    ...homeContentData,
+                                    capabilityCards: nextCards,
+                                  });
+                                  setHasUnsavedChanges(true);
+                                }}
+                                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="space-y-4 border-t border-slate-100 pt-5">
                     <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
                       Lifecycle Section
                     </h3>

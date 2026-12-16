@@ -24,15 +24,6 @@ Item 13  | src/components/home/HeroClient.tsx ("Explore Services" secondary CTA)
 Item 14  | src/components/home/HeroClient.tsx ("OEM-Trained Engineers" trust badge) | Effort: Quick
 Item 15  | src/components/home/HeroClient.tsx ("Under 2-Hour Response" trust badge) | Effort: Quick
 Item 25  | src/components/home/InteractiveBento.tsx ("Multi-Modality Engineering Excellence" pill) | Effort: Quick
-Item 29  | src/components/home/InteractiveBento.tsx (Card 1 category: "Diagnostic Imaging") | Effort: Quick
-Item 30  | src/components/home/InteractiveBento.tsx (Card 1 title: "Computed Tomography (CT) Systems") | Effort: Quick
-Item 32  | src/components/home/InteractiveBento.tsx (Card 2 category: "Surgical & Fluoroscopy") | Effort: Quick
-Item 33  | src/components/home/InteractiveBento.tsx (Card 2 title: "C-Arm & Mobile X-Ray") | Effort: Quick
-Item 35  | src/components/home/InteractiveBento.tsx (Card 3 category: "Telemetry & ICU") | Effort: Quick
-Item 36  | src/components/home/InteractiveBento.tsx (Card 3 title: "Patient Monitors & Ventilators") | Effort: Quick
-Item 38  | src/components/home/InteractiveBento.tsx (Card 4 category: "Point of Care") | Effort: Quick
-Item 39  | src/components/home/InteractiveBento.tsx (Card 4 title: "Ultrasound Transducers & Consoles") | Effort: Quick
-Note     | Items 29-39 can be stored as a 4-item array in homeContent (Zod + admin Home tab).
 
 --------------------------------------------------------------------------------
 C. SERVICES OVERVIEW PAGE

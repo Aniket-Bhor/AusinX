@@ -108,6 +108,14 @@ export const homeContentSchema = z.object({
   heroSubheading: z.string().optional(),
   capabilitiesHeading: z.string().optional(),
   capabilitiesSubtext: z.string().optional(),
+  capabilityCards: z
+    .array(
+      z.object({
+        badge: z.string().optional(),
+        title: z.string().optional(),
+      })
+    )
+    .optional(),
   lifecycleHeading: z.string().optional(),
   lifecycleSubtext: z.string().optional(),
 });
@@ -119,6 +127,7 @@ export interface HomeContentConfig {
   heroSubheading: string;
   capabilitiesHeading: string;
   capabilitiesSubtext: string;
+  capabilityCards: Array<{ badge: string; title: string }>;
   lifecycleHeading: string;
   lifecycleSubtext: string;
 }
@@ -132,6 +141,24 @@ export const defaultHomeContent: HomeContentConfig = {
   capabilitiesHeading: "Built for High-Consequence Healthcare",
   capabilitiesSubtext:
     "Specialist engineering capabilities across Australia's most demanding diagnostic, medical, and industrial environments.",
+  capabilityCards: [
+    {
+      badge: "Diagnostic Imaging",
+      title: "Computed Tomography (CT) Systems",
+    },
+    {
+      badge: "Surgical & Fluoroscopy",
+      title: "C-Arm & Mobile X-Ray",
+    },
+    {
+      badge: "Telemetry & ICU",
+      title: "Patient Monitors & Ventilators",
+    },
+    {
+      badge: "Point of Care",
+      title: "Ultrasound and Sonography",
+    },
+  ],
   lifecycleHeading: "One Single Partner Through Every Phase",
   lifecycleSubtext:
     "From initial equipment planning to certified retirement, AusinX delivers end-to-end technical continuity.",
@@ -152,6 +179,15 @@ export function mergeHomeContent(raw: unknown): HomeContentConfig {
       typeof obj.capabilitiesSubtext === "string"
         ? obj.capabilitiesSubtext
         : defaultHomeContent.capabilitiesSubtext,
+    capabilityCards: defaultHomeContent.capabilityCards.map((def, idx) => {
+      const savedCard = Array.isArray(obj.capabilityCards)
+        ? (obj.capabilityCards[idx] as Record<string, unknown> | undefined)
+        : undefined;
+      return {
+        badge: typeof savedCard?.badge === "string" ? savedCard.badge : def.badge,
+        title: typeof savedCard?.title === "string" ? savedCard.title : def.title,
+      };
+    }),
     lifecycleHeading:
       typeof obj.lifecycleHeading === "string" ? obj.lifecycleHeading : defaultHomeContent.lifecycleHeading,
     lifecycleSubtext:

@@ -6,7 +6,7 @@ Review each item below and tick your choice:
 - Already editable: You can change this yourself in the admin panel right now.
 - Can be made editable: Fixed on the website now, but can be added to admin.
 
-SUMMARY: Total: 103 | Already editable: 69 | Can be made editable: 28 | Removed: 6
+SUMMARY: Total: 103 | Already editable: 73 | Can be made editable: 24 | Removed: 6
 
 ================================================================================
 A. WEBSITE HEADER (TOP BAR ON EVERY PAGE)
@@ -111,32 +111,28 @@ B. HOME PAGE
 
 26. Website element: Capability Card 1 - Category label & title
     Current content: Diagnostic Imaging | Computed Tomography (CT) Systems
-    Current status: Can be made editable
-    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+    Current status: Already editable (Admin: Home Page > Home page - 4 image cards (text) > Card 1 > Badge / Title; leaving either blank hides it)
 
 27. Website element: Capability Card 2 - Image
     Current status: Already editable (Admin: Images > Capabilities Card 2: C-Arm & Mobile X-Ray)
 
 28. Website element: Capability Card 2 - Category label & title
     Current content: Surgical & Fluoroscopy | C-Arm & Mobile X-Ray
-    Current status: Can be made editable
-    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+    Current status: Already editable (Admin: Home Page > Home page - 4 image cards (text) > Card 2 > Badge / Title; leaving either blank hides it)
 
 29. Website element: Capability Card 3 - Image
     Current status: Already editable (Admin: Images > Capabilities Card 3: Patient Monitors)
 
 30. Website element: Capability Card 3 - Category label & title
     Current content: Telemetry & ICU | Patient Monitors & Ventilators
-    Current status: Can be made editable
-    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+    Current status: Already editable (Admin: Home Page > Home page - 4 image cards (text) > Card 3 > Badge / Title; leaving either blank hides it)
 
 31. Website element: Capability Card 4 - Image
     Current status: Already editable (Admin: Images > Capabilities Card 4: Ultrasound Care)
 
 32. Website element: Capability Card 4 - Category label & title
-    Current content: Point of Care | Ultrasound Transducers & Consoles
-    Current status: Can be made editable
-    Client choice: [ ] Keep as is  [ ] Make editable  [ ] Change  [ ] Remove   Notes: ____________
+    Current content: Point of Care | Ultrasound and Sonography
+    Current status: Already editable (Admin: Home Page > Home page - 4 image cards (text) > Card 4 > Badge / Title; leaving either blank hides it)
 
 --- Lifecycle Section (5 Steps) ---
 
