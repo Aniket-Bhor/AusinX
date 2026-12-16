@@ -1,28 +1,84 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import emailjs from "@emailjs/nodejs";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { saveLocalEnquiry, type StoredEnquiry } from "@/lib/local-storage";
+import {
+  EMAILJS_SERVICE_ID,
+  EMAILJS_TEMPLATE_ID,
+  EMAILJS_PUBLIC_KEY,
+  EMAILJS_PRIVATE_KEY,
+} from "@/lib/emailConfig";
+
+const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
+const RATE_LIMIT_MAX = 5;
+const ipSubmissionLog = new Map<string, number[]>();
+
+function getClientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const first = forwarded.split(",")[0]?.trim();
+    if (first) return first;
+  }
+  return request.headers.get("x-real-ip")?.trim() || "unknown";
+}
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const recent = (ipSubmissionLog.get(ip) || []).filter(
+    (ts) => now - ts < RATE_LIMIT_WINDOW_MS
+  );
+  if (recent.length >= RATE_LIMIT_MAX) {
+    ipSubmissionLog.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  ipSubmissionLog.set(ip, recent);
+  return false;
+}
+
+function stripLineBreaks(value: string): string {
+  return value.replace(/[\r\n]+/g, " ").trim();
+}
+
+function formatAustralianEasternTime(date: Date): string {
+  return new Intl.DateTimeFormat("en-AU", {
+    timeZone: "Australia/Sydney",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZoneName: "short",
+  }).format(date);
+}
 
 const contactSchema = z.object({
   fullName: z
     .string()
+    .trim()
     .min(2, "Full name must be at least 2 characters")
     .max(100, "Full name is too long"),
   organisation: z
     .string()
+    .trim()
     .min(2, "Organisation must be at least 2 characters")
     .max(150, "Organisation name is too long"),
   email: z
     .string()
+    .trim()
     .email("Please provide a valid email address")
     .max(150, "Email is too long"),
   phone: z
     .string()
+    .trim()
     .min(6, "Please provide a valid contact phone number")
-    .max(30, "Phone number is too long"),
-  serviceInterest: z.string().min(1, "Please select a service"),
+    .max(40, "Phone number is too long"),
+  serviceInterest: z.string().trim().min(1, "Please select a service"),
   message: z
     .string()
+    .trim()
     .min(5, "Message must be at least 5 characters")
     .max(3000, "Message cannot exceed 3,000 characters"),
   consent: z.boolean().refine((val) => val === true, {
@@ -35,7 +91,32 @@ export async function POST(request: Request) {
   try {
     const json = await request.json();
 
-    // 1. Validate with Zod
+    // 1. Honeypot check (anti-spam)
+    if (
+      json &&
+      typeof json.websiteHoneypot === "string" &&
+      json.websiteHoneypot.trim().length > 0
+    ) {
+      return NextResponse.json({
+        success: true,
+        message: "Enquiry received successfully.",
+      });
+    }
+
+    // 2. Per-IP rate limiting (max 5 submissions per hour)
+    const clientIp = getClientIp(request);
+    if (isRateLimited(clientIp)) {
+      return NextResponse.json(
+        {
+          success: false,
+          error:
+            "You have reached the maximum number of enquiries for this hour. Please try again shortly.",
+        },
+        { status: 429 }
+      );
+    }
+
+    // 3. Validate with Zod
     const validationResult = contactSchema.safeParse(json);
     if (!validationResult.success) {
       const firstIssue = validationResult.error.issues?.[0];
@@ -47,14 +128,6 @@ export async function POST(request: Request) {
     }
 
     const data = validationResult.data;
-
-    // 2. Honeypot check (anti-spam)
-    if (data.websiteHoneypot && data.websiteHoneypot.trim().length > 0) {
-      return NextResponse.json({
-        success: true,
-        message: "Enquiry received successfully.",
-      });
-    }
 
     const enquiryRecord: Omit<StoredEnquiry, "id"> = {
       fullName: data.fullName.trim(),
@@ -89,31 +162,54 @@ export async function POST(request: Request) {
       saveLocalEnquiry(enquiryRecord);
     }
 
-    // 4. Optional Resend Email Dispatch (silent skip if no key)
-    const resendApiKey = process.env.RESEND_API_KEY;
-    const recipientEmail =
-      process.env.CONTACT_NOTIFICATION_EMAIL ||
-      process.env.CONTACT_TO_EMAIL ||
-      "support@ausinx.com.au";
+    // 4. Send EmailJS notification (after enquiry is saved)
+    const emailJsValues = [
+      EMAILJS_SERVICE_ID,
+      EMAILJS_TEMPLATE_ID,
+      EMAILJS_PUBLIC_KEY,
+      EMAILJS_PRIVATE_KEY,
+    ];
+    const isEmailJsConfigured = emailJsValues.every(
+      (val) => typeof val === "string" && val.trim().length > 0 && !val.includes("PASTE_")
+    );
 
-    if (resendApiKey) {
+    if (!isEmailJsConfigured) {
+      console.warn("EmailJS not configured");
+    } else {
       try {
-        await fetch("https://api.resend.com/emails", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${resendApiKey}`,
-          },
-          body: JSON.stringify({
-            from: "AusinX Website <notifications@ausinx.com.au>",
-            to: recipientEmail,
-            reply_to: data.email,
-            subject: `[AusinX Enquiry] New request from ${data.fullName} (${data.organisation})`,
-            text: `New Service Enquiry received from AusinX Website:\n\nName: ${data.fullName}\nOrganisation: ${data.organisation}\nEmail: ${data.email}\nPhone: ${data.phone}\nService of Interest: ${data.serviceInterest}\n\nMessage:\n${data.message}\n\nSubmitted at: ${enquiryRecord.createdAt}`,
-          }),
-        });
+        const templateParams = {
+          name: stripLineBreaks(enquiryRecord.fullName) || "-",
+          organisation: stripLineBreaks(enquiryRecord.organisation) || "-",
+          email: stripLineBreaks(enquiryRecord.email) || "-",
+          phone: stripLineBreaks(enquiryRecord.phone) || "-",
+          service: stripLineBreaks(enquiryRecord.serviceInterest) || "-",
+          message: enquiryRecord.message.trim() || "-",
+          submitted_at: formatAustralianEasternTime(new Date()),
+        };
+
+        await emailjs.send(
+          EMAILJS_SERVICE_ID,
+          EMAILJS_TEMPLATE_ID,
+          templateParams,
+          {
+            publicKey: EMAILJS_PUBLIC_KEY,
+            privateKey: EMAILJS_PRIVATE_KEY,
+          }
+        );
       } catch (emailError) {
-        console.warn("[Contact API] Optional email dispatch skipped or failed:", emailError);
+        const status =
+          typeof emailError === "object" &&
+          emailError !== null &&
+          "status" in emailError
+            ? (emailError as { status?: unknown }).status
+            : "unknown";
+        const reason =
+          typeof emailError === "object" &&
+          emailError !== null &&
+          "text" in emailError
+            ? String((emailError as { text?: unknown }).text).slice(0, 120)
+            : "Email dispatch failed";
+        console.warn("[Contact API] EmailJS send failed:", { status, reason });
       }
     }
 
