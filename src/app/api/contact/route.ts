@@ -177,7 +177,7 @@ export async function POST(request: Request) {
       console.warn("EmailJS not configured");
     } else {
       try {
-        const templateParams = {
+        const templateParams: Record<string, string> = {
           name: stripLineBreaks(enquiryRecord.fullName) || "-",
           organisation: stripLineBreaks(enquiryRecord.organisation) || "-",
           email: stripLineBreaks(enquiryRecord.email) || "-",
@@ -187,7 +187,12 @@ export async function POST(request: Request) {
           submitted_at: formatAustralianEasternTime(new Date()),
         };
 
-        await emailjs.send(
+        const paramLengths = Object.fromEntries(
+          Object.entries(templateParams).map(([k, v]) => [k, v.length])
+        );
+        console.info("[Contact API] EmailJS templateParams lengths:", paramLengths);
+
+        const emailResponse = await emailjs.send(
           EMAILJS_SERVICE_ID,
           EMAILJS_TEMPLATE_ID,
           templateParams,
@@ -196,6 +201,11 @@ export async function POST(request: Request) {
             privateKey: EMAILJS_PRIVATE_KEY,
           }
         );
+
+        console.info("[Contact API] EmailJS response:", {
+          status: emailResponse?.status,
+          text: emailResponse?.text,
+        });
       } catch (emailError) {
         const status =
           typeof emailError === "object" &&
