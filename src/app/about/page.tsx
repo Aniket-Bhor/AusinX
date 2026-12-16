@@ -92,7 +92,7 @@ export default async function AboutPage() {
       </section>
       <div className={`${PAGE_CONTAINER_CLASS} py-12 sm:py-16`}>
         {/* Animated Theme-Matched Pillar Badges */}
-        <AboutPillarBadges />
+        <AboutPillarBadges cards={aboutData.highlightCards} />
 
         {/* Dedicated Company Mission & Values with Interactive Flip Animation */}
         <AboutValueCards

@@ -50,13 +50,6 @@ Item 74  | src/app/services/[slug]/page.tsx ("Operational Commitments" heading) 
 Item 76  | src/app/services/[slug]/page.tsx ("Previous:" / "Next:" prefixes) | Effort: Quick
 
 --------------------------------------------------------------------------------
-E. ABOUT US PAGE
---------------------------------------------------------------------------------
-Item 82  | src/components/about/AboutPillarBadges.tsx (Badge 1: "National coverage") | Effort: Medium
-Item 83  | src/components/about/AboutPillarBadges.tsx (Badge 2: "Equipment lifecycle") | Effort: Medium
-Item 84  | src/components/about/AboutPillarBadges.tsx (Badge 3: "Safety and compliance") | Effort: Medium
-
---------------------------------------------------------------------------------
 G. FOOTER
 --------------------------------------------------------------------------------
 Item 123 | src/components/layout/Footer.tsx (Short company summary paragraph) | Effort: Quick

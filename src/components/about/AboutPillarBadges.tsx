@@ -321,34 +321,57 @@ export function SafetyComplianceLogo() {
  * AboutPillarBadges Component:
  * Renders the 3 interactive cards using the animated vector logos instead of raster images.
  */
-export default function AboutPillarBadges() {
-  const pillars = [
-    {
-      id: "national-coverage",
-      label: "National coverage",
-      subtitle: "Coast-to-coast clinical logistics & rapid engineer response",
-      LogoComponent: NationalCoverageLogo,
-    },
-    {
-      id: "equipment-lifecycle",
-      label: "Equipment lifecycle",
-      subtitle: "Turnkey support from site planning to certified disposal",
-      LogoComponent: EquipmentLifecycleLogo,
-    },
-    {
-      id: "safety-compliance",
-      label: "Safety and compliance",
-      subtitle: "AS/NZS 3551 standard verification & full audit documentation",
-      LogoComponent: SafetyComplianceLogo,
-    },
-  ];
+export interface HighlightCardItem {
+  title: string;
+  text: string;
+}
+
+const DEFAULT_PILLARS = [
+  {
+    id: "national-coverage",
+    title: "National coverage",
+    text: "Coast-to-coast clinical logistics & rapid engineer response",
+    LogoComponent: NationalCoverageLogo,
+  },
+  {
+    id: "equipment-lifecycle",
+    title: "Equipment lifecycle",
+    text: "Turnkey support from site planning to certified disposal",
+    LogoComponent: EquipmentLifecycleLogo,
+  },
+  {
+    id: "safety-compliance",
+    title: "Safety and compliance",
+    text: "AS/NZS 3551 standard verification & full audit documentation",
+    LogoComponent: SafetyComplianceLogo,
+  },
+];
+
+export default function AboutPillarBadges({
+  cards,
+}: {
+  cards?: HighlightCardItem[];
+}) {
+  const pillars = DEFAULT_PILLARS.map((def, idx) => {
+    const custom = cards?.[idx];
+    return {
+      id: def.id,
+      title: typeof custom?.title === "string" ? custom.title : def.title,
+      text: typeof custom?.text === "string" ? custom.text : def.text,
+      LogoComponent: def.LogoComponent,
+    };
+  }).filter((item) => item.title.trim() !== "" || item.text.trim() !== "");
+
+  if (pillars.length === 0) {
+    return null;
+  }
 
   return (
-    <div className="mb-14 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-      {pillars.map(({ id, label, subtitle, LogoComponent }) => (
+    <div className="mb-14 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 items-stretch">
+      {pillars.map(({ id, title, text, LogoComponent }) => (
         <div
           key={id}
-          className="group relative flex min-h-24 items-center gap-4.5 rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:border-brand-accent/40 cursor-default overflow-hidden"
+          className="group relative flex h-full min-h-24 items-center gap-4.5 rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:border-brand-accent/40 cursor-default overflow-hidden"
         >
           {/* Subtle dynamic background tint on card hover */}
           <div className="absolute inset-0 bg-gradient-to-r from-brand-accent-light/0 via-brand-accent-light/10 to-brand-accent-light/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
@@ -357,13 +380,17 @@ export default function AboutPillarBadges() {
           <LogoComponent />
 
           {/* Pillar Typography */}
-          <div className="relative z-10 flex flex-col justify-center">
-            <span className="text-base font-bold leading-snug text-brand-primary group-hover:text-brand-accent-hover transition-colors duration-300">
-              {label}
-            </span>
-            <span className="mt-0.5 text-xs text-slate-500 leading-normal line-clamp-1 group-hover:text-slate-600 transition-colors">
-              {subtitle}
-            </span>
+          <div className="relative z-10 flex min-w-0 flex-col justify-center">
+            {title.trim() !== "" && (
+              <span className="text-base font-bold leading-snug text-brand-primary group-hover:text-brand-accent-hover transition-colors duration-300">
+                {title}
+              </span>
+            )}
+            {text.trim() !== "" && (
+              <span className="mt-0.5 text-xs text-slate-500 leading-normal break-words group-hover:text-slate-600 transition-colors">
+                {text}
+              </span>
+            )}
           </div>
         </div>
       ))}

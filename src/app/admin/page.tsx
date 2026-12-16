@@ -254,6 +254,20 @@ export default function AdminDashboardPage() {
             text: "We are committed to reliable parts supply, dependable logistics and exceptional service for the healthcare sector. We understand that downtime in a clinical and industrial environment has real consequences, so we work to keep your equipment available, accurate and performing as it should.",
           },
         ];
+        const defaultHighlightCards = [
+          {
+            title: "National coverage",
+            text: "Coast-to-coast clinical logistics & rapid engineer response",
+          },
+          {
+            title: "Equipment lifecycle",
+            text: "Turnkey support from site planning to certified disposal",
+          },
+          {
+            title: "Safety and compliance",
+            text: "AS/NZS 3551 standard verification & full audit documentation",
+          },
+        ];
         const defaultOurApproach = {
           enabled: true,
           label: "OUR APPROACH",
@@ -307,6 +321,16 @@ export default function AdminDashboardPage() {
               ? aData.data.trustIntro
               : "Downtime in biomedical and industrial environments has direct consequences for operations and patient care. We eliminate risk with proactive engineering.",
           heroStyle: sanitizeAboutHeroStyle(aData.data.heroStyle),
+          highlightCards: defaultHighlightCards.map((def, idx) => ({
+            title:
+              typeof aData.data.highlightCards?.[idx]?.title === "string"
+                ? aData.data.highlightCards[idx].title
+                : def.title,
+            text:
+              typeof aData.data.highlightCards?.[idx]?.text === "string"
+                ? aData.data.highlightCards[idx].text
+                : def.text,
+          })),
           flipCards: defaultFlipCards.map((def, idx) => ({
             title:
               typeof aData.data.flipCards?.[idx]?.title === "string"
@@ -2934,6 +2958,64 @@ export default function AdminDashboardPage() {
                       </div>
                     );
                   })()}
+
+                  <div className="space-y-4 border-b border-slate-100 pb-6">
+                    <div>
+                      <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                        About page - 3 highlight cards
+                      </h3>
+                      <p className="text-[11px] text-slate-500 mt-0.5">
+                        Appears on: About Us page, the 3 small cards under the top section
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      {[0, 1, 2].map((cardIdx) => {
+                        const card = aboutData.highlightCards?.[cardIdx] || { title: "", text: "" };
+                        return (
+                          <div
+                            key={cardIdx}
+                            className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3"
+                          >
+                            <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                              Card {cardIdx + 1}
+                            </div>
+                            <div>
+                              <label className="block text-xs font-bold text-slate-700 mb-1">
+                                Title
+                              </label>
+                              <input
+                                type="text"
+                                value={card.title ?? ""}
+                                onChange={(e) => {
+                                  const nextCards = [...(aboutData.highlightCards || [])];
+                                  nextCards[cardIdx] = { ...card, title: e.target.value };
+                                  setAboutData({ ...aboutData, highlightCards: nextCards });
+                                  setHasUnsavedChanges(true);
+                                }}
+                                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-bold text-slate-700 mb-1">
+                                Text
+                              </label>
+                              <textarea
+                                rows={3}
+                                value={card.text ?? ""}
+                                onChange={(e) => {
+                                  const nextCards = [...(aboutData.highlightCards || [])];
+                                  nextCards[cardIdx] = { ...card, text: e.target.value };
+                                  setAboutData({ ...aboutData, highlightCards: nextCards });
+                                  setHasUnsavedChanges(true);
+                                }}
+                                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
 
                   <div className="space-y-4 border-b border-slate-100 pb-6">
                     <div>

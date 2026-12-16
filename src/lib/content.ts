@@ -116,6 +116,20 @@ export const aboutCopy = {
   trustIntro:
     "Downtime in biomedical and industrial environments has direct consequences for operations and patient care. We eliminate risk with proactive engineering.",
   heroStyle: defaultAboutHeroStyle,
+  highlightCards: [
+    {
+      title: "National coverage",
+      text: "Coast-to-coast clinical logistics & rapid engineer response",
+    },
+    {
+      title: "Equipment lifecycle",
+      text: "Turnkey support from site planning to certified disposal",
+    },
+    {
+      title: "Safety and compliance",
+      text: "AS/NZS 3551 standard verification & full audit documentation",
+    },
+  ],
   flipCards: [
     {
       title: "National coverage",
@@ -393,6 +407,16 @@ export async function getAboutCopy(): Promise<typeof aboutCopy> {
       trustHeading: typeof a.trustHeading === "string" ? a.trustHeading : aboutCopy.trustHeading,
       trustIntro: typeof a.trustIntro === "string" ? a.trustIntro : aboutCopy.trustIntro,
       heroStyle: sanitizeAboutHeroStyle(a.heroStyle),
+      highlightCards: aboutCopy.highlightCards.map((def, idx) => ({
+        title:
+          typeof a.highlightCards?.[idx]?.title === "string"
+            ? a.highlightCards[idx].title
+            : def.title,
+        text:
+          typeof a.highlightCards?.[idx]?.text === "string"
+            ? a.highlightCards[idx].text
+            : def.text,
+      })),
       flipCards: aboutCopy.flipCards.map((def, idx) => ({
         title: typeof a.flipCards?.[idx]?.title === "string" ? a.flipCards[idx].title : def.title,
         text: typeof a.flipCards?.[idx]?.text === "string" ? a.flipCards[idx].text : def.text,

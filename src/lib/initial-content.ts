@@ -29,6 +29,20 @@ export const initialAboutCopy = {
   trustIntro:
     "Downtime in biomedical and industrial environments has direct consequences for operations and patient care. We eliminate risk with proactive engineering.",
   heroStyle: defaultAboutHeroStyle,
+  highlightCards: [
+    {
+      title: "National coverage",
+      text: "Coast-to-coast clinical logistics & rapid engineer response",
+    },
+    {
+      title: "Equipment lifecycle",
+      text: "Turnkey support from site planning to certified disposal",
+    },
+    {
+      title: "Safety and compliance",
+      text: "AS/NZS 3551 standard verification & full audit documentation",
+    },
+  ],
   flipCards: [
     {
       title: "National coverage",
