@@ -251,7 +251,7 @@ E. ABOUT US PAGE
     Current status: Already editable (Admin: About Us Page > Why Businesses & Clinics Trust AusinX (section); blank hides element)
 
 63. Website element: Trust section slider - 4 photos (Slides 1 to 4)
-    Current status: Already editable (Admin: About Us Page > Why Businesses & Clinics Trust AusinX (section) - Slide 1 to Slide 4)
+    Current status: Already editable (Admin: About Us Page > Why Businesses & Clinics Trust AusinX (section) - Slide 1 to Slide 4). You can add or remove any of the 4 images; the slider automatically adjusts (1 image shows without sliding)
 
 64. Website element: Trust section slider - Captions & tags on the 4 slides
     Current status: Removed from the website (no longer shown - slider shows images only)

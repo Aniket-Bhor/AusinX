@@ -17,76 +17,108 @@ export default function HeroWindowSlider({
 }: {
   siteImages?: Partial<SiteImages>;
 }) {
+  const resolveSlideSrc = (val: string | undefined, fallback: string) =>
+    typeof val === "string" ? val.trim() : fallback;
+
+  const firstSlideSrc =
+    typeof siteImages?.heroSlide1 === "string"
+      ? siteImages.heroSlide1.trim()
+      : typeof siteImages?.heroImage === "string"
+        ? siteImages.heroImage.trim()
+        : "/review_image/01_mri_diagnostic_suite.webp";
+
   const slides: SlideItem[] = [
     {
       number: "01",
-      src:
-        siteImages?.heroSlide1 ||
-        siteImages?.heroImage ||
-        "/review_image/01_mri_diagnostic_suite.webp",
+      src: firstSlideSrc,
       alt: "AusinX High-Field MRI Diagnostic Imaging Suite",
       category: "Diagnostic Imaging (MRI Suites)",
       title: "High-Field MRI Diagnostic Imaging Suite",
     },
     {
       number: "02",
-      src:
-        siteImages?.heroSlide2 ||
-        "/review_image/02_oscilloscope_calibration_station_new.webp",
+      src: resolveSlideSrc(
+        siteImages?.heroSlide2,
+        "/review_image/02_oscilloscope_calibration_station_new.webp"
+      ),
       alt: "Biomedical Calibration & Oscilloscope Testing",
       category: "AS/NZS 3551 Compliance & Safety",
       title: "Biomedical Calibration & Oscilloscope Testing",
     },
     {
       number: "03",
-      src:
-        siteImages?.heroSlide3 ||
-        "/review_image/04_pcb_board_soldering_diagnostics.webp",
+      src: resolveSlideSrc(
+        siteImages?.heroSlide3,
+        "/review_image/04_pcb_board_soldering_diagnostics.webp"
+      ),
       alt: "Component-Level PCB Micro-Soldering & Diagnostics",
       category: "Industrial & Medical Electronics Repair",
       title: "Component-Level PCB Diagnostics & Micro-Soldering",
     },
     {
       number: "04",
-      src:
-        siteImages?.heroSlide4 ||
-        "/review_image/06_cleanroom_precision_spares_new.webp",
+      src: resolveSlideSrc(
+        siteImages?.heroSlide4,
+        "/review_image/06_cleanroom_precision_spares_new.webp"
+      ),
       alt: "AusinX Medical Spares & Lifecycle Logistics",
       category: "OEM Parts Logistics & Storage",
       title: "AusinX Medical Spares & Lifecycle Logistics",
     },
-  ];
+  ].filter((slide) => slide.src.length > 0);
 
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [prevIndex, setPrevIndex] = useState<number>(slides.length - 1);
+  const [prevIndex, setPrevIndex] = useState<number>(Math.max(slides.length - 1, 0));
   const [isPaused, setIsPaused] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Interval: Silky smooth progression every 1.9 seconds
   useEffect(() => {
-    if (isPaused) return;
+    setCurrentIndex(0);
+    setPrevIndex(Math.max(slides.length - 1, 0));
+  }, [slides.length]);
+
+  // Interval: Silky smooth progression every 1.9 seconds (only when 2+ slides)
+  useEffect(() => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+    if (isPaused || slides.length <= 1) return;
 
     timerRef.current = setInterval(() => {
-      setPrevIndex(currentIndex);
-      setCurrentIndex((prev) => (prev + 1) % slides.length);
+      setCurrentIndex((prev) => {
+        const current = prev < slides.length ? prev : 0;
+        setPrevIndex(current);
+        return (current + 1) % slides.length;
+      });
     }, 1900);
 
     return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
     };
-  }, [currentIndex, isPaused, slides.length]);
+  }, [isPaused, slides.length]);
+
+  if (slides.length === 0) {
+    return null;
+  }
+
+  const safeCurrentIndex = currentIndex < slides.length ? currentIndex : 0;
+  const safePrevIndex = prevIndex < slides.length ? prevIndex : Math.max(slides.length - 1, 0);
 
   return (
     <div
       className="relative aspect-[4/3] sm:aspect-[16/11] overflow-hidden rounded-[2.5rem] border border-white/20 bg-slate-950 shadow-[0_25px_60px_rgba(0,0,0,0.55)] group select-none"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      title="Hover to pause slide animation"
+      onMouseEnter={slides.length > 1 ? () => setIsPaused(true) : undefined}
+      onMouseLeave={slides.length > 1 ? () => setIsPaused(false) : undefined}
+      title={slides.length > 1 ? "Hover to pause slide animation" : undefined}
     >
       {/* Persistently Mounted Slides: Continuous Hardware-Accelerated Smooth Glide */}
       {slides.map((slide, idx) => {
-        const isActive = idx === currentIndex;
-        const isPrev = idx === prevIndex;
+        const isActive = idx === safeCurrentIndex;
+        const isPrev = slides.length > 1 && idx === safePrevIndex;
 
         // Smooth cinematic glide from left with soft opacity blend
         let transformStyle = "-translate-x-12 scale-[0.98] opacity-0 pointer-events-none z-0";

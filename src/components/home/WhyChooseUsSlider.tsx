@@ -18,12 +18,16 @@ export default function WhyChooseUsSlider({
 }: {
   siteImages?: Partial<SiteImages>;
 }) {
+  const resolveSlideSrc = (val: string | undefined, fallback: string) =>
+    typeof val === "string" ? val.trim() : fallback;
+
   const slides: WhyChooseSlideItem[] = [
     {
       id: "01",
-      src:
-        siteImages?.whyChooseUsImage ||
-        "/images/client/precision-calibration.jpeg",
+      src: resolveSlideSrc(
+        siteImages?.whyChooseUsImage,
+        "/images/client/precision-calibration.jpeg"
+      ),
       alt: "Senior AusinX biomedical service engineer conducting clinical equipment inspection",
       badge: "01 / Precision Calibration",
       title: "Direct Senior Engineer Accountability",
@@ -31,9 +35,10 @@ export default function WhyChooseUsSlider({
     },
     {
       id: "02",
-      src:
-        siteImages?.whyChooseUsSlide2 ||
-        "/images/client/why-choose-1.webp",
+      src: resolveSlideSrc(
+        siteImages?.whyChooseUsSlide2,
+        "/images/client/why-choose-1.webp"
+      ),
       alt: "Biomedical engineer calibrating clinical diagnostic equipment with precision oscilloscope",
       badge: "02 / Electrical Safety QA",
       title: "AS/NZS 3551 Compliance & Safety",
@@ -41,9 +46,10 @@ export default function WhyChooseUsSlider({
     },
     {
       id: "03",
-      src:
-        siteImages?.whyChooseUsSlide3 ||
-        "/images/client/why-choose-2.webp",
+      src: resolveSlideSrc(
+        siteImages?.whyChooseUsSlide3,
+        "/images/client/why-choose-2.webp"
+      ),
       alt: "Biomedical engineer inspecting medical electronic hardware and circuit assemblies",
       badge: "03 / Micro-Diagnostics",
       title: "Component-Level PCB Repair",
@@ -51,48 +57,72 @@ export default function WhyChooseUsSlider({
     },
     {
       id: "04",
-      src:
-        siteImages?.whyChooseUsSlide4 ||
-        "/images/client/why-choose-3.webp",
+      src: resolveSlideSrc(
+        siteImages?.whyChooseUsSlide4,
+        "/images/client/why-choose-3.webp"
+      ),
       alt: "Specialist engineer testing medical telemetry sensors on calibration test bench",
       badge: "04 / Proactive Telemetry",
       title: "Zero Compromise Uptime",
       desc: "Real-time telemetry and waveform testing to eliminate clinical machinery failures.",
     },
-  ];
+  ].filter((slide) => slide.src.length > 0);
 
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [prevIndex, setPrevIndex] = useState(slides.length - 1);
+  const [prevIndex, setPrevIndex] = useState(Math.max(slides.length - 1, 0));
   const [isHovered, setIsHovered] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Requirement: continuous slider that transitions one to another IF we hover on it; otherwise stays as it is
   useEffect(() => {
-    if (!isHovered) {
-      if (timerRef.current) clearInterval(timerRef.current);
+    setCurrentIndex(0);
+    setPrevIndex(Math.max(slides.length - 1, 0));
+  }, [slides.length]);
+
+  // Continuous slider on hover only when there are 2+ slides
+  useEffect(() => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+    if (!isHovered || slides.length <= 1) {
       return;
     }
 
     timerRef.current = setInterval(() => {
-      setPrevIndex(currentIndex);
-      setCurrentIndex((prev) => (prev + 1) % slides.length);
+      setCurrentIndex((prev) => {
+        const current = prev < slides.length ? prev : 0;
+        setPrevIndex(current);
+        return (current + 1) % slides.length;
+      });
     }, 1800);
 
     return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
     };
-  }, [currentIndex, isHovered, slides.length]);
+  }, [isHovered, slides.length]);
+
+  if (slides.length === 0) {
+    return null;
+  }
+
+  const safeCurrentIndex = currentIndex < slides.length ? currentIndex : 0;
+  const safePrevIndex = prevIndex < slides.length ? prevIndex : Math.max(slides.length - 1, 0);
 
   return (
     <div
-      className="relative h-72 sm:h-80 lg:h-[350px] w-full rounded-3xl overflow-hidden border border-slate-200/90 bg-slate-100 shadow-xl group cursor-pointer select-none transition-all duration-500 hover:shadow-2xl hover:border-brand-accent/50"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      className={`relative h-72 sm:h-80 lg:h-[350px] w-full rounded-3xl overflow-hidden border border-slate-200/90 bg-slate-100 shadow-xl group select-none transition-all duration-500 hover:shadow-2xl hover:border-brand-accent/50 ${
+        slides.length > 1 ? "cursor-pointer" : "cursor-default"
+      }`}
+      onMouseEnter={slides.length > 1 ? () => setIsHovered(true) : undefined}
+      onMouseLeave={slides.length > 1 ? () => setIsHovered(false) : undefined}
     >
       {/* Sliding Images Stack */}
       {slides.map((slide, idx) => {
-        const isActive = idx === currentIndex;
-        const isPrev = idx === prevIndex;
+        const isActive = idx === safeCurrentIndex;
+        const isPrev = slides.length > 1 && idx === safePrevIndex;
 
         let transformStyle = "-translate-x-10 scale-[0.98] opacity-0 pointer-events-none z-0";
         if (isActive) {
@@ -119,19 +149,21 @@ export default function WhyChooseUsSlider({
         );
       })}
 
-      {/* Slide Progress Dots */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 pointer-events-none flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 backdrop-blur-sm">
-        {slides.map((_, i) => (
-          <div
-            key={i}
-            className={`h-1.5 rounded-full transition-all duration-500 ${
-              i === currentIndex
-                ? "w-8 bg-brand-accent"
-                : "w-2 bg-white/50"
-            }`}
-          />
-        ))}
-      </div>
+      {/* Slide Progress Dots (only when 2+ slides) */}
+      {slides.length > 1 && (
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 pointer-events-none flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 backdrop-blur-sm">
+          {slides.map((_, i) => (
+            <div
+              key={i}
+              className={`h-1.5 rounded-full transition-all duration-500 ${
+                i === safeCurrentIndex
+                  ? "w-8 bg-brand-accent"
+                  : "w-2 bg-white/50"
+              }`}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

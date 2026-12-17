@@ -2563,21 +2563,39 @@ export default function AdminDashboardPage() {
                               className="w-full px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-[10px] font-mono text-slate-700"
                             />
 
-                            <label className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-primary text-white text-[11px] font-bold hover:bg-brand-primary-hover transition-colors cursor-pointer">
-                              {isUploading ? (
-                                <Loader2 className="w-3 h-3 animate-spin" />
-                              ) : (
-                                <UploadCloud className="w-3 h-3 text-brand-accent-on-dark" />
+                            <div className="flex items-center gap-2">
+                              <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-primary text-white text-[11px] font-bold hover:bg-brand-primary-hover transition-colors cursor-pointer">
+                                {isUploading ? (
+                                  <Loader2 className="w-3 h-3 animate-spin" />
+                                ) : (
+                                  <UploadCloud className="w-3 h-3 text-brand-accent-on-dark" />
+                                )}
+                                <span>{isUploading ? "Uploading..." : "Replace"}</span>
+                                <input
+                                  type="file"
+                                  accept="image/jpeg,image/png,image/webp"
+                                  className="hidden"
+                                  disabled={isUploading}
+                                  onChange={(e) => handleSiteImageUpload(slide.key, e)}
+                                />
+                              </label>
+                              {currentUrl && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setSiteImagesData((prev) => {
+                                      const next = { ...prev, [slide.key]: "" };
+                                      if (slide.key === "heroImage") next.heroSlide1 = "";
+                                      return next;
+                                    });
+                                    setHasUnsavedChanges(true);
+                                  }}
+                                  className="px-2.5 py-1.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-[11px] font-bold hover:bg-rose-100 transition-colors"
+                                >
+                                  Remove
+                                </button>
                               )}
-                              <span>{isUploading ? "Uploading..." : "Replace"}</span>
-                              <input
-                                type="file"
-                                accept="image/jpeg,image/png,image/webp"
-                                className="hidden"
-                                disabled={isUploading}
-                                onChange={(e) => handleSiteImageUpload(slide.key, e)}
-                              />
-                            </label>
+                            </div>
                           </div>
                         </div>
                       );
@@ -3497,21 +3515,38 @@ export default function AdminDashboardPage() {
                                 )}
                               </div>
                             </div>
-                            <label className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-primary text-white text-[11px] font-bold hover:bg-brand-primary-hover transition-colors cursor-pointer">
-                              {isUploading ? (
-                                <Loader2 className="w-3 h-3 animate-spin" />
-                              ) : (
-                                <UploadCloud className="w-3 h-3 text-brand-accent-on-dark" />
+                            <div className="flex items-center gap-2">
+                              <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-primary text-white text-[11px] font-bold hover:bg-brand-primary-hover transition-colors cursor-pointer">
+                                {isUploading ? (
+                                  <Loader2 className="w-3 h-3 animate-spin" />
+                                ) : (
+                                  <UploadCloud className="w-3 h-3 text-brand-accent-on-dark" />
+                                )}
+                                <span>{isUploading ? "Uploading..." : "Replace"}</span>
+                                <input
+                                  type="file"
+                                  accept="image/jpeg,image/png,image/webp"
+                                  className="hidden"
+                                  disabled={isUploading}
+                                  onChange={(e) => handleSiteImageUpload(slide.key, e)}
+                                />
+                              </label>
+                              {currentUrl && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setSiteImagesData((prev) => ({
+                                      ...prev,
+                                      [slide.key]: "",
+                                    }));
+                                    setHasUnsavedChanges(true);
+                                  }}
+                                  className="px-2.5 py-1.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-[11px] font-bold hover:bg-rose-100 transition-colors"
+                                >
+                                  Remove
+                                </button>
                               )}
-                              <span>{isUploading ? "Uploading..." : "Replace"}</span>
-                              <input
-                                type="file"
-                                accept="image/jpeg,image/png,image/webp"
-                                className="hidden"
-                                disabled={isUploading}
-                                onChange={(e) => handleSiteImageUpload(slide.key, e)}
-                              />
-                            </label>
+                            </div>
                           </div>
                         );
                       })}
