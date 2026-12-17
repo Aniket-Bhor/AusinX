@@ -2372,6 +2372,27 @@ export default function AdminDashboardPage() {
                         );
                       })}
                     </div>
+                    <div className="pt-1">
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        Link for all 4 cards
+                      </label>
+                      <input
+                        type="text"
+                        value={homeContentData.capabilityCardsLink ?? ""}
+                        onChange={(e) => {
+                          setHomeContentData({
+                            ...homeContentData,
+                            capabilityCardsLink: e.target.value,
+                          });
+                          setHasUnsavedChanges(true);
+                        }}
+                        placeholder="/services/service-maintenance"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent outline-none"
+                      />
+                      <p className="text-[11px] text-slate-500 mt-1">
+                        Use a page address like /services/service-maintenance
+                      </p>
+                    </div>
                   </div>
 
                   <div className="space-y-4 border-t border-slate-100 pt-5">

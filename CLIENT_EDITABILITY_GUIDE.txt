@@ -6,7 +6,7 @@ Review each item below and tick your choice:
 - Already editable: You can change this yourself in the admin panel right now.
 - Can be made editable: Fixed on the website now, but can be added to admin.
 
-SUMMARY: Total: 103 | Already editable: 73 | Can be made editable: 24 | Removed: 6
+SUMMARY: Total: 104 | Already editable: 74 | Can be made editable: 24 | Removed: 6
 
 ================================================================================
 A. WEBSITE HEADER (TOP BAR ON EVERY PAGE)
@@ -418,6 +418,10 @@ J. ADDITIONAL ADMIN CAPABILITIES (OPTIONAL)
 
 103. Website element: About page - "Our Approach" Card 4 title and text ("Dependable Parts & Logistics"; icon is fixed)
      Current status: Already editable (Admin: About Us Page > Our Approach (section) > Card 4 > Title / Text)
+
+104. Website element: Link for the 4 Home page image cards (all 4 cards go to the same page)
+     Current content: /services/service-maintenance
+     Current status: Already editable (Admin: Home Page > Home page - 4 image cards (text) > Link for all 4 cards; leaving it blank makes the cards non-clickable)
 
 ================================================================================
 CLIENT COMMENTS & SIGN-OFF

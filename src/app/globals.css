@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant hover (&:hover);
 
 /* Let shared page shells use the customer's full viewport. The px-* classes
    on each shell keep comfortable gutters on phones, tablets, and desktops. */
@@ -500,7 +501,7 @@ body {
   transform: translateY(-4px) scale(1.02);
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
 
   main a,
   main button {

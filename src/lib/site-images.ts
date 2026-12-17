@@ -116,6 +116,7 @@ export const homeContentSchema = z.object({
       })
     )
     .optional(),
+  capabilityCardsLink: z.string().optional(),
   lifecycleHeading: z.string().optional(),
   lifecycleSubtext: z.string().optional(),
 });
@@ -128,6 +129,7 @@ export interface HomeContentConfig {
   capabilitiesHeading: string;
   capabilitiesSubtext: string;
   capabilityCards: Array<{ badge: string; title: string }>;
+  capabilityCardsLink: string;
   lifecycleHeading: string;
   lifecycleSubtext: string;
 }
@@ -159,6 +161,7 @@ export const defaultHomeContent: HomeContentConfig = {
       title: "Ultrasound and Sonography",
     },
   ],
+  capabilityCardsLink: "/services/service-maintenance",
   lifecycleHeading: "One Single Partner Through Every Phase",
   lifecycleSubtext:
     "From initial equipment planning to certified retirement, AusinX delivers end-to-end technical continuity.",
@@ -188,6 +191,17 @@ export function mergeHomeContent(raw: unknown): HomeContentConfig {
         title: typeof savedCard?.title === "string" ? savedCard.title : def.title,
       };
     }),
+    capabilityCardsLink: (() => {
+      if (typeof obj.capabilityCardsLink !== "string") {
+        return defaultHomeContent.capabilityCardsLink;
+      }
+      const trimmed = obj.capabilityCardsLink.trim();
+      if (trimmed === "") return "";
+      if (trimmed.startsWith("/") || trimmed.startsWith("https://")) {
+        return trimmed;
+      }
+      return defaultHomeContent.capabilityCardsLink;
+    })(),
     lifecycleHeading:
       typeof obj.lifecycleHeading === "string" ? obj.lifecycleHeading : defaultHomeContent.lifecycleHeading,
     lifecycleSubtext:
